@@ -1072,5 +1072,12 @@
   "Serial revaluation must affect only the selected on-hand VIN.": "يجب أن تؤثر إعادة التقييم على رقم الشاسيه المحدد والمتاح بالمخزون فقط.",
   "Cancel later serial revaluations for this VIN first.": "ألغِ تعديلات التقييم الأحدث لرقم الشاسيه هذا أولًا.",
   "Stock Reconciliation revalues this on-hand VIN without changing the net stock quantity.": "تُعيد تسوية المخزون تقييم رقم الشاسيه المتاح هذا دون تغيير صافي كمية المخزون.",
-  "Document Type": "نوع المستند"
+  "Document Type": "نوع المستند",
+  "AN Truck module ownership conflicts with site customization. Review is required.": "تتعارض ملكية وحدة AN Truck مع تخصيصات الموقع. يلزم مراجعتها.",
+  "AN Truck contains site-specific standard fields absent from the destination. Review is required.": "تحتوي AN Truck على حقول قياسية مخصصة للموقع غير موجودة في التطبيق الموحّد. يلزم مراجعتها.",
+  "AN Truck cannot be uninstalled until every retained module and DocType belongs to AN Truck Portal.": "لا يمكن إزالة AN Truck قبل نقل ملكية جميع الوحدات وأنواع المستندات المطلوب حفظها إلى AN Truck Portal.",
+  "The legacy asset path is already owned by another directory. Review is required.": "مسار الملفات القديم مرتبط بمجلد آخر بالفعل. يلزم مراجعته.",
+  "This request was already used with different data.": "سبق استخدام هذا الطلب ببيانات مختلفة.",
+  "Portal Sales Request": "معرّف طلب مبيعات البوابة",
+  "Portal Sales Payload": "بصمة بيانات طلب مبيعات البوابة"
 }

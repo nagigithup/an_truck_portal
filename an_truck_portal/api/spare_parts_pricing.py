@@ -20,15 +20,22 @@ def pricing_configuration(require_supply=True):
 	retail = frappe.get_single_value("Selling Settings", "selling_price_list")
 	supply = frappe.get_single_value("Selling Settings", "custom_spare_parts_supply_price_list")
 	if not retail:
-		frappe.throw(_("Configure the default Retail Price List in Selling Settings."), frappe.ValidationError)
+		frappe.throw(
+			_("Configure the default Retail Price List in Selling Settings."), frappe.ValidationError
+		)
 	for label, value in ((_("Retail Price List"), retail), (_("Supply Price List"), supply)):
 		if not value:
 			if require_supply:
-				frappe.throw(_("Configure the Spare Parts Supply Price List in Selling Settings."), frappe.ValidationError)
+				frappe.throw(
+					_("Configure the Spare Parts Supply Price List in Selling Settings."),
+					frappe.ValidationError,
+				)
 			continue
 		row = frappe.db.get_value("Price List", value, ["enabled", "selling", "currency"], as_dict=True)
 		if not row or not row.enabled or not row.selling:
-			frappe.throw(_("{0} must be an enabled selling Price List.").format(label), frappe.ValidationError)
+			frappe.throw(
+				_("{0} must be an enabled selling Price List.").format(label), frappe.ValidationError
+			)
 	if supply and supply == retail:
 		frappe.throw(_("Retail and Supply Price Lists must be different."), frappe.ValidationError)
 	if supply and frappe.get_cached_value("Price List", supply, "currency") != frappe.get_cached_value(
@@ -93,7 +100,10 @@ def _prices(item_code, uom, config):
 
 def _validate_values(cost, retail, supply):
 	if cost is None:
-		frappe.throw(_("Valuation cost is missing for this item and company; prices were not saved."), frappe.ValidationError)
+		frappe.throw(
+			_("Valuation cost is missing for this item and company; prices were not saved."),
+			frappe.ValidationError,
+		)
 	if retail is None or supply is None:
 		frappe.throw(_("Enter both Retail Price and Supply Price."), frappe.ValidationError)
 	if flt(supply) <= flt(cost):
@@ -180,13 +190,23 @@ def validate_item_price(doc, method=None):
 	if doc.uom and doc.uom != item.stock_uom:
 		return
 	retail, supply = _prices(item.name, item.stock_uom, config)
-	retail_rate = flt(doc.price_list_rate) if doc.price_list == config.retail else (retail.price_list_rate if retail else None)
-	supply_rate = flt(doc.price_list_rate) if doc.price_list == config.supply else (supply.price_list_rate if supply else None)
+	retail_rate = (
+		flt(doc.price_list_rate)
+		if doc.price_list == config.retail
+		else (retail.price_list_rate if retail else None)
+	)
+	supply_rate = (
+		flt(doc.price_list_rate)
+		if doc.price_list == config.supply
+		else (supply.price_list_rate if supply else None)
+	)
 	if supply_rate is None:
 		return
 	company = frappe.defaults.get_user_default("Company") or frappe.defaults.get_global_default("company")
 	if not company:
-		frappe.throw(_("Set a default Company before maintaining spare-parts prices."), frappe.ValidationError)
+		frappe.throw(
+			_("Set a default Company before maintaining spare-parts prices."), frappe.ValidationError
+		)
 	_validate_values(valuation_cost(item.name, company), retail_rate, supply_rate)
 
 
@@ -199,4 +219,6 @@ def validate_invoice_rate_overrides(doc, method=None):
 			and not row.get("pricing_rule")
 			and abs(flt(row.rate) - flt(row.price_list_rate)) > 0.000001
 		):
-			frappe.throw(_("You are not permitted to override spare-parts invoice rates."), frappe.PermissionError)
+			frappe.throw(
+				_("You are not permitted to override spare-parts invoice rates."), frappe.PermissionError
+			)

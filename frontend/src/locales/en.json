@@ -1072,5 +1072,12 @@
   "Serial revaluation must affect only the selected on-hand VIN.": "Serial revaluation must affect only the selected on-hand VIN.",
   "Cancel later serial revaluations for this VIN first.": "Cancel later serial revaluations for this VIN first.",
   "Stock Reconciliation revalues this on-hand VIN without changing the net stock quantity.": "Stock Reconciliation revalues this on-hand VIN without changing the net stock quantity.",
-  "Document Type": "Document Type"
+  "Document Type": "Document Type",
+  "AN Truck module ownership conflicts with site customization. Review is required.": "AN Truck module ownership conflicts with site customization. Review is required.",
+  "AN Truck contains site-specific standard fields absent from the destination. Review is required.": "AN Truck contains site-specific standard fields absent from the destination. Review is required.",
+  "AN Truck cannot be uninstalled until every retained module and DocType belongs to AN Truck Portal.": "AN Truck cannot be uninstalled until every retained module and DocType belongs to AN Truck Portal.",
+  "The legacy asset path is already owned by another directory. Review is required.": "The legacy asset path is already owned by another directory. Review is required.",
+  "This request was already used with different data.": "This request was already used with different data.",
+  "Portal Sales Request": "Portal Sales Request",
+  "Portal Sales Payload": "Portal Sales Payload"
 }

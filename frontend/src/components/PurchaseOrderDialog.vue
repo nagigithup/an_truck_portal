@@ -52,7 +52,7 @@ async function loadContext() {
 	selectedSupplier.value = props.supplier || row?.supplier || "";
 	selectedCurrency.value = props.currency || row?.supplier_currency || "";
 	if (!hasFixedImportFile.value) {
-		const workspace = await call("an_truck.transactions.get_import_workspace", {
+		const workspace = await call("an_truck_portal.transactions.get_import_workspace", {
 			vehicle_import_file: selectedImportFile.value,
 		});
 		if (!workspace.next_actions?.includes("create_purchase_order")) {
@@ -61,7 +61,7 @@ async function loadContext() {
 			throw Error(__("A Purchase Order cannot be created for this Vehicle Import File."));
 		}
 	}
-	options.value = await call("an_truck.transactions.get_import_form_options", {
+	options.value = await call("an_truck_portal.transactions.get_import_form_options", {
 		vehicle_import_file: selectedImportFile.value,
 	});
 	eligibleImportFile.value = true;

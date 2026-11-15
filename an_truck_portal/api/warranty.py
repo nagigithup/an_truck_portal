@@ -1,6 +1,6 @@
 """Permission-aware warranty views for the AN Truck portal.
 
-The warranty domain remains owned by ``an_truck``.  This module is deliberately a
+The warranty domain is owned by the consolidated ``an_truck_portal`` package.  This module is deliberately a
 thin, read-only presentation adapter: it reuses the existing DocTypes and reporting
 rules and never bypasses document or Company permissions.
 """
@@ -8,14 +8,14 @@ rules and never bypasses document or Company permissions.
 from urllib.parse import quote
 
 import frappe
-from an_truck.warranty.access import is_provider_user
-from an_truck.warranty.timezone import get_company_local_date
 from frappe import _
 from frappe.core.doctype.user_permission.user_permission import get_permitted_documents
 from frappe.model import get_permitted_fields
 from frappe.utils import add_days, cint, getdate
 
 from an_truck_portal.access import require_access
+from an_truck_portal.warranty.access import is_provider_user
+from an_truck_portal.warranty.timezone import get_company_local_date
 
 OPEN_CLAIM_STATES = {
 	"Draft",
@@ -657,7 +657,9 @@ def get_provider_branch_form(provider, name=None):
 	doc = frappe.get_doc("Warranty Provider Branch", name)
 	doc.check_permission("read")
 	if doc.warranty_provider != provider:
-		frappe.throw(_("This branch does not belong to the selected Warranty Provider."), frappe.PermissionError)
+		frappe.throw(
+			_("This branch does not belong to the selected Warranty Provider."), frappe.PermissionError
+		)
 	return {
 		"record": {fieldname: doc.get(fieldname) or "" for fieldname in PROVIDER_BRANCH_PORTAL_FIELDS},
 		"modified": str(doc.modified),
@@ -769,11 +771,7 @@ def get_master(resource, name):
 			page_length=0,
 		)
 		for branch in branches:
-			branch.can_write = bool(
-				frappe.has_permission("Warranty Provider Branch", "write", branch.name)
-			)
+			branch.can_write = bool(frappe.has_permission("Warranty Provider Branch", "write", branch.name))
 		result["branches"] = branches
-		result["can_create_branch"] = bool(
-			frappe.has_permission("Warranty Provider Branch", "create")
-		)
+		result["can_create_branch"] = bool(frappe.has_permission("Warranty Provider Branch", "create"))
 	return result

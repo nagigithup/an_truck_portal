@@ -1,6 +1,7 @@
 import frappe
 from frappe import _
-from an_truck import financial_vouchers as domain
+
+from an_truck_portal import financial_vouchers as domain
 from an_truck_portal.access import require_access
 
 
@@ -43,10 +44,24 @@ def preview(data, name=None):
 	require_access()
 	if not name and not frappe.has_permission(domain.DT, "create"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
-	doc = domain.build(frappe.parse_json(data) if isinstance(data, str) else data,
-		domain.record(name, "write") if name else None)
-	return {key: doc.get(key) for key in ("party_name", "paid_amount", "received_amount", "paid_from_account_currency",
-		"paid_to_account_currency", "source_exchange_rate", "target_exchange_rate", "total_allocated_amount", "unallocated_amount")}
+	doc = domain.build(
+		frappe.parse_json(data) if isinstance(data, str) else data,
+		domain.record(name, "write") if name else None,
+	)
+	return {
+		key: doc.get(key)
+		for key in (
+			"party_name",
+			"paid_amount",
+			"received_amount",
+			"paid_from_account_currency",
+			"paid_to_account_currency",
+			"source_exchange_rate",
+			"target_exchange_rate",
+			"total_allocated_amount",
+			"unallocated_amount",
+		)
+	}
 
 
 @frappe.whitelist(methods=["POST"])
@@ -66,7 +81,18 @@ def download_pdf(name, language=None):
 	require_access()
 	doc = domain.record(name, "print")
 	from frappe.www.printview import validate_print
+
 	validate_print(doc)
 	with domain.print_language(domain.language(language)):
-		pdf = frappe.get_print(domain.DT, name, domain.FORMAT, as_pdf=True, no_letterhead=1, pdf_generator="chrome")
-	frappe.local.response.update({"filename": f"{doc.name}.pdf", "filecontent": pdf, "type": "download", "content_type": "application/pdf", "display_content_as": "attachment"})
+		pdf = frappe.get_print(
+			domain.DT, name, domain.FORMAT, as_pdf=True, no_letterhead=1, pdf_generator="chrome"
+		)
+	frappe.local.response.update(
+		{
+			"filename": f"{doc.name}.pdf",
+			"filecontent": pdf,
+			"type": "download",
+			"content_type": "application/pdf",
+			"display_content_as": "attachment",
+		}
+	)

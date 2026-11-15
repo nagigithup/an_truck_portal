@@ -23,7 +23,7 @@ function close() { if (!busy.value) dialog.value?.close(); }
 async function configure() {
 	if (!(form.value.vehicle_master && form.value.coverage_template && form.value.warranty_start_date) || selected.value?.existing_warranty) return;
 	try {
-		configuration.value = await call("an_truck.warranty.workflow.get_warranty_configuration", {
+		configuration.value = await call("an_truck_portal.warranty.workflow.get_warranty_configuration", {
 			vehicle_master: form.value.vehicle_master, coverage_template: form.value.coverage_template,
 			start_date: form.value.warranty_start_date, provider: form.value.warranty_provider || undefined,
 		});
@@ -39,7 +39,7 @@ async function save() {
 	if (selected.value?.existing_warranty) { dialog.value?.close(); location.href = `/app/vehicle-warranty/${encodeURIComponent(selected.value.existing_warranty)}`; return; }
 	busy.value = true; error.value = "";
 	try {
-		const result = await call("an_truck.warranty.workflow.create_warranty_from_invoice", { sales_invoice: props.salesInvoice, ...form.value }, true);
+		const result = await call("an_truck_portal.warranty.workflow.create_warranty_from_invoice", { sales_invoice: props.salesInvoice, ...form.value }, true);
 		notification.value = __("Vehicle Warranty {0} created.", [result.name]); dialog.value?.close(); emit("created", result);
 	} catch (e) { error.value = e.message; } finally { busy.value = false; }
 }

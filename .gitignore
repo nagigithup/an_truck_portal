@@ -4,3 +4,36 @@ an_truck_portal/public/node_modules
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
+
+# Built by the supported app build; keep source and lockfiles in Git.
+/an_truck_portal/public/frontend/
+/dist/
+/build/
+*.egg-info/
+
+# Local runtime/configuration, backups, credentials and QA evidence.
+.env
+.env.*
+!.env.example
+/sites/
+/logs/
+/private/
+/backups/
+site_config.json
+common_site_config.json
+*.sql
+*.sql.gz
+*.sql.bz2
+*.log
+*.pem
+*.key
+*.p12
+
+# Generated local audit inventories/reports are retained locally, not shipped.
+/docs/consolidation/*.json
+/docs/consolidation/dev-localhost-migration.md
+/docs/consolidation/verification.md
+/docs/consolidation/production-readiness.md
+/docs/consolidation/final-production-readiness.md
+/docs/source_application/anyuan_quotation_design_review.md

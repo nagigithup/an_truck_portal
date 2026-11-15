@@ -11,6 +11,7 @@ from an_truck_portal.api.spare_parts_pricing import (
 	can_manage_prices,
 	pricing_configuration,
 )
+from an_truck_portal.request_safety import CreationRequest, document_result
 
 SALE_TYPES = {"retail", "center", "supplier"}
 
@@ -107,7 +108,10 @@ def _resolve_buyer(data):
 		frappe.get_doc("Supplier", supplier).check_permission("read")
 		customer = _linked_customer_for_supplier(supplier)
 		if not customer:
-			frappe.throw(_("This supplier must be linked to an existing Customer using Party Link."), frappe.ValidationError)
+			frappe.throw(
+				_("This supplier must be linked to an existing Customer using Party Link."),
+				frappe.ValidationError,
+			)
 	else:
 		customer = cstr(data.get("customer")).strip()
 		if customer in _supply_customers():
@@ -223,12 +227,19 @@ def get_form(company):
 		page_length=500,
 	)
 	customers = frappe.get_list(
-		"Customer", filters={"disabled": 0}, fields=["name", "customer_name"], order_by="customer_name asc", page_length=500
+		"Customer",
+		filters={"disabled": 0},
+		fields=["name", "customer_name"],
+		order_by="customer_name asc",
+		page_length=500,
 	)
 	supply_customers = _supply_customers()
 	customers = [row for row in customers if row.name not in supply_customers]
 	center_rows = []
-	for doctype, title_field in (("Warranty Provider", "provider_name"), ("Warranty Provider Branch", "branch_name")):
+	for doctype, title_field in (
+		("Warranty Provider", "provider_name"),
+		("Warranty Provider Branch", "branch_name"),
+	):
 		if not frappe.has_permission(doctype, "read"):
 			continue
 		filters = {"active": 1}
@@ -332,7 +343,10 @@ def get_item_availability(company, warehouse, search=None, price_list=None):
 		for item in items:
 			if row := _generic_price(item.name, price_list, item.stock_uom):
 				prices[item.name] = flt(row.price_list_rate)
-	return [{**item, "available_qty": balances.get(item.name, 0), "price_list_rate": prices.get(item.name)} for item in items]
+	return [
+		{**item, "available_qty": balances.get(item.name, 0), "price_list_rate": prices.get(item.name)}
+		for item in items
+	]
 
 
 @frappe.whitelist(methods=["POST"])
@@ -357,19 +371,18 @@ def create(data=None, submit_now=0, idempotency_key=None):
 	require_access()
 	if not frappe.has_permission("Sales Invoice", "create"):
 		frappe.throw(_("Not permitted to create Sales Invoice."), frappe.PermissionError)
-	if not idempotency_key:
-		frappe.throw(_("Unable to safely process this document. Please reopen the form and try again."))
-	cache_key = f"an_truck_portal:spare_invoice:{idempotency_key}"
-	if existing := frappe.cache().get_value(cache_key):
-		return existing
 	data = frappe.parse_json(data) if isinstance(data, str) else data
+	request = CreationRequest(
+		"Sales Invoice", "spare_parts_invoice", idempotency_key, {"data": data, "submit": cint(submit_now)}
+	)
+	if existing := request.existing():
+		_assert_spare_invoice(existing)
+		return document_result(existing)
 	doc = _build_invoice(data)
-	doc.insert()
-	if cint(submit_now):
+	doc, created = request.insert(doc)
+	if created and cint(submit_now):
 		doc.submit()
-	result = {"doctype": doc.doctype, "name": doc.name, "docstatus": doc.docstatus, "status": doc.status}
-	frappe.cache().set_value(cache_key, result, expires_in_sec=60 * 60)
-	return result
+	return document_result(doc)
 
 
 @frappe.whitelist(methods=["POST"])

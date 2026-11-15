@@ -1,0 +1,1 @@
+from an_truck_portal.warranty.reporting import warranty_cost_by_vehicle_model as execute

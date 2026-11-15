@@ -2,9 +2,10 @@
 const assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
 const {chromium}=require(process.env.PORTAL_PLAYWRIGHT_PATH || 'playwright');
-const root='/home/nagi/my-bench',origin='http://dev.localhost:8000';
+const root=process.env.AN_TRUCK_BENCH_ROOT || '/home/nagi/my-bench',origin=process.env.AN_TRUCK_PORTAL_ORIGIN || 'http://dev.localhost:8000';
+const site=process.env.AN_TRUCK_SITE || 'dev.localhost';
 function python(code){return execFileSync(root+'/env/bin/python',['-c',`import frappe,json,hashlib
-frappe.init(site='dev.localhost',sites_path='${root}/sites');frappe.connect();frappe.set_user('Administrator')
+frappe.init(site='${site}',sites_path='${root}/sites');frappe.connect();frappe.set_user('Administrator')
 ${code}
 frappe.destroy()`],{cwd:root+'/sites',encoding:'utf8'}).trim();}
 const fingerprint=()=>python(`rows={dt:frappe.get_all(dt,fields=['name','modified','docstatus'],order_by='name') for dt in ['Vehicle Master','Vehicle Import File','Purchase Receipt','Purchase Receipt Item','Landed Cost Voucher','GL Entry','Stock Ledger Entry']}
@@ -29,7 +30,7 @@ print(json.dumps({'sid':s.sid,'one':one,'many':many,'account':frappe.db.get_valu
 (async()=>{
  const browser=await chromium.launch({headless:true});
  const context=await browser.newContext({viewport:{width:1440,height:1000}});
- await context.addCookies([{name:'sid',value:seed.sid,domain:'dev.localhost',path:'/'}]);
+ await context.addCookies([{name:'sid',value:seed.sid,domain:new URL(origin).hostname,path:'/'}]);
  const page=await context.newPage(),errors=[],attempts=[];
  let staleConfirmation=false;
  page.on('pageerror',e=>errors.push(e.message));

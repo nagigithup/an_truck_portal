@@ -95,3 +95,17 @@ export async function uploadFile(file, doctype, docname, options = {}) {
 	});
 	return readResponse(response);
 }
+
+// Frappe v16's native web logout requires POST and normal CSRF validation.
+export function signOut() {
+	const form = document.createElement("form");
+	form.method = "POST";
+	form.action = `/api/method/frappe.handler.web_logout?_lang=${encodeURIComponent(language.value)}`;
+	const token = document.createElement("input");
+	token.type = "hidden";
+	token.name = "csrf_token";
+	token.value = boot.csrf_token;
+	form.append(token);
+	document.body.append(form);
+	form.submit();
+}

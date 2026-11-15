@@ -15,7 +15,9 @@ from an_truck_portal.api.spare_parts_sales import _spare_item, get_item_availabi
 def _assert_scope(doc, center, company):
 	center_doc = _center(center)
 	if doc.center_type != center_doc.doctype or doc.center != center_doc.name or doc.company != company:
-		frappe.throw(_("This sales report does not belong to the selected center and company."), frappe.PermissionError)
+		frappe.throw(
+			_("This sales report does not belong to the selected center and company."), frappe.PermissionError
+		)
 	return center_doc
 
 
@@ -61,9 +63,7 @@ def get_report_form(center, company, report=None):
 		"customer": center_doc.custom_sales_customer,
 		"items": get_item_availability(company, warehouse),
 		"can_create": bool(frappe.has_permission("Center Sales Report", "create")),
-		"can_write": bool(
-			frappe.has_permission("Center Sales Report", "write", report) if report else True
-		),
+		"can_write": bool(frappe.has_permission("Center Sales Report", "write", report) if report else True),
 		"can_submit": bool(frappe.has_permission("Center Sales Report", "submit")),
 	}
 
@@ -116,7 +116,9 @@ def save_report(
 	if existing := frappe.cache().get_value(cache_key):
 		return existing
 	if not report and (
-		existing_name := frappe.db.get_value("Center Sales Report", {"operation_key": idempotency_key}, "name")
+		existing_name := frappe.db.get_value(
+			"Center Sales Report", {"operation_key": idempotency_key}, "name"
+		)
 	):
 		return _result(frappe.get_doc("Center Sales Report", existing_name))
 	center_doc = _center(center)
@@ -211,9 +213,23 @@ def center_sales_data(center, company):
 		"Center Sales Report",
 		filters={"center_type": center_doc.doctype, "center": center_doc.name, "company": company},
 		fields=[
-			"name", "sale_date", "item_code", "quantity", "stock_uom", "currency", "supply_price",
-			"supply_amount", "retail_price", "retail_amount", "center_margin", "center_margin_amount",
-			"notes", "sales_invoice", "sales_invoice_item", "docstatus", "modified",
+			"name",
+			"sale_date",
+			"item_code",
+			"quantity",
+			"stock_uom",
+			"currency",
+			"supply_price",
+			"supply_amount",
+			"retail_price",
+			"retail_amount",
+			"center_margin",
+			"center_margin_amount",
+			"notes",
+			"sales_invoice",
+			"sales_invoice_item",
+			"docstatus",
+			"modified",
 		],
 		order_by="sale_date desc, creation desc",
 		page_length=0,
@@ -225,8 +241,14 @@ def center_sales_data(center, company):
 			"Sales Invoice",
 			filters={"name": ["in", invoice_names or [""]]},
 			fields=[
-				"name", "currency", "net_total", "total_taxes_and_charges", "grand_total",
-				"outstanding_amount", "status", "docstatus",
+				"name",
+				"currency",
+				"net_total",
+				"total_taxes_and_charges",
+				"grand_total",
+				"outstanding_amount",
+				"status",
+				"docstatus",
 			],
 			page_length=0,
 		)
@@ -249,8 +271,12 @@ def center_sales_data(center, company):
 				and flt(invoice.outstanding_amount) > 0
 				and frappe.has_permission("Payment Entry", "create")
 			),
-			"can_edit": bool(row.docstatus == 0 and frappe.has_permission("Center Sales Report", "write", row.name)),
-			"can_finalize": bool(row.docstatus == 0 and frappe.has_permission("Center Sales Report", "submit", row.name)),
+			"can_edit": bool(
+				row.docstatus == 0 and frappe.has_permission("Center Sales Report", "write", row.name)
+			),
+			"can_finalize": bool(
+				row.docstatus == 0 and frappe.has_permission("Center Sales Report", "submit", row.name)
+			),
 		}
 		reports.append(entry)
 		if not invoice or row.docstatus != 1:
@@ -259,9 +285,18 @@ def center_sales_data(center, company):
 		group = groups.setdefault(
 			month,
 			{
-				"month": month, "currency": row.currency, "report_count": 0, "invoice_count": 0,
-				"sold_quantity": 0, "supply_amount": 0, "retail_amount": 0, "center_margin": 0,
-				"taxes": 0, "invoice_total": 0, "allocated_payments": 0, "outstanding_amount": 0,
+				"month": month,
+				"currency": row.currency,
+				"report_count": 0,
+				"invoice_count": 0,
+				"sold_quantity": 0,
+				"supply_amount": 0,
+				"retail_amount": 0,
+				"center_margin": 0,
+				"taxes": 0,
+				"invoice_total": 0,
+				"allocated_payments": 0,
+				"outstanding_amount": 0,
 			},
 		)
 		group["report_count"] += 1

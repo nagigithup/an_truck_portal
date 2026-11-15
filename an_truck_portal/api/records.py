@@ -160,6 +160,7 @@ ALLOWED = {
 
 def _import_file_totals(rows):
 	from an_truck_portal.import_file_metrics import enrich
+
 	enrich(rows)
 
 
@@ -220,14 +221,21 @@ def list_records(
 		page_length=page_length,
 	)
 	if doctype == "Vehicle Master":
-		from an_truck.an_truck.doctype.vehicle_master.vehicle_master import resolve_vehicle_rows
+		from an_truck_portal.an_truck.doctype.vehicle_master.vehicle_master import resolve_vehicle_rows
+
 		resolve_vehicle_rows(rows)
 	total = len(rows)
 	filter_options = {}
 	if doctype == "Vehicle Import File":
 		_import_file_totals(rows)
-		total = frappe.get_list(doctype, filters=fs, or_filters=or_filters,
-			fields=[{"COUNT": "name", "as": "count"}], order_by="", page_length=1)[0].count
+		total = frappe.get_list(
+			doctype,
+			filters=fs,
+			or_filters=or_filters,
+			fields=[{"COUNT": "name", "as": "count"}],
+			order_by="",
+			page_length=1,
+		)[0].count
 	if doctype == "Vehicle Master":
 		total = len(
 			frappe.get_list(
@@ -335,7 +343,8 @@ def _vehicle_sections(doc):
 			"options": field.options,
 			"required": bool(field.reqd),
 			"read_only": bool(
-				field.fieldname == "vin" or field.read_only
+				field.fieldname == "vin"
+				or field.read_only
 				or (
 					field.fieldname not in write_fields
 					and field.fieldtype not in {"Table", "Table MultiSelect"}
@@ -410,7 +419,8 @@ def get_vehicle_form(vehicle_master):
 
 
 def _vehicle_specifications(name):
-	from an_truck.an_truck.doctype.vehicle_master.vehicle_master import get_vehicle_specifications
+	from an_truck_portal.an_truck.doctype.vehicle_master.vehicle_master import get_vehicle_specifications
+
 	return get_vehicle_specifications(name)
 
 

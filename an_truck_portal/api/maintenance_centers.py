@@ -28,7 +28,11 @@ def _center(reference, permission="read"):
 
 def _center_values(doc):
 	address_name = doc.get("primary_address") if doc.doctype == "Warranty Provider" else doc.get("address")
-	address = frappe.get_doc("Address", address_name) if address_name and frappe.db.exists("Address", address_name) else None
+	address = (
+		frappe.get_doc("Address", address_name)
+		if address_name and frappe.db.exists("Address", address_name)
+		else None
+	)
 	return {
 		"center_name": doc.get("provider_name") or doc.get("branch_name"),
 		"contact_person": doc.get("contact_person") or "",
@@ -45,20 +49,29 @@ def list_centers(search=None, page=1, page_length=20):
 	page, page_length = max(cint(page), 1), min(max(cint(page_length), 1), 100)
 	rows = []
 	term = f"%{cstr(search).strip()[:100]}%" if search else None
-	for doctype, title_field in (("Warranty Provider", "provider_name"), ("Warranty Provider Branch", "branch_name")):
+	for doctype, title_field in (
+		("Warranty Provider", "provider_name"),
+		("Warranty Provider Branch", "branch_name"),
+	):
 		if not frappe.has_permission(doctype, "read"):
 			continue
 		filters = {"active": 1}
 		if doctype == "Warranty Provider":
 			filters["status"] = "Active"
-		or_filters = [[doctype, field, "like", term] for field in (title_field, "mobile", "email")] if term else None
+		or_filters = (
+			[[doctype, field, "like", term] for field in (title_field, "mobile", "email")] if term else None
+		)
 		for row in frappe.get_list(
 			doctype,
 			filters=filters,
 			or_filters=or_filters,
 			fields=[
-				"name", f"{title_field} as customer_name", "mobile as mobile_no", "email as email_id",
-				"custom_sales_customer as customer", "modified",
+				"name",
+				f"{title_field} as customer_name",
+				"mobile as mobile_no",
+				"email as email_id",
+				"custom_sales_customer as customer",
+				"modified",
 			],
 			page_length=0,
 		):
@@ -69,7 +82,11 @@ def list_centers(search=None, page=1, page_length=20):
 			rows.append(row)
 	rows.sort(key=lambda row: cstr(row.customer_name).casefold())
 	start = (page - 1) * page_length
-	return {"rows": rows[start:start + page_length], "page": page, "has_more": len(rows) > start + page_length}
+	return {
+		"rows": rows[start : start + page_length],
+		"page": page,
+		"has_more": len(rows) > start + page_length,
+	}
 
 
 @frappe.whitelist(methods=["GET"])
@@ -82,7 +99,13 @@ def get_form(name=None, company=None):
 		"record": _center_values(doc),
 		"modified": str(doc.modified),
 		"can_write": bool(doc.has_permission("write")),
-		"customers": frappe.get_list("Customer", filters={"disabled": 0}, fields=["name", "customer_name"], order_by="customer_name asc", page_length=500),
+		"customers": frappe.get_list(
+			"Customer",
+			filters={"disabled": 0},
+			fields=["name", "customer_name"],
+			order_by="customer_name asc",
+			page_length=500,
+		),
 	}
 
 
@@ -258,9 +281,23 @@ def get_center(name, company=None):
 	customer = doc.get("custom_sales_customer")
 	if not customer:
 		return {
-			"center": {"name": _center_reference(doc), "source_name": doc.name, "center_type": doc.doctype, **_center_values(doc)},
-			"invoices": [], "credit_notes": [], "payments": [], "monthly_accounts": [],
-			"summary": {"invoiced": 0, "credit_notes": 0, "allocated_payments": 0, "outstanding": 0, "currency": frappe.get_cached_value("Company", company, "default_currency")},
+			"center": {
+				"name": _center_reference(doc),
+				"source_name": doc.name,
+				"center_type": doc.doctype,
+				**_center_values(doc),
+			},
+			"invoices": [],
+			"credit_notes": [],
+			"payments": [],
+			"monthly_accounts": [],
+			"summary": {
+				"invoiced": 0,
+				"credit_notes": 0,
+				"allocated_payments": 0,
+				"outstanding": 0,
+				"currency": frappe.get_cached_value("Company", company, "default_currency"),
+			},
 			"summaries": [],
 		}
 	if not frappe.has_permission("Sales Invoice", "read"):
@@ -269,13 +306,33 @@ def get_center(name, company=None):
 	candidates = frappe.get_list(
 		"Sales Invoice",
 		filters={"company": company, "customer": customer, "docstatus": ["<", 2]},
-		fields=["name", "customer", "customer_name", "posting_date", "currency", "selling_price_list", "net_total", "total_taxes_and_charges", "grand_total", "outstanding_amount", "is_return", "return_against", "update_stock", "docstatus", "status"],
+		fields=[
+			"name",
+			"customer",
+			"customer_name",
+			"posting_date",
+			"currency",
+			"selling_price_list",
+			"net_total",
+			"total_taxes_and_charges",
+			"grand_total",
+			"outstanding_amount",
+			"is_return",
+			"return_against",
+			"update_stock",
+			"docstatus",
+			"status",
+		],
 		order_by="posting_date desc, modified desc",
 		page_length=0,
 	)
 	commercial = []
 	for invoice in candidates:
-		items = frappe.get_all("Sales Invoice Item", filters={"parent": invoice.name}, fields=["item_code", "custom_vehicle_master"])
+		items = frappe.get_all(
+			"Sales Invoice Item",
+			filters={"parent": invoice.name},
+			fields=["item_code", "custom_vehicle_master"],
+		)
 		if items and all(
 			not item.custom_vehicle_master
 			and frappe.get_cached_value("Item", item.item_code, "item_group") == SPARE_PARTS_ITEM_GROUP
@@ -291,30 +348,66 @@ def get_center(name, company=None):
 	if base_names and frappe.has_permission("Payment Entry", "read"):
 		refs = frappe.get_all(
 			"Payment Entry Reference",
-			filters={"reference_doctype": "Sales Invoice", "reference_name": ["in", list(base_names)], "docstatus": 1},
+			filters={
+				"reference_doctype": "Sales Invoice",
+				"reference_name": ["in", list(base_names)],
+				"docstatus": 1,
+			},
 			fields=["parent", "reference_name", "allocated_amount"],
 		)
 		payment_names = {row.parent for row in refs}
-		allowed_payments = set(frappe.get_list("Payment Entry", filters={"name": ["in", list(payment_names) or [""]]}, pluck="name", page_length=0))
+		allowed_payments = set(
+			frappe.get_list(
+				"Payment Entry",
+				filters={"name": ["in", list(payment_names) or [""]]},
+				pluck="name",
+				page_length=0,
+			)
+		)
 		for row in refs:
 			if row.parent in allowed_payments:
-				allocations[row.reference_name] = allocations.get(row.reference_name, 0) + flt(row.allocated_amount)
+				allocations[row.reference_name] = allocations.get(row.reference_name, 0) + flt(
+					row.allocated_amount
+				)
 		payments = frappe.get_list(
 			"Payment Entry",
 			filters={"name": ["in", list(allowed_payments) or [""]]},
-			fields=["name", "party", "party_name", "posting_date", "paid_from_account_currency as currency", "received_amount", "docstatus", "status"],
+			fields=[
+				"name",
+				"party",
+				"party_name",
+				"posting_date",
+				"paid_from_account_currency as currency",
+				"received_amount",
+				"docstatus",
+				"status",
+			],
 			order_by="posting_date desc, modified desc",
 			page_length=0,
 		)
 		for payment in payments:
-			payment.allocated_amount = sum(flt(row.allocated_amount) for row in refs if row.parent == payment.name)
+			payment.allocated_amount = sum(
+				flt(row.allocated_amount) for row in refs if row.parent == payment.name
+			)
 	for invoice in invoices:
 		invoice.allocated_payments = allocations.get(invoice.name, 0)
 
 	monthly = {}
+
 	def month_row(date, currency):
 		key = (cstr(date)[:7], currency)
-		return monthly.setdefault(key, {"month": key[0], "currency": currency, "invoice_total": 0, "credit_notes": 0, "allocated_payments": 0, "outstanding": 0})
+		return monthly.setdefault(
+			key,
+			{
+				"month": key[0],
+				"currency": currency,
+				"invoice_total": 0,
+				"credit_notes": 0,
+				"allocated_payments": 0,
+				"outstanding": 0,
+			},
+		)
+
 	for invoice in invoices:
 		if invoice.docstatus == 1:
 			row = month_row(invoice.posting_date, invoice.currency)
@@ -327,26 +420,53 @@ def get_center(name, company=None):
 			row["outstanding"] += flt(note.outstanding_amount)
 	for payment in payments:
 		if payment.docstatus == 1:
-			month_row(payment.posting_date, payment.currency)["allocated_payments"] += flt(payment.allocated_amount)
+			month_row(payment.posting_date, payment.currency)["allocated_payments"] += flt(
+				payment.allocated_amount
+			)
 
 	submitted_invoices = [row for row in invoices if row.docstatus == 1]
 	summaries = {}
 	for invoice in submitted_invoices:
-		row = summaries.setdefault(invoice.currency, {"currency": invoice.currency, "invoiced": 0, "credit_notes": 0, "allocated_payments": 0, "outstanding": 0})
+		row = summaries.setdefault(
+			invoice.currency,
+			{
+				"currency": invoice.currency,
+				"invoiced": 0,
+				"credit_notes": 0,
+				"allocated_payments": 0,
+				"outstanding": 0,
+			},
+		)
 		row["invoiced"] += flt(invoice.grand_total)
 		row["allocated_payments"] += flt(invoice.allocated_payments)
 		row["outstanding"] += flt(invoice.outstanding_amount)
 	for note in credit_notes:
 		if note.docstatus == 1:
-			row = summaries.setdefault(note.currency, {"currency": note.currency, "invoiced": 0, "credit_notes": 0, "allocated_payments": 0, "outstanding": 0})
+			row = summaries.setdefault(
+				note.currency,
+				{
+					"currency": note.currency,
+					"invoiced": 0,
+					"credit_notes": 0,
+					"allocated_payments": 0,
+					"outstanding": 0,
+				},
+			)
 			row["credit_notes"] += abs(flt(note.grand_total))
 			row["outstanding"] += flt(note.outstanding_amount)
 	return {
-		"center": {"name": _center_reference(doc), "source_name": doc.name, "center_type": doc.doctype, **_center_values(doc)},
+		"center": {
+			"name": _center_reference(doc),
+			"source_name": doc.name,
+			"center_type": doc.doctype,
+			**_center_values(doc),
+		},
 		"invoices": invoices,
 		"credit_notes": credit_notes,
 		"payments": payments,
-		"monthly_accounts": sorted(monthly.values(), key=lambda row: (row["month"], row["currency"]), reverse=True),
+		"monthly_accounts": sorted(
+			monthly.values(), key=lambda row: (row["month"], row["currency"]), reverse=True
+		),
 		"summaries": list(summaries.values()),
 		"summary": {
 			"invoiced": sum(flt(row.grand_total) for row in submitted_invoices),
@@ -386,7 +506,9 @@ def get_sales_return_form(center, company, invoice=None):
 	frappe.get_doc("Company", company).check_permission("read")
 	if not center_doc.get("custom_sales_customer"):
 		frappe.throw(_("Link a Sales Customer to this authorized center first."), frappe.ValidationError)
-	if not frappe.has_permission("Sales Invoice", "create") or not frappe.has_permission("Sales Invoice", "submit"):
+	if not frappe.has_permission("Sales Invoice", "create") or not frappe.has_permission(
+		"Sales Invoice", "submit"
+	):
 		frappe.throw(_("You need permission to create and submit Sales Invoices."), frappe.PermissionError)
 	candidates = frappe.get_list(
 		"Sales Invoice",
@@ -440,7 +562,9 @@ def create_sales_return(center, company, invoice, data=None, idempotency_key=Non
 	cache_key = f"an_truck_portal:center_sales_return:{frappe.session.user}:{idempotency_key}"
 	if existing := frappe.cache().get_value(cache_key):
 		return existing
-	if not frappe.has_permission("Sales Invoice", "create") or not frappe.has_permission("Sales Invoice", "submit"):
+	if not frappe.has_permission("Sales Invoice", "create") or not frappe.has_permission(
+		"Sales Invoice", "submit"
+	):
 		frappe.throw(_("You need permission to create and submit Sales Invoices."), frappe.PermissionError)
 	center_doc = _center(center)
 	source = _center_invoice(center_doc, company, invoice)

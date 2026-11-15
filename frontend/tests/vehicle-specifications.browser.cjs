@@ -4,12 +4,13 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { execFileSync } = require("node:child_process");
 const { chromium } = require(process.env.PORTAL_PLAYWRIGHT_PATH || "playwright");
-const root = "/home/nagi/my-bench";
-const origin = "http://dev.localhost:8000";
+const site=process.env.AN_TRUCK_SITE || 'dev.localhost';
+const root = process.env.AN_TRUCK_BENCH_ROOT || "/home/nagi/my-bench";
+const origin = process.env.AN_TRUCK_PORTAL_ORIGIN || "http://dev.localhost:8000";
 const setup = `import json, frappe
 from werkzeug.test import EnvironBuilder
 from werkzeug.wrappers import Request
-frappe.init(site='dev.localhost', sites_path='${root}/sites')
+frappe.init(site='${site}', sites_path='${root}/sites')
 frappe.connect()
 frappe.local.request = Request(EnvironBuilder(path='/').get_environ())
 frappe.local.request_ip = '127.0.0.1'
@@ -23,7 +24,7 @@ frappe.destroy()`;
 	const session = JSON.parse(execFileSync(root + "/env/bin/python", ["-c", setup], { cwd: root + "/sites", encoding: "utf8" }).trim());
 	const browser = await chromium.launch({ headless: true });
 	const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-	await context.addCookies([{ name: "sid", value: session.sid, domain: "dev.localhost", path: "/" }]);
+	await context.addCookies([{ name: "sid", value: session.sid, domain: new URL(origin).hostname, path: "/" }]);
 	const page = await context.newPage();
 	const errors = [];
 	page.on("pageerror", error => errors.push(error.message));
@@ -31,7 +32,7 @@ frappe.destroy()`;
 	const vehicle = { name: session.vehicle, vin: session.vehicle, color: "White", vehicle_status: "Received", engine_number: "ENGINE-1", receipt_date: "2026-11-01", company: "alnagi" };
 	const requests = [];
 	let fixtures = false;
-	const api = "an_truck.an_truck.doctype.vehicle_specification_template.vehicle_specification_template.";
+	const api = "an_truck_portal.an_truck.doctype.vehicle_specification_template.vehicle_specification_template.";
 	await page.route("**/api/method/**", async route => {
 		const url = new URL(route.request().url());
 		const method = url.pathname.split("/api/method/")[1];
