@@ -82,6 +82,7 @@ def after_install():
 	ensure_serial_revaluation_fields()
 	ensure_sales_request_fields()
 	ensure_legacy_assets()
+	ensure_apps_screen_route()
 
 
 def after_migrate():
@@ -93,6 +94,32 @@ def after_migrate():
 	ensure_serial_revaluation_fields()
 	ensure_sales_request_fields()
 	ensure_legacy_assets()
+	ensure_apps_screen_route()
+
+
+def ensure_apps_screen_route():
+	"""Keep this app's persisted icon aligned with its authoritative route hook."""
+	from an_truck_portal.hooks import add_to_apps_screen
+
+	if not frappe.db.exists("DocType", "Desktop Icon"):
+		return 0
+
+	app = add_to_apps_screen[0]
+	updated = 0
+	for icon in frappe.get_all(
+		"Desktop Icon",
+		filters={"app": app["name"], "label": app["title"], "icon_type": "App"},
+		fields=["name", "link", "link_type"],
+	):
+		if icon.link == app["route"] and icon.link_type == "External":
+			continue
+		frappe.db.set_value("Desktop Icon", icon.name, {"link": app["route"], "link_type": "External"})
+		updated += 1
+	if updated:
+		from frappe.desk.doctype.desktop_icon.desktop_icon import clear_every_users_desktop_icons
+
+		clear_every_users_desktop_icons()
+	return updated
 
 
 def ensure_sales_request_fields():

@@ -15,7 +15,7 @@ add_to_apps_screen = [
 		"name": "an_truck_portal",
 		"logo": "/assets/an_truck_portal/logo.svg",
 		"title": "AN Truck Portal",
-		"route": "/an-truck-portal",
+		"route": "/an-truck-portal/",
 		"has_permission": "an_truck_portal.access.can_open",
 	}
 ]
