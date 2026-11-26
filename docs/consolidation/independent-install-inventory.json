@@ -1,0 +1,1475 @@
+{
+  "installed_apps": [
+    "frappe",
+    "erpnext",
+    "an_truck_portal"
+  ],
+  "legacy_python_package_present": false,
+  "uninstall_inventory": {
+    "source_owned_modules": [],
+    "custom_source_placements": [],
+    "missing_retained_doctypes": [],
+    "destination_owns_module": true,
+    "retained_doctypes": [
+      "AN Truck Settings",
+      "Vehicle Import File",
+      "Vehicle Master",
+      "Vehicle Specification Template",
+      "Vehicle Technical Specification",
+      "Vehicle Warranty",
+      "Vehicle Warranty Coverage Item",
+      "Warranty Claim Document",
+      "Warranty Claim Part",
+      "Warranty Claim Service",
+      "Warranty Coverage Category",
+      "Warranty Coverage Item",
+      "Warranty Coverage Template",
+      "Warranty Provider",
+      "Warranty Provider Branch",
+      "Warranty Provider Contract",
+      "Warranty Provider User Access"
+    ],
+    "scheduled_jobs_to_retain": []
+  },
+  "base_and_warranty_custom_field_declarations": [
+    {
+      "doctype": "Purchase Order",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Purchase Receipt",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Purchase Invoice",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Landed Cost Voucher",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Payment Entry",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Quotation",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Sales Order",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Delivery Note",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Sales Invoice",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Quotation Item",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Quotation Item",
+      "fieldname": "custom_vin",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Quotation Item",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Sales Order Item",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Sales Order Item",
+      "fieldname": "custom_vin",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Sales Order Item",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Delivery Note Item",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Delivery Note Item",
+      "fieldname": "custom_vin",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Delivery Note Item",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Sales Invoice Item",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Sales Invoice Item",
+      "fieldname": "custom_vin",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Sales Invoice Item",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Vehicle",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Vehicle",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Vehicle",
+      "fieldname": "custom_vin",
+      "fieldtype": "Link",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Vehicle",
+      "fieldname": "custom_registration_status",
+      "fieldtype": "Select",
+      "declaration": "base",
+      "exists": true
+    },
+    {
+      "doctype": "Item",
+      "fieldname": "custom_warranty_section",
+      "fieldtype": "Section Break",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Item",
+      "fieldname": "custom_warranty_coverage_template",
+      "fieldtype": "Link",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Item",
+      "fieldname": "custom_warranty_provider",
+      "fieldtype": "Link",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_claim_status",
+      "fieldtype": "Select",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_vehicle_warranty_section",
+      "fieldtype": "Section Break",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_vehicle_warranty",
+      "fieldtype": "Link",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_warranty_provider",
+      "fieldtype": "Link",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_warranty_provider_branch",
+      "fieldtype": "Link",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_current_odometer",
+      "fieldtype": "Float",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_failure_date",
+      "fieldtype": "Date",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_inspection_section",
+      "fieldtype": "Section Break",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_inspection_date",
+      "fieldtype": "Date",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_technician_name",
+      "fieldtype": "Data",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_diagnosis",
+      "fieldtype": "Text Editor",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_inspection_details",
+      "fieldtype": "Text Editor",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_root_cause",
+      "fieldtype": "Small Text",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_provider_assessment_section",
+      "fieldtype": "Section Break",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_provider_recommendation",
+      "fieldtype": "Select",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_provider_reason",
+      "fieldtype": "Small Text",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_provider_technical_notes",
+      "fieldtype": "Text Editor",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_internal_approval_section",
+      "fieldtype": "Section Break",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_internal_decision",
+      "fieldtype": "Select",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_internal_decision_reason",
+      "fieldtype": "Small Text",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_internal_notes",
+      "fieldtype": "Text Editor",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_approved_by",
+      "fieldtype": "Link",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_approval_date",
+      "fieldtype": "Datetime",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_approved_provider_claim_amount",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_cost_section",
+      "fieldtype": "Section Break",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_currency",
+      "fieldtype": "Link",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_parts",
+      "fieldtype": "Table",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_services",
+      "fieldtype": "Table",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_other_charges",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_other_covered_amount",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_parts_inside_warranty",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_parts_outside_warranty",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_labor_inside_warranty",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_labor_outside_warranty",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_total_repair_cost",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_warranty_covered_amount",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_customer_payable_amount",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_provider_claim_amount",
+      "fieldtype": "Currency",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_documents_section",
+      "fieldtype": "Section Break",
+      "declaration": "warranty",
+      "exists": true
+    },
+    {
+      "doctype": "Warranty Claim",
+      "fieldname": "custom_documents",
+      "fieldtype": "Table",
+      "declaration": "warranty",
+      "exists": true
+    }
+  ],
+  "all_installed_custom_fields": [
+    {
+      "name": "Address-custom_additional_number",
+      "dt": "Address",
+      "fieldname": "custom_additional_number",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Address-custom_area",
+      "dt": "Address",
+      "fieldname": "custom_area",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Address-custom_building_number",
+      "dt": "Address",
+      "fieldname": "custom_building_number",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Address-custom_short_address",
+      "dt": "Address",
+      "fieldname": "custom_short_address",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Address-is_your_company_address",
+      "dt": "Address",
+      "fieldname": "is_your_company_address",
+      "fieldtype": "Check",
+      "module": null
+    },
+    {
+      "name": "Address-tax_category",
+      "dt": "Address",
+      "fieldname": "tax_category",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "AN Truck Settings-voucher_company",
+      "dt": "AN Truck Settings",
+      "fieldname": "voucher_company",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Communication-company",
+      "dt": "Communication",
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Company-custom_warranty_timezone",
+      "dt": "Company",
+      "fieldname": "custom_warranty_timezone",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Contact-is_billing_contact",
+      "dt": "Contact",
+      "fieldname": "is_billing_contact",
+      "fieldtype": "Check",
+      "module": null
+    },
+    {
+      "name": "Custom DocPerm-impersonate",
+      "dt": "Custom DocPerm",
+      "fieldname": "impersonate",
+      "fieldtype": "Check",
+      "module": null
+    },
+    {
+      "name": "Delivery Note Item-custom_vehicle_import_file",
+      "dt": "Delivery Note Item",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Delivery Note Item-custom_vehicle_master",
+      "dt": "Delivery Note Item",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Delivery Note Item-custom_vin",
+      "dt": "Delivery Note Item",
+      "fieldname": "custom_vin",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Delivery Note-custom_vehicle_import_file",
+      "dt": "Delivery Note",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "DocPerm-impersonate",
+      "dt": "DocPerm",
+      "fieldname": "impersonate",
+      "fieldtype": "Check",
+      "module": null
+    },
+    {
+      "name": "DocShare-impersonate",
+      "dt": "DocShare",
+      "fieldname": "impersonate",
+      "fieldtype": "Check",
+      "module": null
+    },
+    {
+      "name": "Email Account-company",
+      "dt": "Email Account",
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Item-custom_warranty_coverage_template",
+      "dt": "Item",
+      "fieldname": "custom_warranty_coverage_template",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Item-custom_warranty_provider",
+      "dt": "Item",
+      "fieldname": "custom_warranty_provider",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Item-custom_warranty_section",
+      "dt": "Item",
+      "fieldname": "custom_warranty_section",
+      "fieldtype": "Section Break",
+      "module": null
+    },
+    {
+      "name": "Landed Cost Voucher-custom_portal_truck_cost_payload",
+      "dt": "Landed Cost Voucher",
+      "fieldname": "custom_portal_truck_cost_payload",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Landed Cost Voucher-custom_portal_truck_cost_request",
+      "dt": "Landed Cost Voucher",
+      "fieldname": "custom_portal_truck_cost_request",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Landed Cost Voucher-custom_portal_truck_cost_vehicle",
+      "dt": "Landed Cost Voucher",
+      "fieldname": "custom_portal_truck_cost_vehicle",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Landed Cost Voucher-custom_vehicle_import_file",
+      "dt": "Landed Cost Voucher",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Payment Entry-custom_portal_voucher_payload",
+      "dt": "Payment Entry",
+      "fieldname": "custom_portal_voucher_payload",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Payment Entry-custom_portal_voucher_request",
+      "dt": "Payment Entry",
+      "fieldname": "custom_portal_voucher_request",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Payment Entry-custom_vehicle_import_file",
+      "dt": "Payment Entry",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Print Settings-compact_item_print",
+      "dt": "Print Settings",
+      "fieldname": "compact_item_print",
+      "fieldtype": "Check",
+      "module": null
+    },
+    {
+      "name": "Print Settings-print_taxes_with_zero_amount",
+      "dt": "Print Settings",
+      "fieldname": "print_taxes_with_zero_amount",
+      "fieldtype": "Check",
+      "module": null
+    },
+    {
+      "name": "Print Settings-print_uom_after_quantity",
+      "dt": "Print Settings",
+      "fieldname": "print_uom_after_quantity",
+      "fieldtype": "Check",
+      "module": null
+    },
+    {
+      "name": "Purchase Invoice-custom_vehicle_import_file",
+      "dt": "Purchase Invoice",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Purchase Order-custom_vehicle_import_file",
+      "dt": "Purchase Order",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Purchase Receipt Item-custom_vehicle_specification_template",
+      "dt": "Purchase Receipt Item",
+      "fieldname": "custom_vehicle_specification_template",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Purchase Receipt-custom_vehicle_import_file",
+      "dt": "Purchase Receipt",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Quotation Item-custom_vehicle_delivery_terms",
+      "dt": "Quotation Item",
+      "fieldname": "custom_vehicle_delivery_terms",
+      "fieldtype": "Small Text",
+      "module": null
+    },
+    {
+      "name": "Quotation Item-custom_vehicle_import_file",
+      "dt": "Quotation Item",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Quotation Item-custom_vehicle_master",
+      "dt": "Quotation Item",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Quotation Item-custom_vehicle_quotation_snapshot",
+      "dt": "Quotation Item",
+      "fieldname": "custom_vehicle_quotation_snapshot",
+      "fieldtype": "Long Text",
+      "module": null
+    },
+    {
+      "name": "Quotation Item-custom_vehicle_specification_template",
+      "dt": "Quotation Item",
+      "fieldname": "custom_vehicle_specification_template",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Quotation Item-custom_vehicle_warranty_terms",
+      "dt": "Quotation Item",
+      "fieldname": "custom_vehicle_warranty_terms",
+      "fieldtype": "Small Text",
+      "module": null
+    },
+    {
+      "name": "Quotation Item-custom_vin",
+      "dt": "Quotation Item",
+      "fieldname": "custom_vin",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Quotation-custom_company_bank_account",
+      "dt": "Quotation",
+      "fieldname": "custom_company_bank_account",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Quotation-custom_vehicle_import_file",
+      "dt": "Quotation",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Quotation-custom_vehicle_quotation_context",
+      "dt": "Quotation",
+      "fieldname": "custom_vehicle_quotation_context",
+      "fieldtype": "Long Text",
+      "module": null
+    },
+    {
+      "name": "Quotation-custom_vehicle_quotation_notes",
+      "dt": "Quotation",
+      "fieldname": "custom_vehicle_quotation_notes",
+      "fieldtype": "Small Text",
+      "module": null
+    },
+    {
+      "name": "Sales Invoice Item-custom_center_sales_report",
+      "dt": "Sales Invoice Item",
+      "fieldname": "custom_center_sales_report",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Sales Invoice Item-custom_vehicle_import_file",
+      "dt": "Sales Invoice Item",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Sales Invoice Item-custom_vehicle_master",
+      "dt": "Sales Invoice Item",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Sales Invoice Item-custom_vin",
+      "dt": "Sales Invoice Item",
+      "fieldname": "custom_vin",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Sales Invoice-custom_vehicle_import_file",
+      "dt": "Sales Invoice",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Sales Order Item-custom_vehicle_import_file",
+      "dt": "Sales Order Item",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Sales Order Item-custom_vehicle_master",
+      "dt": "Sales Order Item",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Sales Order Item-custom_vin",
+      "dt": "Sales Order Item",
+      "fieldname": "custom_vin",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Sales Order-custom_vehicle_import_file",
+      "dt": "Sales Order",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Selling Settings-custom_spare_parts_supply_price_list",
+      "dt": "Selling Settings",
+      "fieldname": "custom_spare_parts_supply_price_list",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Stock Reconciliation-custom_portal_truck_cost_amount",
+      "dt": "Stock Reconciliation",
+      "fieldname": "custom_portal_truck_cost_amount",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Stock Reconciliation-custom_portal_truck_cost_description",
+      "dt": "Stock Reconciliation",
+      "fieldname": "custom_portal_truck_cost_description",
+      "fieldtype": "Small Text",
+      "module": null
+    },
+    {
+      "name": "Stock Reconciliation-custom_portal_truck_cost_payload",
+      "dt": "Stock Reconciliation",
+      "fieldname": "custom_portal_truck_cost_payload",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Stock Reconciliation-custom_portal_truck_cost_receipt",
+      "dt": "Stock Reconciliation",
+      "fieldname": "custom_portal_truck_cost_receipt",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Stock Reconciliation-custom_portal_truck_cost_receipt_item",
+      "dt": "Stock Reconciliation",
+      "fieldname": "custom_portal_truck_cost_receipt_item",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Stock Reconciliation-custom_portal_truck_cost_request",
+      "dt": "Stock Reconciliation",
+      "fieldname": "custom_portal_truck_cost_request",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Stock Reconciliation-custom_portal_truck_cost_vehicle",
+      "dt": "Stock Reconciliation",
+      "fieldname": "custom_portal_truck_cost_vehicle",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Stock Reconciliation-custom_vehicle_import_file",
+      "dt": "Stock Reconciliation",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Supplier-custom_commercial_registration_number",
+      "dt": "Supplier",
+      "fieldname": "custom_commercial_registration_number",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "UTM Campaign-crm_campaign",
+      "dt": "UTM Campaign",
+      "fieldname": "crm_campaign",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Vehicle Master-custom_portal_serial_cost_adjustment",
+      "dt": "Vehicle Master",
+      "fieldname": "custom_portal_serial_cost_adjustment",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Vehicle-custom_registration_status",
+      "dt": "Vehicle",
+      "fieldname": "custom_registration_status",
+      "fieldtype": "Select",
+      "module": null
+    },
+    {
+      "name": "Vehicle-custom_vehicle_import_file",
+      "dt": "Vehicle",
+      "fieldname": "custom_vehicle_import_file",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Vehicle-custom_vehicle_master",
+      "dt": "Vehicle",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Vehicle-custom_vin",
+      "dt": "Vehicle",
+      "fieldname": "custom_vin",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_approval_date",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_approval_date",
+      "fieldtype": "Datetime",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_approved_by",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_approved_by",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_approved_provider_claim_amount",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_approved_provider_claim_amount",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_claim_status",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_claim_status",
+      "fieldtype": "Select",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_cost_section",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_cost_section",
+      "fieldtype": "Section Break",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_currency",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_currency",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_current_odometer",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_current_odometer",
+      "fieldtype": "Float",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_customer_payable_amount",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_customer_payable_amount",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_diagnosis",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_diagnosis",
+      "fieldtype": "Text Editor",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_documents",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_documents",
+      "fieldtype": "Table",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_documents_section",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_documents_section",
+      "fieldtype": "Section Break",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_failure_date",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_failure_date",
+      "fieldtype": "Date",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_inspection_date",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_inspection_date",
+      "fieldtype": "Date",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_inspection_details",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_inspection_details",
+      "fieldtype": "Text Editor",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_inspection_section",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_inspection_section",
+      "fieldtype": "Section Break",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_internal_approval_section",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_internal_approval_section",
+      "fieldtype": "Section Break",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_internal_decision",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_internal_decision",
+      "fieldtype": "Select",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_internal_decision_reason",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_internal_decision_reason",
+      "fieldtype": "Small Text",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_internal_notes",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_internal_notes",
+      "fieldtype": "Text Editor",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_labor_inside_warranty",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_labor_inside_warranty",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_labor_outside_warranty",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_labor_outside_warranty",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_other_charges",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_other_charges",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_other_covered_amount",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_other_covered_amount",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_parts",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_parts",
+      "fieldtype": "Table",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_parts_inside_warranty",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_parts_inside_warranty",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_parts_outside_warranty",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_parts_outside_warranty",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_provider_assessment_section",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_provider_assessment_section",
+      "fieldtype": "Section Break",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_provider_claim_amount",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_provider_claim_amount",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_provider_reason",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_provider_reason",
+      "fieldtype": "Small Text",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_provider_recommendation",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_provider_recommendation",
+      "fieldtype": "Select",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_provider_technical_notes",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_provider_technical_notes",
+      "fieldtype": "Text Editor",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_root_cause",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_root_cause",
+      "fieldtype": "Small Text",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_services",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_services",
+      "fieldtype": "Table",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_technician_name",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_technician_name",
+      "fieldtype": "Data",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_total_repair_cost",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_total_repair_cost",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_vehicle_master",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_vehicle_master",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_vehicle_warranty",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_vehicle_warranty",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_vehicle_warranty_section",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_vehicle_warranty_section",
+      "fieldtype": "Section Break",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_warranty_covered_amount",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_warranty_covered_amount",
+      "fieldtype": "Currency",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_warranty_provider",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_warranty_provider",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Warranty Claim-custom_warranty_provider_branch",
+      "dt": "Warranty Claim",
+      "fieldname": "custom_warranty_provider_branch",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Warranty Provider Branch-custom_company_parts_warehouse",
+      "dt": "Warranty Provider Branch",
+      "fieldname": "custom_company_parts_warehouse",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Warranty Provider Branch-custom_sales_customer",
+      "dt": "Warranty Provider Branch",
+      "fieldname": "custom_sales_customer",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Warranty Provider-custom_company_parts_warehouse",
+      "dt": "Warranty Provider",
+      "fieldname": "custom_company_parts_warehouse",
+      "fieldtype": "Link",
+      "module": null
+    },
+    {
+      "name": "Warranty Provider-custom_sales_customer",
+      "dt": "Warranty Provider",
+      "fieldname": "custom_sales_customer",
+      "fieldtype": "Link",
+      "module": null
+    }
+  ],
+  "roles": [
+    {
+      "name": "AN Truck Import User",
+      "desk_access": 1
+    },
+    {
+      "name": "AN Truck Manager",
+      "desk_access": 1
+    },
+    {
+      "name": "AN Truck Portal User",
+      "desk_access": 1
+    },
+    {
+      "name": "AN Truck Receiving User",
+      "desk_access": 1
+    },
+    {
+      "name": "AN Truck Viewer",
+      "desk_access": 1
+    },
+    {
+      "name": "AN Truck Voucher Creator",
+      "desk_access": 1
+    },
+    {
+      "name": "AN Truck Voucher Viewer",
+      "desk_access": 1
+    },
+    {
+      "name": "AN Truck Warranty Manager",
+      "desk_access": 1
+    },
+    {
+      "name": "AN Truck Warranty Provider User",
+      "desk_access": 0
+    },
+    {
+      "name": "AN Truck Warranty User",
+      "desk_access": 1
+    }
+  ],
+  "reports": [
+    {
+      "name": "Active Vehicle Warranties",
+      "report_type": "Script Report",
+      "ref_doctype": "Vehicle Warranty"
+    },
+    {
+      "name": "Expiring Warranties",
+      "report_type": "Script Report",
+      "ref_doctype": "Vehicle Warranty"
+    },
+    {
+      "name": "Historical Warranty Backfill Preview",
+      "report_type": "Script Report",
+      "ref_doctype": "Vehicle Master"
+    },
+    {
+      "name": "Imported Vehicle Register",
+      "report_type": "Script Report",
+      "ref_doctype": "Vehicle Master"
+    },
+    {
+      "name": "Outside Warranty Repairs",
+      "report_type": "Script Report",
+      "ref_doctype": "Warranty Claim"
+    },
+    {
+      "name": "Provider Performance",
+      "report_type": "Script Report",
+      "ref_doctype": "Warranty Claim"
+    },
+    {
+      "name": "Vehicle Import Status",
+      "report_type": "Script Report",
+      "ref_doctype": "Vehicle Import File"
+    },
+    {
+      "name": "Vehicle Profit & Partner Share",
+      "report_type": "Script Report",
+      "ref_doctype": "Vehicle Master"
+    },
+    {
+      "name": "Warranty Claim History by VIN",
+      "report_type": "Script Report",
+      "ref_doctype": "Vehicle Warranty"
+    },
+    {
+      "name": "Warranty Claims",
+      "report_type": "Script Report",
+      "ref_doctype": "Warranty Claim"
+    },
+    {
+      "name": "Warranty Cost by Branch",
+      "report_type": "Script Report",
+      "ref_doctype": "Warranty Claim"
+    },
+    {
+      "name": "Warranty Cost by Component",
+      "report_type": "Script Report",
+      "ref_doctype": "Warranty Claim"
+    },
+    {
+      "name": "Warranty Cost by Provider",
+      "report_type": "Script Report",
+      "ref_doctype": "Warranty Claim"
+    },
+    {
+      "name": "Warranty Cost by Vehicle Model",
+      "report_type": "Script Report",
+      "ref_doctype": "Vehicle Warranty"
+    },
+    {
+      "name": "Warranty Cost by VIN",
+      "report_type": "Script Report",
+      "ref_doctype": "Warranty Claim"
+    },
+    {
+      "name": "Warranty Data Quality",
+      "report_type": "Script Report",
+      "ref_doctype": "Vehicle Warranty"
+    }
+  ],
+  "jobs": [
+    {
+      "method": "an_truck_portal.consolidation.events.expire_vehicle_warranties",
+      "frequency": "Hourly",
+      "last_execution": "2026-11-11 09:51:59.731510"
+    },
+    {
+      "method": "an_truck_portal.consolidation.events.send_warranty_expiry_reminders",
+      "frequency": "Hourly",
+      "last_execution": "2026-11-11 09:51:59.239550"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "AN Truck Warranty Claim Workflow",
+      "is_active": 1
+    }
+  ]
+}

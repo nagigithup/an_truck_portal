@@ -9,7 +9,7 @@ watch(() => props.template, async (template) => {
 	data.value = null; error.value = "";
 	if (!template) return;
 	try {
-		const result = await call("an_truck.an_truck.doctype.vehicle_master.vehicle_master.get_template_specifications", { template_name: template });
+		const result = await call("an_truck_portal.an_truck.doctype.vehicle_master.vehicle_master.get_template_specifications", { template_name: template });
 		if (request === generation) data.value = result;
 	} catch (e) { if (request === generation) error.value = e.message; }
 }, { immediate: true });

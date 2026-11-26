@@ -1,0 +1,161 @@
+{
+  "app_name": "an_truck",
+  "app_title": "AN Truck",
+  "app_publisher": "AN",
+  "app_description": "Truck Import, VIN Tracking, Vehicle Costing, Sales, Delivery, Warranty, and After-Sales Management.",
+  "app_email": "an@example.com",
+  "app_license": "mit",
+  "required_apps": [
+    "erpnext"
+  ],
+  "app_include_css": "/assets/an_truck/css/an_truck.css",
+  "doctype_js": {
+    "Quotation": "public/js/vehicle_quotation.js",
+    "Vehicle Import File": "public/js/vehicle_import_file.js",
+    "Vehicle Master": "public/js/vehicle_master_warranty.js",
+    "Warranty Claim": "public/js/warranty_claim.js",
+    "Purchase Order": "public/js/purchase_order.js",
+    "Purchase Receipt": "public/js/purchase_receipt.js",
+    "Purchase Invoice": "public/js/purchase_invoice.js",
+    "Landed Cost Voucher": "public/js/landed_cost_voucher.js",
+    "Payment Entry": "public/js/payment_entry.js",
+    "Sales Invoice": "public/js/sales_invoice_warranty.js"
+  },
+  "role_home_page": {
+    "AN Truck Manager": "/desk/an-truck-portal",
+    "AN Truck Import User": "/desk/an-truck-portal",
+    "AN Truck Receiving User": "/desk/an-truck-portal",
+    "AN Truck Viewer": "/desk/an-truck-portal"
+  },
+  "jinja": {
+    "methods": [
+      "an_truck.vehicle_quotation.quotation_print_data",
+      "an_truck.financial_vouchers.voucher_print_data"
+    ]
+  },
+  "doc_events": {
+    "Quotation": {
+      "validate": "an_truck.vehicle_quotation.validate_quotation",
+      "before_update_after_submit": "an_truck.vehicle_quotation.validate_quotation",
+      "before_cancel": "an_truck.vehicle_quotation.validate_quotation"
+    },
+    "Company": {
+      "validate": "an_truck.warranty.timezone.validate_company_warranty_timezone"
+    },
+    "Warranty Claim": {
+      "before_validate": "an_truck.warranty.claim.before_validate_warranty_claim",
+      "validate": "an_truck.warranty.claim.validate_warranty_claim",
+      "on_trash": "an_truck.warranty.claim.prevent_warranty_claim_delete"
+    },
+    "File": {
+      "validate": [
+        "an_truck.warranty.claim.validate_claim_file"
+      ]
+    },
+    "Purchase Order": {
+      "validate": "an_truck.services.validate_import_file_for_purchase_doc"
+    },
+    "Purchase Receipt": {
+      "before_validate": "an_truck.services.before_validate_purchase_receipt",
+      "on_submit": "an_truck.services.on_submit_purchase_receipt",
+      "on_cancel": "an_truck.services.on_cancel_purchase_receipt"
+    },
+    "Purchase Invoice": {
+      "validate": "an_truck.services.validate_purchase_invoice"
+    },
+    "Landed Cost Voucher": {
+      "validate": "an_truck.services.validate_landed_cost_voucher",
+      "on_submit": "an_truck.services.on_landed_cost_change",
+      "on_cancel": "an_truck.services.on_landed_cost_change"
+    },
+    "Payment Entry": {
+      "validate": "an_truck.services.validate_payment_entry"
+    },
+    "Vehicle": {
+      "validate": "an_truck.services.validate_vehicle_registration"
+    },
+    "Sales Order": {
+      "on_submit": "an_truck.services.on_submit_sales_order",
+      "on_cancel": "an_truck.services.on_cancel_sales_order"
+    },
+    "Delivery Note": {
+      "before_validate": "an_truck.services.prepare_vehicle_stock_serials",
+      "on_submit": "an_truck.services.on_submit_delivery_note",
+      "on_cancel": "an_truck.services.on_cancel_delivery_note"
+    },
+    "Sales Invoice": {
+      "before_validate": "an_truck.services.prepare_vehicle_stock_serials",
+      "on_submit": "an_truck.services.on_submit_sales_invoice",
+      "on_cancel": "an_truck.services.on_cancel_sales_invoice"
+    }
+  },
+  "extend_doctype_class": {
+    "File": [
+      "an_truck.an_truck.doctype.vehicle_specification_template.vehicle_specification_template.PublishedTemplateFileGuard"
+    ]
+  },
+  "permission_query_conditions": {
+    "Warranty Claim": "an_truck.warranty.access.claim_permission_query",
+    "Payment Entry": "an_truck.voucher_permissions.payment_query",
+    "Company": "an_truck.voucher_permissions.company_query",
+    "Account": "an_truck.voucher_permissions.account_query",
+    "Sales Invoice": "an_truck.voucher_permissions.sales_query",
+    "Purchase Invoice": "an_truck.voucher_permissions.purchase_query",
+    "Address": "an_truck.voucher_permissions.address_query",
+    "Contact": "an_truck.voucher_permissions.contact_query"
+  },
+  "has_permission": {
+    "Warranty Claim": "an_truck.warranty.access.claim_has_permission",
+    "Payment Entry": "an_truck.voucher_permissions.has_permission",
+    "Company": "an_truck.voucher_permissions.has_permission",
+    "Account": "an_truck.voucher_permissions.has_permission",
+    "Sales Invoice": "an_truck.voucher_permissions.has_permission",
+    "Purchase Invoice": "an_truck.voucher_permissions.has_permission",
+    "Address": "an_truck.voucher_permissions.has_permission",
+    "Contact": "an_truck.voucher_permissions.has_permission"
+  },
+  "scheduler_events": {
+    "hourly": [
+      "an_truck.warranty.tasks.expire_vehicle_warranties",
+      "an_truck.warranty.tasks.send_warranty_expiry_reminders"
+    ]
+  },
+  "fixtures": [
+    {
+      "dt": "Custom Field",
+      "filters": [
+        [
+          "name",
+          "in",
+          [
+            "Purchase Order-custom_vehicle_import_file",
+            "Purchase Receipt-custom_vehicle_import_file",
+            "Purchase Invoice-custom_vehicle_import_file",
+            "Landed Cost Voucher-custom_vehicle_import_file",
+            "Payment Entry-custom_vehicle_import_file",
+            "Quotation-custom_vehicle_import_file",
+            "Sales Order-custom_vehicle_import_file",
+            "Delivery Note-custom_vehicle_import_file",
+            "Sales Invoice-custom_vehicle_import_file",
+            "Quotation Item-custom_vehicle_master",
+            "Quotation Item-custom_vin",
+            "Quotation Item-custom_vehicle_import_file",
+            "Sales Order Item-custom_vehicle_master",
+            "Sales Order Item-custom_vin",
+            "Sales Order Item-custom_vehicle_import_file",
+            "Delivery Note Item-custom_vehicle_master",
+            "Delivery Note Item-custom_vin",
+            "Delivery Note Item-custom_vehicle_import_file",
+            "Sales Invoice Item-custom_vehicle_master",
+            "Sales Invoice Item-custom_vin",
+            "Sales Invoice Item-custom_vehicle_import_file",
+            "Vehicle-custom_vehicle_import_file",
+            "Vehicle-custom_vehicle_master",
+            "Vehicle-custom_vin",
+            "Vehicle-custom_registration_status"
+          ]
+        ]
+      ]
+    }
+  ]
+}

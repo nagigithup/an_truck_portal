@@ -3,11 +3,12 @@ const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
 const {chromium} = require(process.env.PORTAL_PLAYWRIGHT_PATH || 'playwright');
-const root='/home/nagi/my-bench', origin='http://dev.localhost:8000';
+const site=process.env.AN_TRUCK_SITE || 'dev.localhost';
+const root=process.env.AN_TRUCK_BENCH_ROOT || '/home/nagi/my-bench', origin=process.env.AN_TRUCK_PORTAL_ORIGIN || 'http://dev.localhost:8000';
 const marker=`Voucher browser test ${Date.now()}`;
 const dictionaries={ar:require('../src/locales/ar.json'),en:require('../src/locales/en.json')};
 function python(code){return execFileSync(root+'/env/bin/python',['-c',`import frappe,json
-frappe.init(site='dev.localhost',sites_path='${root}/sites')
+frappe.init(site='${site}',sites_path='${root}/sites')
 frappe.connect()
 frappe.set_user('Administrator')
 ${code}
@@ -24,7 +25,7 @@ frappe.db.commit()
 print(json.dumps(result))`));
  const browser=await chromium.launch({headless:true});
  const context=await browser.newContext({viewport:{width:1440,height:1000}});
- await context.addCookies([{name:'sid',value:session.sid,domain:'dev.localhost',path:'/'}]);
+ await context.addCookies([{name:'sid',value:session.sid,domain:new URL(origin).hostname,path:'/'}]);
  const page=await context.newPage(),errors=[]; let lang='ar';
  const t=key=>dictionaries[lang][key]||key;
  const button=(scope,key)=>scope.getByRole('button',{name:t(key),exact:true});

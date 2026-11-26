@@ -20,7 +20,8 @@ class TestItemCatalog(IntegrationTestCase):
 
 	def data(self):
 		return {
-			"item_code": "00-PART." + uuid4().hex[:10], "item_name": "Portal item test",
+			"item_code": "00-PART." + uuid4().hex[:10],
+			"item_name": "Portal item test",
 			"item_group": api.SPARE_PARTS_ITEM_GROUP,
 			"stock_uom": frappe.db.get_value("UOM", {"enabled": 1}, "name"),
 		}
@@ -49,7 +50,8 @@ class TestItemCatalog(IntegrationTestCase):
 		self.assertEqual(updated["record"]["disabled"], 0)
 
 	def test_truck_catalog_uses_existing_group_and_vin_serial_tracking(self):
-		from an_truck.services import is_vehicle_item
+		from an_truck_portal.services import is_vehicle_item
+
 		form = api.get_item_form(catalog="trucks")
 		data = self.data()
 		data["item_group"] = form["record"]["item_group"]
@@ -58,7 +60,9 @@ class TestItemCatalog(IntegrationTestCase):
 		self.assertEqual(item.is_stock_item, 1)
 		self.assertEqual(item.has_serial_no, 1)
 		self.assertTrue(is_vehicle_item(item.name))
-		self.assertIn(item.name, [row.name for row in api.list_items(catalog="trucks", search=item.item_code)["rows"]])
+		self.assertIn(
+			item.name, [row.name for row in api.list_items(catalog="trucks", search=item.item_code)["rows"]]
+		)
 		self.assertNotIn(item.name, [row.name for row in api.list_items(search=item.item_code)["rows"]])
 		with self.assertRaises(frappe.PermissionError):
 			api.get_item_form(item.name)

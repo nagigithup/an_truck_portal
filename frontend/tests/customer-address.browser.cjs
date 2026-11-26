@@ -3,8 +3,9 @@
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const { chromium } = require(process.env.PORTAL_PLAYWRIGHT_PATH || "playwright");
-const root = "/home/nagi/my-bench";
-const origin = "http://dev.localhost:8000";
+const site=process.env.AN_TRUCK_SITE || 'dev.localhost';
+const root = process.env.AN_TRUCK_BENCH_ROOT || "/home/nagi/my-bench";
+const origin = process.env.AN_TRUCK_PORTAL_ORIGIN || "http://dev.localhost:8000";
 const partyType = process.env.PORTAL_TEST_PARTY || "Customer";
 assert.ok(["Customer", "Supplier"].includes(partyType));
 const prefix = partyType.toLowerCase(), resource = prefix + "s";
@@ -12,7 +13,7 @@ const primaryField = prefix + "_primary_address";
 const partyName = `Portal address UI test ${Date.now()}`;
 function python(code) {
 	return execFileSync(root + "/env/bin/python", ["-c", `import frappe, json
-frappe.init(site='dev.localhost', sites_path='${root}/sites')
+frappe.init(site='${site}', sites_path='${root}/sites')
 frappe.connect()
 frappe.set_user('Administrator')
 ${code}
@@ -30,7 +31,7 @@ frappe.db.commit()
 print(s.sid)`);
 	const browser = await chromium.launch({ headless: true });
 	const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-	await context.addCookies([{ name: "sid", value: sid, domain: "dev.localhost", path: "/" }]);
+	await context.addCookies([{ name: "sid", value: sid, domain: new URL(origin).hostname, path: "/" }]);
 	const page = await context.newPage();
 	const errors = [];
 	page.on("pageerror", error => errors.push(error.message));
@@ -40,7 +41,7 @@ print(s.sid)`);
 		return (await response.json()).message;
 	}
 	async function saveDialog(dialog) {
-		const response = page.waitForResponse(response => response.url().includes("an_truck.portal_parties.save_party") && response.request().method() === "POST");
+		const response = page.waitForResponse(response => response.url().includes("an_truck_portal.portal_parties.save_party") && response.request().method() === "POST");
 		await dialog.locator(".dialog-actions").getByRole("button", { name: "Save", exact: true }).click();
 		const saved = await response;
 		assert.equal(saved.status(), 200, await saved.text());
@@ -126,7 +127,7 @@ print(frappe.db.count('Dynamic Link', {'parenttype': 'Address', 'link_doctype': 
 		await dialog.getByLabel("الرقم الإضافي").fill("A-7");
 		await dialog.getByLabel("الرمز البريدي").fill("123");
 		await dialog.getByLabel("العنوان المختصر").fill("MY ADDRESS");
-		const unrestrictedSave = page.waitForResponse(response => response.url().includes("an_truck.portal_parties.save_party") && response.request().method() === "POST");
+		const unrestrictedSave = page.waitForResponse(response => response.url().includes("an_truck_portal.portal_parties.save_party") && response.request().method() === "POST");
 		await dialog.locator(".dialog-actions").getByRole("button", { name: "حفظ", exact: true }).click();
 		assert.equal((await unrestrictedSave).status(), 200);
 		await dialog.waitFor({ state: "hidden" });

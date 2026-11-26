@@ -1,0 +1,17 @@
+{
+  "duplicate_rows_removed": 18,
+  "conflicts": [
+    {
+      "key": "Vehicle Master",
+      "kept": "سجل المركبات",
+      "source_alternative": "سجل المركبة",
+      "decision": "retain existing portal translation"
+    },
+    {
+      "key": "Purchase Receipt",
+      "kept": "استلام المشتريات",
+      "source_alternative": "استلام الشراء",
+      "decision": "retain existing portal translation"
+    }
+  ]
+}

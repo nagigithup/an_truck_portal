@@ -1,0 +1,1293 @@
+{
+  "files": [
+    {
+      "source": "README.md",
+      "destination": "docs/source_application/README.md"
+    },
+    {
+      "source": "an_truck/an_truck/.frappe",
+      "destination": "an_truck_portal/an_truck/.frappe"
+    },
+    {
+      "source": "an_truck/an_truck/__init__.py",
+      "destination": "an_truck_portal/an_truck/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/an_truck_settings/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/an_truck_settings/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/an_truck_settings/an_truck_settings.json",
+      "destination": "an_truck_portal/an_truck/doctype/an_truck_settings/an_truck_settings.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/an_truck_settings/an_truck_settings.py",
+      "destination": "an_truck_portal/an_truck/doctype/an_truck_settings/an_truck_settings.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_import_file/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_import_file/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_import_file/test_vehicle_import_file.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_import_file/test_vehicle_import_file.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_import_file/vehicle_import_file.js",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_import_file/vehicle_import_file.js"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_import_file/vehicle_import_file.json",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_import_file/vehicle_import_file.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_import_file/vehicle_import_file.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_import_file/vehicle_import_file.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_import_file/vehicle_import_file_dashboard.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_import_file/vehicle_import_file_dashboard.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_master/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_master/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_master/test_vehicle_master.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_master/test_vehicle_master.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_master/vehicle_master.js",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_master/vehicle_master.js"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_master/vehicle_master.json",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_master/vehicle_master.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_master/vehicle_master.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_master/vehicle_master.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_master/vehicle_master_dashboard.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_master/vehicle_master_dashboard.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_master/vehicle_master_list.js",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_master/vehicle_master_list.js"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_specification_template/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_specification_template/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_specification_template/vehicle_specification_template.js",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_specification_template/vehicle_specification_template.js"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_specification_template/vehicle_specification_template.json",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_specification_template/vehicle_specification_template.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_specification_template/vehicle_specification_template.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_specification_template/vehicle_specification_template.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_technical_specification/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_technical_specification/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_technical_specification/vehicle_technical_specification.json",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_technical_specification/vehicle_technical_specification.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_technical_specification/vehicle_technical_specification.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_technical_specification/vehicle_technical_specification.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_warranty/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_warranty/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_warranty/test_vehicle_warranty.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_warranty/test_vehicle_warranty.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_warranty/vehicle_warranty.js",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_warranty/vehicle_warranty.js"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_warranty/vehicle_warranty.json",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_warranty/vehicle_warranty.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_warranty/vehicle_warranty.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_warranty/vehicle_warranty.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_warranty/vehicle_warranty_dashboard.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_warranty/vehicle_warranty_dashboard.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_warranty_coverage_item/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_warranty_coverage_item/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_warranty_coverage_item/vehicle_warranty_coverage_item.json",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_warranty_coverage_item/vehicle_warranty_coverage_item.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/vehicle_warranty_coverage_item/vehicle_warranty_coverage_item.py",
+      "destination": "an_truck_portal/an_truck/doctype/vehicle_warranty_coverage_item/vehicle_warranty_coverage_item.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_claim_document/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_claim_document/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_claim_document/warranty_claim_document.json",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_claim_document/warranty_claim_document.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_claim_document/warranty_claim_document.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_claim_document/warranty_claim_document.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_claim_part/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_claim_part/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_claim_part/warranty_claim_part.json",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_claim_part/warranty_claim_part.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_claim_part/warranty_claim_part.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_claim_part/warranty_claim_part.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_claim_service/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_claim_service/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_claim_service/warranty_claim_service.json",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_claim_service/warranty_claim_service.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_claim_service/warranty_claim_service.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_claim_service/warranty_claim_service.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_coverage_category/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_coverage_category/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_coverage_category/warranty_coverage_category.json",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_coverage_category/warranty_coverage_category.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_coverage_category/warranty_coverage_category.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_coverage_category/warranty_coverage_category.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_coverage_item/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_coverage_item/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_coverage_item/warranty_coverage_item.json",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_coverage_item/warranty_coverage_item.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_coverage_item/warranty_coverage_item.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_coverage_item/warranty_coverage_item.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_coverage_template/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_coverage_template/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_coverage_template/warranty_coverage_template.json",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_coverage_template/warranty_coverage_template.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_coverage_template/warranty_coverage_template.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_coverage_template/warranty_coverage_template.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider/warranty_provider.json",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider/warranty_provider.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider/warranty_provider.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider/warranty_provider.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_branch/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_branch/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_branch/test_warranty_provider_branch.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_branch/test_warranty_provider_branch.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_branch/warranty_provider_branch.js",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_branch/warranty_provider_branch.js"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_branch/warranty_provider_branch.json",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_branch/warranty_provider_branch.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_branch/warranty_provider_branch.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_branch/warranty_provider_branch.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_contract/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_contract/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_contract/test_warranty_provider_contract.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_contract/test_warranty_provider_contract.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_contract/warranty_provider_contract.js",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_contract/warranty_provider_contract.js"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_contract/warranty_provider_contract.json",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_contract/warranty_provider_contract.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_contract/warranty_provider_contract.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_contract/warranty_provider_contract.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_user_access/__init__.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_user_access/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_user_access/warranty_provider_user_access.json",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_user_access/warranty_provider_user_access.json"
+    },
+    {
+      "source": "an_truck/an_truck/doctype/warranty_provider_user_access/warranty_provider_user_access.py",
+      "destination": "an_truck_portal/an_truck/doctype/warranty_provider_user_access/warranty_provider_user_access.py"
+    },
+    {
+      "source": "an_truck/an_truck/notification/new_provider_warranty_claim/__init__.py",
+      "destination": "an_truck_portal/an_truck/notification/new_provider_warranty_claim/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/notification/new_provider_warranty_claim/new_provider_warranty_claim.json",
+      "destination": "an_truck_portal/an_truck/notification/new_provider_warranty_claim/new_provider_warranty_claim.json"
+    },
+    {
+      "source": "an_truck/an_truck/notification/new_provider_warranty_claim/new_provider_warranty_claim.py",
+      "destination": "an_truck_portal/an_truck/notification/new_provider_warranty_claim/new_provider_warranty_claim.py"
+    },
+    {
+      "source": "an_truck/an_truck/notification/provider_claim_information_updated/__init__.py",
+      "destination": "an_truck_portal/an_truck/notification/provider_claim_information_updated/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/notification/provider_claim_information_updated/provider_claim_information_updated.json",
+      "destination": "an_truck_portal/an_truck/notification/provider_claim_information_updated/provider_claim_information_updated.json"
+    },
+    {
+      "source": "an_truck/an_truck/notification/provider_claim_information_updated/provider_claim_information_updated.py",
+      "destination": "an_truck_portal/an_truck/notification/provider_claim_information_updated/provider_claim_information_updated.py"
+    },
+    {
+      "source": "an_truck/an_truck/notification/warranty_final_documents_submitted/__init__.py",
+      "destination": "an_truck_portal/an_truck/notification/warranty_final_documents_submitted/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/notification/warranty_final_documents_submitted/warranty_final_documents_submitted.json",
+      "destination": "an_truck_portal/an_truck/notification/warranty_final_documents_submitted/warranty_final_documents_submitted.json"
+    },
+    {
+      "source": "an_truck/an_truck/notification/warranty_final_documents_submitted/warranty_final_documents_submitted.py",
+      "destination": "an_truck_portal/an_truck/notification/warranty_final_documents_submitted/warranty_final_documents_submitted.py"
+    },
+    {
+      "source": "an_truck/an_truck/page/__init__.py",
+      "destination": "an_truck_portal/an_truck/page/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/page/an_truck_portal/__init__.py",
+      "destination": "an_truck_portal/an_truck/page/an_truck_portal/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/page/an_truck_portal/an_truck_portal.js",
+      "destination": "an_truck_portal/an_truck/page/an_truck_portal/an_truck_portal.js"
+    },
+    {
+      "source": "an_truck/an_truck/page/an_truck_portal/an_truck_portal.json",
+      "destination": "an_truck_portal/an_truck/page/an_truck_portal/an_truck_portal.json"
+    },
+    {
+      "source": "an_truck/an_truck/page/warranty_dashboard/__init__.py",
+      "destination": "an_truck_portal/an_truck/page/warranty_dashboard/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/page/warranty_dashboard/warranty_dashboard.js",
+      "destination": "an_truck_portal/an_truck/page/warranty_dashboard/warranty_dashboard.js"
+    },
+    {
+      "source": "an_truck/an_truck/page/warranty_dashboard/warranty_dashboard.json",
+      "destination": "an_truck_portal/an_truck/page/warranty_dashboard/warranty_dashboard.json"
+    },
+    {
+      "source": "an_truck/an_truck/print_format/vehicle_warranty_certificate/__init__.py",
+      "destination": "an_truck_portal/an_truck/print_format/vehicle_warranty_certificate/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/print_format/vehicle_warranty_certificate/vehicle_warranty_certificate.json",
+      "destination": "an_truck_portal/an_truck/print_format/vehicle_warranty_certificate/vehicle_warranty_certificate.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/active_vehicle_warranties/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/active_vehicle_warranties/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/active_vehicle_warranties/active_vehicle_warranties.json",
+      "destination": "an_truck_portal/an_truck/report/active_vehicle_warranties/active_vehicle_warranties.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/active_vehicle_warranties/active_vehicle_warranties.py",
+      "destination": "an_truck_portal/an_truck/report/active_vehicle_warranties/active_vehicle_warranties.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/expiring_warranties/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/expiring_warranties/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/expiring_warranties/expiring_warranties.json",
+      "destination": "an_truck_portal/an_truck/report/expiring_warranties/expiring_warranties.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/expiring_warranties/expiring_warranties.py",
+      "destination": "an_truck_portal/an_truck/report/expiring_warranties/expiring_warranties.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/historical_warranty_backfill_preview/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/historical_warranty_backfill_preview/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/historical_warranty_backfill_preview/historical_warranty_backfill_preview.js",
+      "destination": "an_truck_portal/an_truck/report/historical_warranty_backfill_preview/historical_warranty_backfill_preview.js"
+    },
+    {
+      "source": "an_truck/an_truck/report/historical_warranty_backfill_preview/historical_warranty_backfill_preview.json",
+      "destination": "an_truck_portal/an_truck/report/historical_warranty_backfill_preview/historical_warranty_backfill_preview.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/historical_warranty_backfill_preview/historical_warranty_backfill_preview.py",
+      "destination": "an_truck_portal/an_truck/report/historical_warranty_backfill_preview/historical_warranty_backfill_preview.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/imported_vehicle_register/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/imported_vehicle_register/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/imported_vehicle_register/imported_vehicle_register.json",
+      "destination": "an_truck_portal/an_truck/report/imported_vehicle_register/imported_vehicle_register.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/imported_vehicle_register/imported_vehicle_register.py",
+      "destination": "an_truck_portal/an_truck/report/imported_vehicle_register/imported_vehicle_register.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/outside_warranty_repairs/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/outside_warranty_repairs/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/outside_warranty_repairs/outside_warranty_repairs.json",
+      "destination": "an_truck_portal/an_truck/report/outside_warranty_repairs/outside_warranty_repairs.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/outside_warranty_repairs/outside_warranty_repairs.py",
+      "destination": "an_truck_portal/an_truck/report/outside_warranty_repairs/outside_warranty_repairs.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/provider_performance/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/provider_performance/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/provider_performance/provider_performance.json",
+      "destination": "an_truck_portal/an_truck/report/provider_performance/provider_performance.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/provider_performance/provider_performance.py",
+      "destination": "an_truck_portal/an_truck/report/provider_performance/provider_performance.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_import_status/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/vehicle_import_status/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_import_status/vehicle_import_status.json",
+      "destination": "an_truck_portal/an_truck/report/vehicle_import_status/vehicle_import_status.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_import_status/vehicle_import_status.py",
+      "destination": "an_truck_portal/an_truck/report/vehicle_import_status/vehicle_import_status.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_profit_&_partner_share/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/vehicle_profit_&_partner_share/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_profit_&_partner_share/vehicle_profit_&_partner_share.js",
+      "destination": "an_truck_portal/an_truck/report/vehicle_profit_&_partner_share/vehicle_profit_&_partner_share.js"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_profit_&_partner_share/vehicle_profit_&_partner_share.py",
+      "destination": "an_truck_portal/an_truck/report/vehicle_profit_&_partner_share/vehicle_profit_&_partner_share.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_profit_and_partner_share/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/vehicle_profit_and_partner_share/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_profit_and_partner_share/test_vehicle_profit_and_partner_share.py",
+      "destination": "an_truck_portal/an_truck/report/vehicle_profit_and_partner_share/test_vehicle_profit_and_partner_share.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_profit_and_partner_share/vehicle_profit_and_partner_share.js",
+      "destination": "an_truck_portal/an_truck/report/vehicle_profit_and_partner_share/vehicle_profit_and_partner_share.js"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_profit_and_partner_share/vehicle_profit_and_partner_share.json",
+      "destination": "an_truck_portal/an_truck/report/vehicle_profit_and_partner_share/vehicle_profit_and_partner_share.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/vehicle_profit_and_partner_share/vehicle_profit_and_partner_share.py",
+      "destination": "an_truck_portal/an_truck/report/vehicle_profit_and_partner_share/vehicle_profit_and_partner_share.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_claim_history_by_vin/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_claim_history_by_vin/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_claim_history_by_vin/warranty_claim_history_by_vin.json",
+      "destination": "an_truck_portal/an_truck/report/warranty_claim_history_by_vin/warranty_claim_history_by_vin.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_claim_history_by_vin/warranty_claim_history_by_vin.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_claim_history_by_vin/warranty_claim_history_by_vin.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_claims/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_claims/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_claims/warranty_claims.json",
+      "destination": "an_truck_portal/an_truck/report/warranty_claims/warranty_claims.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_claims/warranty_claims.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_claims/warranty_claims.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_branch/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_branch/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_branch/warranty_cost_by_branch.json",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_branch/warranty_cost_by_branch.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_branch/warranty_cost_by_branch.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_branch/warranty_cost_by_branch.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_component/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_component/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_component/warranty_cost_by_component.json",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_component/warranty_cost_by_component.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_component/warranty_cost_by_component.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_component/warranty_cost_by_component.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_provider/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_provider/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_provider/warranty_cost_by_provider.json",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_provider/warranty_cost_by_provider.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_provider/warranty_cost_by_provider.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_provider/warranty_cost_by_provider.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_vehicle_model/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_vehicle_model/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_vehicle_model/warranty_cost_by_vehicle_model.json",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_vehicle_model/warranty_cost_by_vehicle_model.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_vehicle_model/warranty_cost_by_vehicle_model.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_vehicle_model/warranty_cost_by_vehicle_model.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_vin/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_vin/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_vin/warranty_cost_by_vin.json",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_vin/warranty_cost_by_vin.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_cost_by_vin/warranty_cost_by_vin.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_cost_by_vin/warranty_cost_by_vin.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_data_quality/__init__.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_data_quality/__init__.py"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_data_quality/warranty_data_quality.json",
+      "destination": "an_truck_portal/an_truck/report/warranty_data_quality/warranty_data_quality.json"
+    },
+    {
+      "source": "an_truck/an_truck/report/warranty_data_quality/warranty_data_quality.py",
+      "destination": "an_truck_portal/an_truck/report/warranty_data_quality/warranty_data_quality.py"
+    },
+    {
+      "source": "an_truck/an_truck/workspace/an_truck/an_truck.json",
+      "destination": "an_truck_portal/an_truck/workspace/an_truck/an_truck.json"
+    },
+    {
+      "source": "an_truck/api.py",
+      "destination": "an_truck_portal/legacy_api.py"
+    },
+    {
+      "source": "an_truck/financial_vouchers.py",
+      "destination": "an_truck_portal/financial_vouchers.py"
+    },
+    {
+      "source": "an_truck/fixtures/custom_field.json",
+      "destination": "an_truck_portal/fixtures/custom_field.json"
+    },
+    {
+      "source": "an_truck/patches/v1_0/__init__.py",
+      "destination": "an_truck_portal/patches/v1_0/__init__.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/add_company_warranty_timezone.py",
+      "destination": "an_truck_portal/patches/v1_0/add_company_warranty_timezone.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/add_national_address_fields.py",
+      "destination": "an_truck_portal/patches/v1_0/add_national_address_fields.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/add_sale_invoices_print_format.py",
+      "destination": "an_truck_portal/patches/v1_0/add_sale_invoices_print_format.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/add_supplier_commercial_registration.py",
+      "destination": "an_truck_portal/patches/v1_0/add_supplier_commercial_registration.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/add_vehicle_registration_fields.py",
+      "destination": "an_truck_portal/patches/v1_0/add_vehicle_registration_fields.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/add_vehicle_specification_receipt_field.py",
+      "destination": "an_truck_portal/patches/v1_0/add_vehicle_specification_receipt_field.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/add_warranty_phase6_indexes.py",
+      "destination": "an_truck_portal/patches/v1_0/add_warranty_phase6_indexes.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/add_warranty_phase6_query_indexes.py",
+      "destination": "an_truck_portal/patches/v1_0/add_warranty_phase6_query_indexes.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/add_warranty_reporting_indexes.py",
+      "destination": "an_truck_portal/patches/v1_0/add_warranty_reporting_indexes.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/create_custom_fields_and_roles.py",
+      "destination": "an_truck_portal/patches/v1_0/create_custom_fields_and_roles.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/extend_unified_transaction_fields.py",
+      "destination": "an_truck_portal/patches/v1_0/extend_unified_transaction_fields.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/index_vehicle_specification_links.py",
+      "destination": "an_truck_portal/patches/v1_0/index_vehicle_specification_links.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/recalculate_vehicle_costs.py",
+      "destination": "an_truck_portal/patches/v1_0/recalculate_vehicle_costs.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/restore_anyuan_quotation_design.py",
+      "destination": "an_truck_portal/patches/v1_0/restore_anyuan_quotation_design.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/setup_financial_vouchers.py",
+      "destination": "an_truck_portal/patches/v1_0/setup_financial_vouchers.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/setup_vehicle_quotation.py",
+      "destination": "an_truck_portal/patches/v1_0/setup_vehicle_quotation.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/setup_vehicle_warranty.py",
+      "destination": "an_truck_portal/patches/v1_0/setup_vehicle_warranty.py"
+    },
+    {
+      "source": "an_truck/patches/v1_0/verify_vehicle_specification_fields_empty.py",
+      "destination": "an_truck_portal/patches/v1_0/verify_vehicle_specification_fields_empty.py"
+    },
+    {
+      "source": "an_truck/portal.py",
+      "destination": "an_truck_portal/portal.py"
+    },
+    {
+      "source": "an_truck/portal_lookups.py",
+      "destination": "an_truck_portal/portal_lookups.py"
+    },
+    {
+      "source": "an_truck/portal_parties.py",
+      "destination": "an_truck_portal/portal_parties.py"
+    },
+    {
+      "source": "an_truck/portal_search.py",
+      "destination": "an_truck_portal/portal_search.py"
+    },
+    {
+      "source": "an_truck/print_formats/an_truck_voucher.html",
+      "destination": "an_truck_portal/print_formats/an_truck_voucher.html"
+    },
+    {
+      "source": "an_truck/print_formats/anyuan_quotation.css",
+      "destination": "an_truck_portal/print_formats/anyuan_quotation.css"
+    },
+    {
+      "source": "an_truck/print_formats/sale_invoices.json",
+      "destination": "an_truck_portal/print_formats/sale_invoices.json"
+    },
+    {
+      "source": "an_truck/print_formats/unified_vehicle_quotation.html",
+      "destination": "an_truck_portal/print_formats/unified_vehicle_quotation.html"
+    },
+    {
+      "source": "an_truck/public/css/an_truck.css",
+      "destination": "an_truck_portal/public/css/an_truck.css"
+    },
+    {
+      "source": "an_truck/public/css/portal.css",
+      "destination": "an_truck_portal/public/css/portal.css"
+    },
+    {
+      "source": "an_truck/public/css/warranty_dashboard.css",
+      "destination": "an_truck_portal/public/css/warranty_dashboard.css"
+    },
+    {
+      "source": "an_truck/public/css/warranty_provider.css",
+      "destination": "an_truck_portal/public/css/warranty_provider.css"
+    },
+    {
+      "source": "an_truck/public/js/landed_cost_voucher.js",
+      "destination": "an_truck_portal/public/js/landed_cost_voucher.js"
+    },
+    {
+      "source": "an_truck/public/js/payment_entry.js",
+      "destination": "an_truck_portal/public/js/payment_entry.js"
+    },
+    {
+      "source": "an_truck/public/js/purchase_invoice.js",
+      "destination": "an_truck_portal/public/js/purchase_invoice.js"
+    },
+    {
+      "source": "an_truck/public/js/purchase_order.js",
+      "destination": "an_truck_portal/public/js/purchase_order.js"
+    },
+    {
+      "source": "an_truck/public/js/purchase_receipt.js",
+      "destination": "an_truck_portal/public/js/purchase_receipt.js"
+    },
+    {
+      "source": "an_truck/public/js/sales_invoice_warranty.js",
+      "destination": "an_truck_portal/public/js/sales_invoice_warranty.js"
+    },
+    {
+      "source": "an_truck/public/js/vehicle_import_file.js",
+      "destination": "an_truck_portal/public/js/vehicle_import_file.js"
+    },
+    {
+      "source": "an_truck/public/js/vehicle_master_warranty.js",
+      "destination": "an_truck_portal/public/js/vehicle_master_warranty.js"
+    },
+    {
+      "source": "an_truck/public/js/vehicle_quotation.js",
+      "destination": "an_truck_portal/public/js/vehicle_quotation.js"
+    },
+    {
+      "source": "an_truck/public/js/warranty_claim.js",
+      "destination": "an_truck_portal/public/js/warranty_claim.js"
+    },
+    {
+      "source": "an_truck/public/js/warranty_provider_portal.js",
+      "destination": "an_truck_portal/public/js/warranty_provider_portal.js"
+    },
+    {
+      "source": "an_truck/quotation_presentation.py",
+      "destination": "an_truck_portal/quotation_presentation.py"
+    },
+    {
+      "source": "an_truck/serial_vehicle_cost.py",
+      "destination": "an_truck_portal/serial_vehicle_cost.py"
+    },
+    {
+      "source": "an_truck/services.py",
+      "destination": "an_truck_portal/services.py"
+    },
+    {
+      "source": "an_truck/tests/preview_anyuan_quotation.py",
+      "destination": "an_truck_portal/tests/preview_anyuan_quotation.py"
+    },
+    {
+      "source": "an_truck/tests/quotation_visual_review.cjs",
+      "destination": "an_truck_portal/tests/quotation_visual_review.cjs"
+    },
+    {
+      "source": "an_truck/tests/test_financial_vouchers.py",
+      "destination": "an_truck_portal/tests/test_financial_vouchers.py"
+    },
+    {
+      "source": "an_truck/tests/test_portal_lookups.py",
+      "destination": "an_truck_portal/tests/test_portal_lookups.py"
+    },
+    {
+      "source": "an_truck/tests/test_portal_parties.py",
+      "destination": "an_truck_portal/tests/test_portal_parties.py"
+    },
+    {
+      "source": "an_truck/tests/test_services.py",
+      "destination": "an_truck_portal/tests/test_services.py"
+    },
+    {
+      "source": "an_truck/tests/test_vehicle_master_specs.py",
+      "destination": "an_truck_portal/tests/test_vehicle_master_specs.py"
+    },
+    {
+      "source": "an_truck/tests/test_vehicle_quotation.py",
+      "destination": "an_truck_portal/tests/test_vehicle_quotation.py"
+    },
+    {
+      "source": "an_truck/tests/test_vehicle_specification_migration.py",
+      "destination": "an_truck_portal/tests/test_vehicle_specification_migration.py"
+    },
+    {
+      "source": "an_truck/tests/test_vehicle_specification_templates.py",
+      "destination": "an_truck_portal/tests/test_vehicle_specification_templates.py"
+    },
+    {
+      "source": "an_truck/tests/test_warranty.py",
+      "destination": "an_truck_portal/tests/test_warranty.py"
+    },
+    {
+      "source": "an_truck/transactions.py",
+      "destination": "an_truck_portal/transactions.py"
+    },
+    {
+      "source": "an_truck/vehicle_quotation.py",
+      "destination": "an_truck_portal/vehicle_quotation.py"
+    },
+    {
+      "source": "an_truck/voucher_permissions.py",
+      "destination": "an_truck_portal/voucher_permissions.py"
+    },
+    {
+      "source": "an_truck/warranty/__init__.py",
+      "destination": "an_truck_portal/warranty/__init__.py"
+    },
+    {
+      "source": "an_truck/warranty/access.py",
+      "destination": "an_truck_portal/warranty/access.py"
+    },
+    {
+      "source": "an_truck/warranty/activation.py",
+      "destination": "an_truck_portal/warranty/activation.py"
+    },
+    {
+      "source": "an_truck/warranty/backfill.py",
+      "destination": "an_truck_portal/warranty/backfill.py"
+    },
+    {
+      "source": "an_truck/warranty/claim.py",
+      "destination": "an_truck_portal/warranty/claim.py"
+    },
+    {
+      "source": "an_truck/warranty/portal_api.py",
+      "destination": "an_truck_portal/warranty/portal_api.py"
+    },
+    {
+      "source": "an_truck/warranty/quality.py",
+      "destination": "an_truck_portal/warranty/quality.py"
+    },
+    {
+      "source": "an_truck/warranty/reporting.py",
+      "destination": "an_truck_portal/warranty/reporting.py"
+    },
+    {
+      "source": "an_truck/warranty/setup.py",
+      "destination": "an_truck_portal/warranty/setup.py"
+    },
+    {
+      "source": "an_truck/warranty/tasks.py",
+      "destination": "an_truck_portal/warranty/tasks.py"
+    },
+    {
+      "source": "an_truck/warranty/timezone.py",
+      "destination": "an_truck_portal/warranty/timezone.py"
+    },
+    {
+      "source": "an_truck/warranty/workflow.py",
+      "destination": "an_truck_portal/warranty/workflow.py"
+    },
+    {
+      "source": "an_truck/workspace_sidebar/an_truck.json",
+      "destination": "an_truck_portal/workspace_sidebar/an_truck.json"
+    },
+    {
+      "source": "an_truck/www/warranty-provider.html",
+      "destination": "an_truck_portal/www/warranty-provider.html"
+    },
+    {
+      "source": "an_truck/www/warranty_provider.py",
+      "destination": "an_truck_portal/www/warranty_provider.py"
+    },
+    {
+      "source": "docs/anyuan_quotation_design_review.md",
+      "destination": "docs/source_application/anyuan_quotation_design_review.md"
+    },
+    {
+      "source": "docs/unified_vehicle_quotation.md",
+      "destination": "docs/source_application/unified_vehicle_quotation.md"
+    },
+    {
+      "source": "docs/vehicle_specification_templates.md",
+      "destination": "docs/source_application/vehicle_specification_templates.md"
+    },
+    {
+      "source": "docs/warranty-audit-2026-10-24.md",
+      "destination": "docs/source_application/warranty-audit-2026-10-24.md"
+    },
+    {
+      "source": "docs/warranty-operations.md",
+      "destination": "docs/source_application/warranty-operations.md"
+    },
+    {
+      "source": "docs/warranty-production-deployment.md",
+      "destination": "docs/source_application/warranty-production-deployment.md"
+    },
+    {
+      "source": "docs/warranty-uat-checklist.md",
+      "destination": "docs/source_application/warranty-uat-checklist.md"
+    },
+    {
+      "source": "license.txt",
+      "destination": "docs/source_application/license.txt"
+    },
+    {
+      "source": "AN_TRUCK_CODEX_HANDOFF.md",
+      "destination": "docs/source_application/AN_TRUCK_CODEX_HANDOFF.md"
+    }
+  ],
+  "reference_mappings": [
+    {
+      "file": "an_truck_portal/an_truck/doctype/vehicle_import_file/vehicle_import_file_dashboard.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/doctype/vehicle_master/test_vehicle_master.py",
+      "category": "internal/public executable package root",
+      "count": 8
+    },
+    {
+      "file": "an_truck_portal/an_truck/doctype/vehicle_master/vehicle_master.js",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/doctype/vehicle_master/vehicle_master.py",
+      "category": "internal/public executable package root",
+      "count": 2
+    },
+    {
+      "file": "an_truck_portal/an_truck/doctype/vehicle_specification_template/vehicle_specification_template.js",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/doctype/vehicle_specification_template/vehicle_specification_template.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/doctype/vehicle_warranty/vehicle_warranty.js",
+      "category": "internal/public executable package root",
+      "count": 2
+    },
+    {
+      "file": "an_truck_portal/an_truck/doctype/vehicle_warranty/vehicle_warranty.py",
+      "category": "internal/public executable package root",
+      "count": 4
+    },
+    {
+      "file": "an_truck_portal/an_truck/page/an_truck_portal/an_truck_portal.js",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/page/warranty_dashboard/warranty_dashboard.js",
+      "category": "internal/public executable package root",
+      "count": 2
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/active_vehicle_warranties/active_vehicle_warranties.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/expiring_warranties/expiring_warranties.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/historical_warranty_backfill_preview/historical_warranty_backfill_preview.js",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/historical_warranty_backfill_preview/historical_warranty_backfill_preview.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/outside_warranty_repairs/outside_warranty_repairs.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/provider_performance/provider_performance.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/vehicle_profit_&_partner_share/vehicle_profit_&_partner_share.js",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/vehicle_profit_&_partner_share/vehicle_profit_&_partner_share.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/vehicle_profit_and_partner_share/test_vehicle_profit_and_partner_share.py",
+      "category": "internal/public executable package root",
+      "count": 12
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/vehicle_profit_and_partner_share/vehicle_profit_and_partner_share.js",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/warranty_claim_history_by_vin/warranty_claim_history_by_vin.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/warranty_claims/warranty_claims.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/warranty_cost_by_branch/warranty_cost_by_branch.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/warranty_cost_by_component/warranty_cost_by_component.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/warranty_cost_by_provider/warranty_cost_by_provider.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/warranty_cost_by_vehicle_model/warranty_cost_by_vehicle_model.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/warranty_cost_by_vin/warranty_cost_by_vin.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/an_truck/report/warranty_data_quality/warranty_data_quality.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/patches/v1_0/add_vehicle_registration_fields.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/patches/v1_0/extend_unified_transaction_fields.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/patches/v1_0/restore_anyuan_quotation_design.py",
+      "category": "internal/public executable package root",
+      "count": 2
+    },
+    {
+      "file": "an_truck_portal/patches/v1_0/setup_financial_vouchers.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/patches/v1_0/setup_vehicle_quotation.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/patches/v1_0/setup_vehicle_warranty.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/portal.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/portal_lookups.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/portal_search.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/public/js/purchase_receipt.js",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/public/js/sales_invoice_warranty.js",
+      "category": "internal/public executable package root",
+      "count": 3
+    },
+    {
+      "file": "an_truck_portal/public/js/vehicle_import_file.js",
+      "category": "internal/public executable package root",
+      "count": 14
+    },
+    {
+      "file": "an_truck_portal/public/js/vehicle_master_warranty.js",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/public/js/vehicle_quotation.js",
+      "category": "internal/public executable package root",
+      "count": 2
+    },
+    {
+      "file": "an_truck_portal/public/js/warranty_provider_portal.js",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/services.py",
+      "category": "internal/public executable package root",
+      "count": 4
+    },
+    {
+      "file": "an_truck_portal/tests/test_financial_vouchers.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/tests/test_portal_lookups.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/tests/test_services.py",
+      "category": "internal/public executable package root",
+      "count": 3
+    },
+    {
+      "file": "an_truck_portal/tests/test_vehicle_master_specs.py",
+      "category": "internal/public executable package root",
+      "count": 2
+    },
+    {
+      "file": "an_truck_portal/tests/test_vehicle_quotation.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/tests/test_vehicle_specification_migration.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/tests/test_vehicle_specification_templates.py",
+      "category": "internal/public executable package root",
+      "count": 3
+    },
+    {
+      "file": "an_truck_portal/tests/test_warranty.py",
+      "category": "internal/public executable package root",
+      "count": 12
+    },
+    {
+      "file": "an_truck_portal/transactions.py",
+      "category": "internal/public executable package root",
+      "count": 3
+    },
+    {
+      "file": "an_truck_portal/vehicle_quotation.py",
+      "category": "internal/public executable package root",
+      "count": 3
+    },
+    {
+      "file": "an_truck_portal/warranty/access.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/warranty/backfill.py",
+      "category": "internal/public executable package root",
+      "count": 3
+    },
+    {
+      "file": "an_truck_portal/warranty/claim.py",
+      "category": "internal/public executable package root",
+      "count": 2
+    },
+    {
+      "file": "an_truck_portal/warranty/portal_api.py",
+      "category": "internal/public executable package root",
+      "count": 3
+    },
+    {
+      "file": "an_truck_portal/warranty/quality.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/warranty/reporting.py",
+      "category": "internal/public executable package root",
+      "count": 3
+    },
+    {
+      "file": "an_truck_portal/warranty/tasks.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "an_truck_portal/warranty/workflow.py",
+      "category": "internal/public executable package root",
+      "count": 2
+    },
+    {
+      "file": "an_truck_portal/www/warranty_provider.py",
+      "category": "internal/public executable package root",
+      "count": 1
+    },
+    {
+      "file": "docs/source_application/anyuan_quotation_design_review.md",
+      "category": "internal/public executable package root",
+      "count": 3
+    },
+    {
+      "file": "docs/source_application/unified_vehicle_quotation.md",
+      "category": "internal/public executable package root",
+      "count": 5
+    },
+    {
+      "file": "docs/source_application/vehicle_specification_templates.md",
+      "category": "internal/public executable package root",
+      "count": 3
+    },
+    {
+      "file": "docs/source_application/warranty-audit-2026-10-24.md",
+      "category": "internal/public executable package root",
+      "count": 1
+    }
+  ],
+  "translation_conflicts": [
+    {
+      "key": "Vehicle Master",
+      "kept": "سجل المركبات",
+      "source_alternative": "سجل المركبة",
+      "decision": "retain existing portal translation"
+    },
+    {
+      "key": "Purchase Receipt",
+      "kept": "استلام المشتريات",
+      "source_alternative": "استلام الشراء",
+      "decision": "retain existing portal translation"
+    }
+  ],
+  "merged_or_redundant_files": {
+    ".editorconfig": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    ".eslintrc": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    ".gitignore": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    ".pre-commit-config.yaml": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    "an_truck/__init__.py": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    "an_truck/config/__init__.py": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    "an_truck/hooks.py": "Merged into destination hooks; original hook inventory retained",
+    "an_truck/modules.txt": "Merged into destination module and patch declarations",
+    "an_truck/patches.txt": "Merged into destination module and patch declarations",
+    "an_truck/patches/__init__.py": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    "an_truck/public/.gitkeep": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    "an_truck/templates/__init__.py": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    "an_truck/templates/pages/__init__.py": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    "an_truck/tests/__init__.py": "Destination packaging/tooling or existing package marker retained; no business implementation omitted",
+    "an_truck/translations/ar.csv": "Merged into existing Arabic translations; see translation-decisions.json",
+    "pyproject.toml": "Destination packaging/tooling or existing package marker retained; no business implementation omitted"
+  }
+}

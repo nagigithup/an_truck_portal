@@ -52,7 +52,7 @@ async function load() {
 	const request = ++generation;
 	state.value = "loading";
 	try {
-		const data = await call("an_truck.portal_parties.list_parties", {
+		const data = await call("an_truck_portal.portal_parties.list_parties", {
 			doctype: doctype.value,
 			company: ctx.company,
 			filters: filters.value,
@@ -86,7 +86,7 @@ async function initialize() {
 	error.value = "";
 	try {
 		metadata.value = (
-			await call("an_truck.portal_parties.get_options", {
+			await call("an_truck_portal.portal_parties.get_options", {
 				doctype: doctype.value,
 				company: ctx.company,
 			})

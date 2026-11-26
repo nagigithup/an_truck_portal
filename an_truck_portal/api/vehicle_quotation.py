@@ -1,4 +1,5 @@
 """Portal-specific access boundary around the shared Quotation implementation."""
+
 import frappe
 from frappe import _
 
@@ -8,14 +9,16 @@ from an_truck_portal.access import require_access
 @frappe.whitelist()
 def template_options(item_code=None, search=""):
 	require_access()
-	from an_truck.vehicle_quotation import template_options as options
+	from an_truck_portal.vehicle_quotation import template_options as options
+
 	return [row.name for row in options(item_code, search)]
 
 
 @frappe.whitelist(methods=["POST"])
 def refresh_specifications(name):
 	require_access()
-	from an_truck.vehicle_quotation import refresh_specifications as refresh
+	from an_truck_portal.vehicle_quotation import refresh_specifications as refresh
+
 	return refresh(name)
 
 
@@ -31,9 +34,35 @@ def item_details(item_code, customer, company, price_list=None, transaction_date
 		frappe.get_doc("Price List", price_list).check_permission("read")
 	from erpnext.stock.get_item_details import get_item_details
 	from frappe.utils import flt, nowdate
-	result = get_item_details(frappe._dict({
-		"doctype": "Quotation", "item_code": item_code, "customer": customer, "company": company,
-		"selling_price_list": price_list, "transaction_date": transaction_date or nowdate(),
-		"qty": flt(qty) or 1, "currency": currency or (frappe.db.get_value("Price List", price_list, "currency") if price_list else frappe.get_cached_value("Company", company, "default_currency")),
-	}))
-	return {key: result.get(key) for key in ("item_name", "description", "stock_uom", "uom", "rate", "price_list_rate", "discount_percentage")}
+
+	result = get_item_details(
+		frappe._dict(
+			{
+				"doctype": "Quotation",
+				"item_code": item_code,
+				"customer": customer,
+				"company": company,
+				"selling_price_list": price_list,
+				"transaction_date": transaction_date or nowdate(),
+				"qty": flt(qty) or 1,
+				"currency": currency
+				or (
+					frappe.db.get_value("Price List", price_list, "currency")
+					if price_list
+					else frappe.get_cached_value("Company", company, "default_currency")
+				),
+			}
+		)
+	)
+	return {
+		key: result.get(key)
+		for key in (
+			"item_name",
+			"description",
+			"stock_uom",
+			"uom",
+			"rate",
+			"price_list_rate",
+			"discount_percentage",
+		)
+	}

@@ -46,7 +46,7 @@ async function search(value = "") {
 		const rows = props.link.method
 			? await call(props.link.method, { ...props.link, method: undefined, search: value })
 			: props.link.field
-			? await call("an_truck.portal_parties.link_options", {
+			? await call("an_truck_portal.portal_parties.link_options", {
 					...props.link,
 					search: value,
 				})

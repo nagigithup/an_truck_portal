@@ -1,0 +1,520 @@
+{
+  "baseline": {
+    "AN Truck Settings": {
+      "count": 1,
+      "sha256": "8013b26b4ff51e681be73602921d8104d00fce93738cb70bfad84e1d6b655146"
+    },
+    "Vehicle Import File": {
+      "count": 15,
+      "sha256": "d3f7dc4961e72782c3ea21100a2bd7bbf116cbd423530228fa1cd198b1bee0ca"
+    },
+    "Vehicle Master": {
+      "count": 32,
+      "sha256": "dd5f3697bd95fd9d4c8dc296dd49901b75d654dd5c8664297023b1bee3393841"
+    },
+    "Vehicle Specification Template": {
+      "count": 4,
+      "sha256": "0df3ba91d812180fb7f23c17a3a5a947d47cfa960539e26fd4bf446f919f8c10"
+    },
+    "Vehicle Technical Specification": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Vehicle Warranty": {
+      "count": 1,
+      "sha256": "dbf6fa9f003dbbc7dfa18127a4c018e898c13aa025510f151c3a9ce31a9a8492"
+    },
+    "Vehicle Warranty Coverage Item": {
+      "count": 1,
+      "sha256": "01a249e51d751afb17d4bc2ef8b88d348d30978048278e5dfc9605136faab4de"
+    },
+    "Warranty Claim Document": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Warranty Claim Part": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Warranty Claim Service": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Warranty Coverage Category": {
+      "count": 1,
+      "sha256": "83cb99e12860ec5d6d2679855be84bd87be167c9dc36a1211fb6fd65354c5d76"
+    },
+    "Warranty Coverage Item": {
+      "count": 1,
+      "sha256": "dafa41f74355a41c523ac660f1739e4d13f8e04e3a57f77a2889702d92181326"
+    },
+    "Warranty Coverage Template": {
+      "count": 1,
+      "sha256": "0b7ae5d15e5999f6f15cf28cadd942e6be34871279c7c17ea0b061983b8a3bf6"
+    },
+    "Warranty Provider": {
+      "count": 2,
+      "sha256": "0718b63e8a9f4e77e4cd7354eafccf14b4c937392c44281c07812ed7a4c3390e"
+    },
+    "Warranty Provider Branch": {
+      "count": 1,
+      "sha256": "f5b36dc8be047b1978f036b885c561f86eb8e2223d0e30f6233844d67868d14c"
+    },
+    "Warranty Provider Contract": {
+      "count": 1,
+      "sha256": "9318da55c7316bda3fbf780f54d54a7ceeff30398b1ae3e6a5e67880fdd10388"
+    },
+    "Warranty Provider User Access": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Center Sales Report": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Warranty Claim": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Quotation": {
+      "count": 7,
+      "sha256": "e4a8de9e34e6ca9bcdde15bad7cc7f7065d0f010baf2e1edd0bb9eceb18cf39f"
+    },
+    "Quotation Item": {
+      "count": 7,
+      "sha256": "e946f59243f1769815c02dffbc61ec4cf69503ea87975a9cc133daf25e10e660"
+    },
+    "Sales Order": {
+      "count": 6,
+      "sha256": "fa71a0e104daac06e145fc81ae3c558ea512d4b8153a533f7359140d0d0c5937"
+    },
+    "Sales Order Item": {
+      "count": 6,
+      "sha256": "eb29c28cd012ac9a6018661ad1bd3f7d8f409bf86561833948b9d454a8a369ec"
+    },
+    "Sales Invoice": {
+      "count": 42,
+      "sha256": "9a0705b8639a3d3b4a1570bce36d9bf18d4d3d25613c97439d0e4947f240addc"
+    },
+    "Sales Invoice Item": {
+      "count": 46,
+      "sha256": "a89930565e6bba8cd0b07d97fc1eaaf120cbe1960d903cfa43b31037f842ee83"
+    },
+    "Delivery Note": {
+      "count": 7,
+      "sha256": "0f2d75d8c6615a7bb2f93831529dc72540e25cf8f44b391e1d6d104f8f49e1a5"
+    },
+    "Delivery Note Item": {
+      "count": 7,
+      "sha256": "3c633160f58ff0627719fa992d4bf083348e99f16f3b51d41555cf3a64f8b5f3"
+    },
+    "Purchase Order": {
+      "count": 13,
+      "sha256": "b600fb92990dc6a7c45762a11bc7ae37bd9110537c52ff319d044e0ca91b3c8f"
+    },
+    "Purchase Order Item": {
+      "count": 14,
+      "sha256": "9c356c67d161345745f25c1645e0d8765de7c33b2eba43f59a41cfadeab686ab"
+    },
+    "Purchase Receipt": {
+      "count": 11,
+      "sha256": "02e94b9167fbd29d870a9822e870d44ac46f4423e605dcfa4afb9e31d938d441"
+    },
+    "Purchase Receipt Item": {
+      "count": 12,
+      "sha256": "94ea73b4b5fb2d464db654110f20130cc7f2fb5caf472c1ac25157ba5348aa85"
+    },
+    "Purchase Invoice": {
+      "count": 5,
+      "sha256": "01a116a0bddc339e46202e1e27ecc0f372d671063c240424319c94a68b925fea"
+    },
+    "Purchase Invoice Item": {
+      "count": 5,
+      "sha256": "c7353486d6cbcfe82da23479eac31c3952864610ff3487e52dcc5d03e4d05b8d"
+    },
+    "Payment Entry": {
+      "count": 32,
+      "sha256": "fa0b51c85ca253bec82615a3ec0ecb11612dada42d414b0297df3001fe6a0939"
+    },
+    "Payment Entry Reference": {
+      "count": 21,
+      "sha256": "1ca78abb7f3ce08c068eaa845e494e72ee192d71df109f4530fd794cfeb7d732"
+    },
+    "Landed Cost Voucher": {
+      "count": 12,
+      "sha256": "909ba803abb5fa89969ea208b009bcc0a567513101590b01760899ab245a2958"
+    },
+    "Landed Cost Item": {
+      "count": 14,
+      "sha256": "6c5d1862ffa24f1b96e67fbe270f2b6a1a4985369a36fe72195ed3711cae1144"
+    },
+    "Stock Reconciliation": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Stock Reconciliation Item": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Stock Entry": {
+      "count": 4,
+      "sha256": "69674e2997beb19f0bd86aeda003aaa4016dc459d0bc5f1747326860cb69d861"
+    },
+    "Stock Entry Detail": {
+      "count": 4,
+      "sha256": "5ed9e2344e8cb89d89bd60eea646fdc5a47b3534852e26775c077b8b77333af8"
+    },
+    "GL Entry": {
+      "count": 321,
+      "sha256": "45bfd5de915afbc29eacef3f845b60c40b506f74b362ccff34dedd8560e34ae3"
+    },
+    "Stock Ledger Entry": {
+      "count": 79,
+      "sha256": "7ac7d7b5cb6f37911852ae0db36d935e457894d7072501fae5094b8efac84c8f"
+    },
+    "Bin": {
+      "count": 10,
+      "sha256": "86ff3daca2aa7ec95be0e0ef3954ce1e520d7963c0f6aea93312dcf277e03d07"
+    },
+    "Serial No": {
+      "count": 32,
+      "sha256": "f6d1453d37c30ff7d2a2c4f48b42b435caef15344266ecacf8c063abfec51c34"
+    },
+    "Serial and Batch Bundle": {
+      "count": 27,
+      "sha256": "174b50d21d01389222b03c45a7eb486f767331eb06133d7d3780915d182cf79e"
+    },
+    "Serial and Batch Entry": {
+      "count": 47,
+      "sha256": "ce2f995161b2ae9a1d0341dbfba29cceab2b1de80bc0d9628209783e935c3ffa"
+    },
+    "Customer": {
+      "count": 19,
+      "sha256": "edb9197ecef487f1110920ad80379f07009c8c085290c7531b89875a69268cbc"
+    },
+    "Supplier": {
+      "count": 15,
+      "sha256": "7f9b1a5cd0ece5f3ff2fc694d171664024323ffa77e97f8164ffad889a8e83b3"
+    },
+    "Address": {
+      "count": 1,
+      "sha256": "a8fa7a0739bf3777c4a3cecc7014babbce440103a5773b6f1d734261a82eb69e"
+    },
+    "Dynamic Link": {
+      "count": 1,
+      "sha256": "b338a2e132b04e7d022ea8f7e67b5e79177921d2bb9e5c0775923ad4f1cbb82e"
+    },
+    "Contact": {
+      "count": 17,
+      "sha256": "a34b9e3895cce9e27d38341a47b2237e13182be502ed96b83ae8d9900b506e50"
+    },
+    "Item": {
+      "count": 1399,
+      "sha256": "8678b6cb011f920fe0d2e74c64754e6ea4d4fe8830bf40b54c75d1aabfaa70b0"
+    },
+    "Item Price": {
+      "count": 2047,
+      "sha256": "55c653e9969d9ddb54b13f858397fbb3dc4c4359b59482ad79043b7df593f53a"
+    },
+    "Price List": {
+      "count": 9,
+      "sha256": "1dc9cb47e424a2387363fe5fe48c263a2807ccbe02bbb6b688b50dc73eb57a44"
+    },
+    "Warehouse": {
+      "count": 129,
+      "sha256": "3ca823e56a2bc72eadf742821cbe36ccf3aef4f30638064b44a9b512d075a3b0"
+    },
+    "Company": {
+      "count": 23,
+      "sha256": "b44bb004f5e562a21a6f9847da7a2e5ff67e830bbdc0e1102619a97b18ae26cb"
+    },
+    "File": {
+      "count": 24,
+      "sha256": "6f3b1b1a17914bcb347170b469fe5212a318b6eb650a9b5bf059c9ca4c61e8c3"
+    },
+    "Version": {
+      "count": 292,
+      "sha256": "d78c7d891f2f64bce1f834d9082045a8f76e89b307021630f3191ae10585a440"
+    },
+    "Comment": {
+      "count": 176,
+      "sha256": "9daf2a89af64cb98186995695fcc4341a89d2a6989c704f4c0150ce80637aac8"
+    },
+    "Communication": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "final": {
+    "AN Truck Settings": {
+      "count": 1,
+      "sha256": "8013b26b4ff51e681be73602921d8104d00fce93738cb70bfad84e1d6b655146"
+    },
+    "Vehicle Import File": {
+      "count": 15,
+      "sha256": "d3f7dc4961e72782c3ea21100a2bd7bbf116cbd423530228fa1cd198b1bee0ca"
+    },
+    "Vehicle Master": {
+      "count": 32,
+      "sha256": "dd5f3697bd95fd9d4c8dc296dd49901b75d654dd5c8664297023b1bee3393841"
+    },
+    "Vehicle Specification Template": {
+      "count": 4,
+      "sha256": "0df3ba91d812180fb7f23c17a3a5a947d47cfa960539e26fd4bf446f919f8c10"
+    },
+    "Vehicle Technical Specification": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Vehicle Warranty": {
+      "count": 1,
+      "sha256": "dbf6fa9f003dbbc7dfa18127a4c018e898c13aa025510f151c3a9ce31a9a8492"
+    },
+    "Vehicle Warranty Coverage Item": {
+      "count": 1,
+      "sha256": "01a249e51d751afb17d4bc2ef8b88d348d30978048278e5dfc9605136faab4de"
+    },
+    "Warranty Claim Document": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Warranty Claim Part": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Warranty Claim Service": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Warranty Coverage Category": {
+      "count": 1,
+      "sha256": "83cb99e12860ec5d6d2679855be84bd87be167c9dc36a1211fb6fd65354c5d76"
+    },
+    "Warranty Coverage Item": {
+      "count": 1,
+      "sha256": "dafa41f74355a41c523ac660f1739e4d13f8e04e3a57f77a2889702d92181326"
+    },
+    "Warranty Coverage Template": {
+      "count": 1,
+      "sha256": "0b7ae5d15e5999f6f15cf28cadd942e6be34871279c7c17ea0b061983b8a3bf6"
+    },
+    "Warranty Provider": {
+      "count": 2,
+      "sha256": "0718b63e8a9f4e77e4cd7354eafccf14b4c937392c44281c07812ed7a4c3390e"
+    },
+    "Warranty Provider Branch": {
+      "count": 1,
+      "sha256": "f5b36dc8be047b1978f036b885c561f86eb8e2223d0e30f6233844d67868d14c"
+    },
+    "Warranty Provider Contract": {
+      "count": 1,
+      "sha256": "9318da55c7316bda3fbf780f54d54a7ceeff30398b1ae3e6a5e67880fdd10388"
+    },
+    "Warranty Provider User Access": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Center Sales Report": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Warranty Claim": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Quotation": {
+      "count": 7,
+      "sha256": "e4a8de9e34e6ca9bcdde15bad7cc7f7065d0f010baf2e1edd0bb9eceb18cf39f"
+    },
+    "Quotation Item": {
+      "count": 7,
+      "sha256": "e946f59243f1769815c02dffbc61ec4cf69503ea87975a9cc133daf25e10e660"
+    },
+    "Sales Order": {
+      "count": 6,
+      "sha256": "fa71a0e104daac06e145fc81ae3c558ea512d4b8153a533f7359140d0d0c5937"
+    },
+    "Sales Order Item": {
+      "count": 6,
+      "sha256": "eb29c28cd012ac9a6018661ad1bd3f7d8f409bf86561833948b9d454a8a369ec"
+    },
+    "Sales Invoice": {
+      "count": 42,
+      "sha256": "9a0705b8639a3d3b4a1570bce36d9bf18d4d3d25613c97439d0e4947f240addc"
+    },
+    "Sales Invoice Item": {
+      "count": 46,
+      "sha256": "a89930565e6bba8cd0b07d97fc1eaaf120cbe1960d903cfa43b31037f842ee83"
+    },
+    "Delivery Note": {
+      "count": 7,
+      "sha256": "0f2d75d8c6615a7bb2f93831529dc72540e25cf8f44b391e1d6d104f8f49e1a5"
+    },
+    "Delivery Note Item": {
+      "count": 7,
+      "sha256": "3c633160f58ff0627719fa992d4bf083348e99f16f3b51d41555cf3a64f8b5f3"
+    },
+    "Purchase Order": {
+      "count": 13,
+      "sha256": "b600fb92990dc6a7c45762a11bc7ae37bd9110537c52ff319d044e0ca91b3c8f"
+    },
+    "Purchase Order Item": {
+      "count": 14,
+      "sha256": "9c356c67d161345745f25c1645e0d8765de7c33b2eba43f59a41cfadeab686ab"
+    },
+    "Purchase Receipt": {
+      "count": 11,
+      "sha256": "02e94b9167fbd29d870a9822e870d44ac46f4423e605dcfa4afb9e31d938d441"
+    },
+    "Purchase Receipt Item": {
+      "count": 12,
+      "sha256": "94ea73b4b5fb2d464db654110f20130cc7f2fb5caf472c1ac25157ba5348aa85"
+    },
+    "Purchase Invoice": {
+      "count": 5,
+      "sha256": "01a116a0bddc339e46202e1e27ecc0f372d671063c240424319c94a68b925fea"
+    },
+    "Purchase Invoice Item": {
+      "count": 5,
+      "sha256": "c7353486d6cbcfe82da23479eac31c3952864610ff3487e52dcc5d03e4d05b8d"
+    },
+    "Payment Entry": {
+      "count": 32,
+      "sha256": "fa0b51c85ca253bec82615a3ec0ecb11612dada42d414b0297df3001fe6a0939"
+    },
+    "Payment Entry Reference": {
+      "count": 21,
+      "sha256": "1ca78abb7f3ce08c068eaa845e494e72ee192d71df109f4530fd794cfeb7d732"
+    },
+    "Landed Cost Voucher": {
+      "count": 12,
+      "sha256": "909ba803abb5fa89969ea208b009bcc0a567513101590b01760899ab245a2958"
+    },
+    "Landed Cost Item": {
+      "count": 14,
+      "sha256": "6c5d1862ffa24f1b96e67fbe270f2b6a1a4985369a36fe72195ed3711cae1144"
+    },
+    "Stock Reconciliation": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Stock Reconciliation Item": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Stock Entry": {
+      "count": 4,
+      "sha256": "69674e2997beb19f0bd86aeda003aaa4016dc459d0bc5f1747326860cb69d861"
+    },
+    "Stock Entry Detail": {
+      "count": 4,
+      "sha256": "5ed9e2344e8cb89d89bd60eea646fdc5a47b3534852e26775c077b8b77333af8"
+    },
+    "GL Entry": {
+      "count": 321,
+      "sha256": "45bfd5de915afbc29eacef3f845b60c40b506f74b362ccff34dedd8560e34ae3"
+    },
+    "Stock Ledger Entry": {
+      "count": 79,
+      "sha256": "7ac7d7b5cb6f37911852ae0db36d935e457894d7072501fae5094b8efac84c8f"
+    },
+    "Bin": {
+      "count": 10,
+      "sha256": "86ff3daca2aa7ec95be0e0ef3954ce1e520d7963c0f6aea93312dcf277e03d07"
+    },
+    "Serial No": {
+      "count": 32,
+      "sha256": "f6d1453d37c30ff7d2a2c4f48b42b435caef15344266ecacf8c063abfec51c34"
+    },
+    "Serial and Batch Bundle": {
+      "count": 27,
+      "sha256": "174b50d21d01389222b03c45a7eb486f767331eb06133d7d3780915d182cf79e"
+    },
+    "Serial and Batch Entry": {
+      "count": 47,
+      "sha256": "ce2f995161b2ae9a1d0341dbfba29cceab2b1de80bc0d9628209783e935c3ffa"
+    },
+    "Customer": {
+      "count": 19,
+      "sha256": "edb9197ecef487f1110920ad80379f07009c8c085290c7531b89875a69268cbc"
+    },
+    "Supplier": {
+      "count": 15,
+      "sha256": "7f9b1a5cd0ece5f3ff2fc694d171664024323ffa77e97f8164ffad889a8e83b3"
+    },
+    "Address": {
+      "count": 1,
+      "sha256": "a8fa7a0739bf3777c4a3cecc7014babbce440103a5773b6f1d734261a82eb69e"
+    },
+    "Dynamic Link": {
+      "count": 1,
+      "sha256": "b338a2e132b04e7d022ea8f7e67b5e79177921d2bb9e5c0775923ad4f1cbb82e"
+    },
+    "Contact": {
+      "count": 17,
+      "sha256": "a34b9e3895cce9e27d38341a47b2237e13182be502ed96b83ae8d9900b506e50"
+    },
+    "Item": {
+      "count": 1399,
+      "sha256": "8678b6cb011f920fe0d2e74c64754e6ea4d4fe8830bf40b54c75d1aabfaa70b0"
+    },
+    "Item Price": {
+      "count": 2047,
+      "sha256": "55c653e9969d9ddb54b13f858397fbb3dc4c4359b59482ad79043b7df593f53a"
+    },
+    "Price List": {
+      "count": 9,
+      "sha256": "1dc9cb47e424a2387363fe5fe48c263a2807ccbe02bbb6b688b50dc73eb57a44"
+    },
+    "Warehouse": {
+      "count": 129,
+      "sha256": "3ca823e56a2bc72eadf742821cbe36ccf3aef4f30638064b44a9b512d075a3b0"
+    },
+    "Company": {
+      "count": 23,
+      "sha256": "b44bb004f5e562a21a6f9847da7a2e5ff67e830bbdc0e1102619a97b18ae26cb"
+    },
+    "File": {
+      "count": 24,
+      "sha256": "6f3b1b1a17914bcb347170b469fe5212a318b6eb650a9b5bf059c9ca4c61e8c3"
+    },
+    "Version": {
+      "count": 292,
+      "sha256": "d78c7d891f2f64bce1f834d9082045a8f76e89b307021630f3191ae10585a440"
+    },
+    "Comment": {
+      "count": 176,
+      "sha256": "9daf2a89af64cb98186995695fcc4341a89d2a6989c704f4c0150ce80637aac8"
+    },
+    "Communication": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "exact_match": true,
+  "scheduler_history_before": {
+    "count": 104,
+    "sha256": "11cb7824e954a6eca543f69a7862815dda0cc0852a38a325286100236d5136e3"
+  },
+  "scheduler_history_after": {
+    "count": 104,
+    "sha256": "11cb7824e954a6eca543f69a7862815dda0cc0852a38a325286100236d5136e3"
+  },
+  "scheduler_history_exact_match": true,
+  "final_installed_apps": [
+    "frappe",
+    "erpnext",
+    "fareej_auction_deposit",
+    "talab",
+    "pos_next",
+    "china_truck",
+    "an_prints",
+    "an_truck_portal",
+    "hala",
+    "hrms",
+    "nagi_attendance",
+    "ksa_compliance",
+    "medatronics"
+  ],
+  "active_legacy_references": []
+}

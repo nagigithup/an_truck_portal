@@ -1,202 +1,202 @@
-"source","target","context","comments"
-"Home","الرئيسية","",""
-"Dashboard","لوحة المعلومات","",""
-"Import Management","إدارة الاستيراد","",""
-"Vehicle Import Files","ملفات استيراد المركبات","",""
-"Purchasing","المشتريات","",""
-"Suppliers","الموردون","",""
-"Purchase Orders","أوامر الشراء","",""
-"Purchase Receipts","استلام المشتريات","",""
-"Purchase Receipt","استلام المشتريات","",""
-"Purchase Receipt Details","تفاصيل استلام المشتريات","",""
-"Purchase Invoices","فواتير الشراء","",""
-"Supplier Payments","دفعات الموردين","",""
-"Landed Cost Vouchers","سندات تكاليف الاستيراد","",""
-"Vehicles","المركبات","",""
-"Vehicle Master","سجل المركبات","",""
-"Vehicle Inspections","فحص المركبات","",""
-"Sales","المبيعات","",""
-"Customers","العملاء","",""
-"Quotations","عروض أسعار البيع","",""
-"Sales Orders","أوامر البيع","",""
-"Sales Invoices","فواتير المبيعات","",""
-"Customer Payments","دفعات العملاء","",""
-"Open Vehicle Import Files","ملفات الاستيراد المفتوحة","",""
-"Awaiting VIN Entry","بانتظار إدخال رقم الهيكل","",""
-"Awaiting Vehicle Master Completion","بانتظار استكمال ملف المركبة","",""
-"Vehicles Ready for Sale","مركبات جاهزة للبيع","",""
-"Open Sales Orders","أوامر البيع المفتوحة","",""
-"Unpaid Customer Invoices","فواتير العملاء غير المسددة","",""
-"Unpaid Supplier Invoices","فواتير الموردين غير المسددة","",""
-"Open Desk","فتح المكتب","",""
-"Sign out","تسجيل الخروج","",""
-"All companies","كل الشركات","",""
-"Search VIN, file, supplier, customer…","ابحث عن رقم الهيكل أو الملف أو المورد أو العميل…","",""
-"Not available","غير متاح","",""
-"No records","لا توجد سجلات","",""
-"No records found","لم يتم العثور على سجلات","",""
-"Recently updated import files","ملفات الاستيراد المحدثة مؤخراً","",""
-"Vehicles requiring attention","مركبات تتطلب المتابعة","",""
-"Open in Desk","فتح في المكتب","",""
-"Close File","إقفال الملف","",""
-"Close Vehicle Import File","إقفال ملف استيراد المركبة","",""
-"This file will be marked as completed and no further changes will be allowed through AN Truck Portal.","سيتم وضع علامة مكتمل على الملف ولن يُسمح بأي تغييرات أخرى من خلال بوابة AN Truck.","",""
-"Vehicle Import File completed successfully.","تم إقفال ملف استيراد المركبة بنجاح.","",""
-"This Vehicle Import File is completed and is read-only in AN Truck Portal.","ملف استيراد المركبة مكتمل ومتاح للقراءة فقط في بوابة AN Truck.","",""
-"Only a fully received Vehicle Import File can be completed.","لا يمكن إقفال ملف استيراد المركبة إلا إذا كان مستلماً بالكامل.","",""
-"Not permitted to create Purchase Invoice.","غير مسموح بإنشاء فاتورة شراء.","",""
-"Purchase Order must be submitted before invoicing.","يجب اعتماد أمر الشراء قبل إنشاء الفاتورة.","",""
-"Purchase Order is not linked to a Vehicle Import File.","أمر الشراء غير مرتبط بملف استيراد مركبة.","",""
-"All items in this Purchase Order have already been invoiced.","تمت فوترة جميع أصناف أمر الشراء مسبقاً.","",""
-"Select at least one item to invoice.","اختر صنفاً واحداً على الأقل للفوترة.","",""
-"Invoice quantity for Item {0} must be positive and cannot exceed {1}.","يجب أن تكون كمية فاتورة الصنف {0} موجبة وألا تتجاوز {1}.","",""
-"Draft Purchase Invoice {0} already exists for this Purchase Order.","توجد مسودة فاتورة شراء {0} بالفعل لأمر الشراء هذا.","",""
-"This Purchase Order is not eligible for invoicing.","أمر الشراء هذا غير مؤهل للفوترة.","",""
-"This payment is not a supplier payment.","هذه الدفعة ليست دفعة مورد.","",""
-"Payment Entry is not linked to this Purchase Invoice.","قيد الدفع غير مرتبط بفاتورة الشراء هذه.","",""
-"Not permitted to create Payment Entry.","غير مسموح بإنشاء قيد دفع.","",""
-"This Purchase Invoice has no outstanding balance.","لا يوجد رصيد مستحق على فاتورة الشراء هذه.","",""
-"Unable to safely process this payment. Please reopen the form and try again.","تعذرت معالجة الدفعة بأمان. أعد فتح النموذج وحاول مرة أخرى.","",""
-"Payment amount must be greater than zero and cannot exceed the outstanding amount.","يجب أن يكون مبلغ الدفعة أكبر من صفر وألا يتجاوز المبلغ المستحق.","",""
-"Mode of Payment is required.","طريقة الدفع مطلوبة.","",""
-"Mode of Payment {0} is disabled.","طريقة الدفع {0} معطلة.","",""
-"No account is configured for Mode of Payment {0}.","لا يوجد حساب مهيأ لطريقة الدفع {0}.","",""
-"Company is required.","الشركة مطلوبة.","",""
-"Customer is required.","العميل مطلوب.","",""
-"Source document is required.","المستند المصدر مطلوب.","",""
-"No remaining items are available for this document.","لا توجد أصناف متبقية متاحة لهذا المستند.","",""
-"Draft {0} {1} already exists for this source.","توجد مسودة {0} {1} بالفعل لهذا المصدر.","",""
-"Select at least one item.","اختر صنفاً واحداً على الأقل.","",""
-"Quantity cannot exceed the remaining source quantity.","لا يمكن أن تتجاوز الكمية الكمية المتبقية في المستند المصدر.","",""
-"Unable to safely process this document. Please reopen the form and try again.","تعذرت معالجة هذا المستند بأمان. أعد فتح النموذج وحاول مرة أخرى.","",""
-"This Sales Invoice has no outstanding balance.","لا يوجد رصيد مستحق على فاتورة المبيعات هذه.","",""
-"This payment is not a customer payment.","هذه الدفعة ليست دفعة عميل.","",""
-"Payment Entry is not linked to this Sales Invoice.","قيد الدفع غير مرتبط بفاتورة المبيعات هذه.","",""
-"Sales Invoice must be submitted before delivering a vehicle.","يجب اعتماد فاتورة المبيعات قبل تسليم المركبة.","",""
-"This Sales Invoice already includes the stock delivery movement.","تتضمن فاتورة المبيعات هذه حركة تسليم المخزون بالفعل.","",""
-"Not permitted to create and submit Delivery Note.","غير مسموح بإنشاء واعتماد سند تسليم.","",""
-"This Sales Invoice is not linked to any vehicles.","فاتورة المبيعات هذه غير مرتبطة بأي مركبات.","",""
-"All vehicles linked to this Sales Invoice have already been delivered.","تم تسليم جميع المركبات المرتبطة بفاتورة المبيعات هذه.","",""
-"Unable to safely confirm delivery. Please reopen the form and try again.","تعذر تأكيد التسليم بأمان. أعد فتح النموذج وحاول مرة أخرى.","",""
-"Select a vehicle linked to this Sales Invoice.","اختر مركبة مرتبطة بفاتورة المبيعات هذه.","",""
-"Vehicle {0} has already been delivered.","تم تسليم المركبة {0} مسبقاً.","",""
-"The selected vehicle is not linked to a Sales Order.","المركبة المحددة غير مرتبطة بأمر بيع.","",""
-"The selected vehicle is not linked to a Vehicle Import File.","المركبة المحددة غير مرتبطة بملف استيراد مركبة.","",""
-"No eligible delivery source was found for the selected vehicle.","لم يتم العثور على مستند مصدر مؤهل لتسليم المركبة المحددة.","",""
-"Vehicle Delivery Note must be submitted.","يجب اعتماد سند تسليم المركبة.","",""
-"Vehicle delivery acknowledgment was not found.","لم يتم العثور على إقرار تسليم المركبة.","",""
-"Select Sales Order or Sales Invoice as delivery source.","اختر أمر بيع أو فاتورة مبيعات كمصدر للتسليم.","",""
-"Select a valid sales document.","اختر مستند مبيعات صالحاً.","",""
-"Sales document must be submitted before delivering a vehicle.","يجب اعتماد مستند المبيعات قبل تسليم المركبة.","",""
-"This sales document is not linked to any vehicles.","مستند المبيعات هذا غير مرتبط بأي مركبات.","",""
-"All vehicles linked to this sales document have already been delivered.","تم تسليم جميع المركبات المرتبطة بمستند المبيعات هذا.","",""
-"Select a vehicle linked to this sales document.","اختر مركبة مرتبطة بمستند المبيعات هذا.","",""
-"Vehicle {0} is selected more than once.","تم اختيار المركبة {0} أكثر من مرة.","",""
-"This item is not in the truck spare parts item group.","هذا الصنف ليس ضمن مجموعة قطع غيار الشاحنات.","",""
-"Item Code cannot be changed in the portal.","لا يمكن تغيير رمز الصنف في البوابة.","",""
-"Item Code is required.","رمز الصنف مطلوب.","",""
-"Item Name is required.","اسم الصنف مطلوب.","",""
-"Item Group is required.","مجموعة الأصناف مطلوبة.","",""
-"Stock UOM is required.","وحدة قياس المخزون مطلوبة.","",""
-"You are not permitted to access this Warehouse.","ليست لديك صلاحية الوصول إلى هذا المستودع.","",""
-"Select an enabled truck spare-parts sales item.","اختر صنف مبيعات مفعلاً من قطع غيار الشاحنات.","",""
-"Select an enabled tax template for this company.","اختر قالب ضرائب مفعلاً لهذه الشركة.","",""
-"Combine duplicate item rows before saving.","ادمج صفوف الصنف المكررة قبل الحفظ.","",""
-"This is not a direct spare-parts Sales Invoice.","هذه ليست فاتورة بيع مباشرة لقطع الغيار.","",""
-"Only a draft Sales Invoice can be submitted.","لا يمكن اعتماد إلا فاتورة مبيعات مسودة.","",""
-"This Customer is not a maintenance center.","هذا العميل ليس مركز صيانة.","",""
-"Center Name is required.","اسم المركز مطلوب.","",""
-"This center already has a dedicated warehouse.","لدى هذا المركز مستودع مخصص بالفعل.","",""
-"Select a group warehouse for this company.","اختر مستودعاً تجميعياً لهذه الشركة.","",""
-"Create the center warehouse before transferring stock.","أنشئ مستودع المركز قبل تحويل المخزون.","",""
-"Unsupported transfer direction.","اتجاه التحويل غير مدعوم.","",""
-"Select different source and target warehouses.","اختر مستودعين مختلفين للمصدر والهدف.","",""
-"Only a draft Material Transfer can be submitted.","لا يمكن اعتماد إلا تحويل مواد مسودة.","",""
-"This Stock Entry does not belong to the maintenance center.","قيد المخزون هذا لا يخص مركز الصيانة.","",""
-"Select a company from the header before creating a Sales Invoice.","اختر شركة من الشريط العلوي قبل إنشاء فاتورة مبيعات.","",""
-"Configure the default Customer Group and Territory in Selling Settings.","اضبط مجموعة العملاء والمنطقة الافتراضيتين في إعدادات البيع.","",""
-"Select a company from the header to view center stock.","اختر شركة من الشريط العلوي لعرض مخزون المركز.","",""
-"Maintenance Center","مركز الصيانة","",""
-"Maintenance Center Warehouse","مستودع مركز الصيانة","",""
-"Vehicle {0} is not available for this company.","المركبة {0} غير متاحة لهذه الشركة.","",""
-"Vehicle {0} is already reserved by another Sales Order.","المركبة {0} محجوزة بالفعل في أمر بيع آخر.","",""
-"Vehicle {0} has already been sold or delivered.","تم بيع أو تسليم المركبة {0} بالفعل.","",""
-"Vehicle {0} is not available for sale.","المركبة {0} غير متاحة للبيع.","",""
-"Selected VIN does not match the source item.","رقم الشاسيه المحدد لا يطابق صنف المستند المصدر.","",""
-"Serial No {0} linked to Vehicle {1} was not found.","لم يتم العثور على الرقم التسلسلي {0} المرتبط بالمركبة {1}.","",""
-"Quantity must be 1 for a VIN-linked vehicle row.","يجب أن تكون الكمية 1 في صف المركبة المرتبط برقم شاسيه.","",""
-"Configure the default Retail Price List in Selling Settings.","اضبط قائمة أسعار التجزئة الافتراضية في إعدادات البيع.","",""
-"Retail Price List","قائمة أسعار التجزئة","",""
-"Supply Price List","قائمة أسعار التوريد","",""
-"Configure the Spare Parts Supply Price List in Selling Settings.","اضبط قائمة أسعار توريد قطع الغيار في إعدادات البيع.","",""
-"{0} must be an enabled selling Price List.","يجب أن تكون {0} قائمة أسعار بيع مفعلة.","",""
-"Retail and Supply Price Lists must be different.","يجب أن تختلف قائمتا أسعار التجزئة والتوريد.","",""
-"Valuation cost is missing for this item and company; prices were not saved.","تكلفة التقييم مفقودة لهذا الصنف والشركة؛ لم تُحفظ الأسعار.","",""
-"Enter both Retail Price and Supply Price.","أدخل سعر التجزئة وسعر التوريد معاً.","",""
-"Supply Price must be above valuation cost.","يجب أن يكون سعر التوريد أعلى من تكلفة التقييم.","",""
-"Supply Price must be below Retail Price.","يجب أن يكون سعر التوريد أقل من سعر التجزئة.","",""
-"Select a truck spare-parts item.","اختر صنفاً من قطع غيار الشاحنات.","",""
-"You are not permitted to maintain spare-parts prices.","ليست لديك صلاحية صيانة أسعار قطع الغيار.","",""
-"Retail and Supply Price Lists must use the same currency.","يجب أن تستخدم قائمتا أسعار التجزئة والتوريد العملة نفسها.","",""
-"Set a default Company before maintaining spare-parts prices.","عيّن شركة افتراضية قبل صيانة أسعار قطع الغيار.","",""
-"You are not permitted to override spare-parts invoice rates.","ليست لديك صلاحية تجاوز أسعار فواتير قطع الغيار.","",""
-"Select an authorized warranty provider or branch.","اختر مزود ضمان أو فرعاً معتمداً.","",""
-"Select an active authorized center.","اختر مركزاً معتمداً نشطاً.","",""
-"Select a valid sale type.","اختر نوع بيع صالحاً.","",""
-"Link a Sales Customer to this authorized center first.","اربط عميل مبيعات بهذا المركز المعتمد أولاً.","",""
-"This supplier must be linked to an existing Customer using Party Link.","يجب ربط هذا المورد بعميل موجود باستخدام رابط الأطراف.","",""
-"Select the Center or Supplier Buyer sale type for this Customer.","اختر نوع البيع للمركز أو المورد المشتري لهذا العميل.","",""
-"Select an enabled Customer.","اختر عميلاً مفعلاً.","",""
-"Enter valid item quantities.","أدخل كميات أصناف صالحة.","",""
-"No {0} price is configured for item {1}.","لا يوجد سعر في {0} للصنف {1}.","",""
-"You are not permitted to override invoice rates.","ليست لديك صلاحية تجاوز أسعار الفاتورة.","",""
-"Select a configured spare-parts Price List.","اختر قائمة أسعار قطع غيار مضبوطة.","",""
-"This authorized center is not active.","هذا المركز المعتمد غير نشط.","",""
-"The center warehouse does not belong to the selected company.","مستودع المركز لا يتبع الشركة المحددة.","",""
-"Spare Parts Supply Price List","قائمة أسعار توريد قطع الغيار","",""
-"Sales Customer","عميل المبيعات","",""
-"Company Parts Warehouse","مستودع قطع غيار الشركة","",""
-"Center Sales Report","تقرير مبيعات المركز","",""
-"Center Type","نوع المركز","",""
-"Authorized Center","المركز المعتمد","",""
-"Center Warehouse","مستودع المركز","",""
-"Reported Sale","البيع المبلغ عنه","",""
-"Sale Date","تاريخ البيع","",""
-"Captured Pricing","الأسعار المسجلة","",""
-"Reference Retail Amount","مبلغ التجزئة المرجعي","",""
-"Supply Amount","مبلغ التوريد","",""
-"Center Margin Per Unit","هامش المركز للوحدة","",""
-"Linked Invoice","الفاتورة المرتبطة","",""
-"Sales Invoice Item","بند فاتورة المبيعات","",""
-"Finalized By","أنهى بواسطة","",""
-"Finalized On","تاريخ الإنهاء","",""
-"An invoiced center sales report cannot return to Draft.","لا يمكن إعادة تقرير مبيعات مركز مفوتر إلى مسودة.","",""
-"This center sales report is already invoiced.","تمت فوترة تقرير مبيعات المركز هذا بالفعل.","",""
-"You need permission to create and submit Sales Invoices.","تحتاج إلى صلاحية إنشاء فواتير المبيعات واعتمادها.","",""
-"Cancel the linked Sales Invoice through an approved correction workflow first.","ألغِ فاتورة المبيعات المرتبطة أولاً من خلال إجراء تصحيح معتمد.","",""
-"Create the center warehouse before reporting sales.","أنشئ مستودع المركز قبل الإبلاغ عن المبيعات.","",""
-"Select the active center warehouse for this company.","اختر مستودع المركز النشط لهذه الشركة.","",""
-"Sale Date is required.","تاريخ البيع مطلوب.","",""
-"Sale Date cannot be in the future.","لا يمكن أن يكون تاريخ البيع في المستقبل.","",""
-"A center sales report already exists for this center, item, and sale date: {0}.","يوجد بالفعل تقرير مبيعات لهذا المركز والصنف وتاريخ البيع: {0}.","",""
-"No {0} price is configured for item {1} on {2}.","لا يوجد سعر في {0} للصنف {1} بتاريخ {2}.","",""
-"Center reported sale {0}","بيع مبلغ عنه من المركز {0}","",""
-"This sales report does not belong to the selected center and company.","تقرير المبيعات هذا لا يتبع المركز والشركة المحددين.","",""
-"Create the center warehouse for the selected company first.","أنشئ مستودع المركز للشركة المحددة أولاً.","",""
-"Only a draft center sales report can be edited.","يمكن تعديل تقرير مبيعات مركز مسودة فقط.","",""
-"Retail and Supply prices are required for this item and sale date.","سعرا التجزئة والتوريد مطلوبان لهذا الصنف وتاريخ البيع.","",""
-"Unable to safely process this report. Please reopen the form and try again.","تعذر معالجة التقرير بأمان. أعد فتح النموذج وحاول مرة أخرى.","",""
-"Unable to safely finalize this report. Please reload and try again.","تعذر إنهاء التقرير بأمان. أعد التحميل وحاول مرة أخرى.","",""
-"Only a draft center sales report can be finalized.","يمكن إنهاء تقرير مبيعات مركز مسودة فقط.","",""
-"Report Key","مفتاح التقرير","",""
-"A Sales Invoice created from a finalized center sales report cannot be cancelled.","لا يمكن إلغاء فاتورة مبيعات منشأة من تقرير مبيعات مركز منتهٍ.","",""
-"Select a submitted center Sales Invoice.","اختر فاتورة مبيعات مركز معتمدة.","",""
-"Return quantity for item {0} cannot exceed {1}.","لا يمكن أن تتجاوز كمية إرجاع الصنف {0} الكمية {1}.","",""
-"The selected quantities are no longer available to return.","لم تعد الكميات المحددة متاحة للإرجاع.","",""
-"Select a valid vehicle status.","اختر حالة مركبة صحيحة.","",""
-"This item is not in the truck item group.","هذا الصنف ليس ضمن مجموعة أصناف الشاحنات.","",""
-"Select an Item Group from this catalog.","اختر مجموعة أصناف من هذا الدليل.","",""
-"Truck items must maintain stock and use serial numbers for VIN tracking.","يجب تفعيل الاحتفاظ بالمخزون والتتبع بالأرقام التسلسلية لأصناف الشاحنات.","",""
+source,target,context,comments
+Home,الرئيسية,,
+Dashboard,لوحة المعلومات,,
+Import Management,إدارة الاستيراد,,
+Vehicle Import Files,ملفات استيراد المركبات,,
+Purchasing,المشتريات,,
+Suppliers,الموردون,,
+Purchase Orders,أوامر الشراء,,
+Purchase Receipts,استلام المشتريات,,
+Purchase Receipt,استلام المشتريات,,
+Purchase Receipt Details,تفاصيل استلام المشتريات,,
+Purchase Invoices,فواتير الشراء,,
+Supplier Payments,دفعات الموردين,,
+Landed Cost Vouchers,سندات تكاليف الاستيراد,,
+Vehicles,المركبات,,
+Vehicle Master,سجل المركبات,,
+Vehicle Inspections,فحص المركبات,,
+Sales,المبيعات,,
+Customers,العملاء,,
+Quotations,عروض أسعار البيع,,
+Sales Orders,أوامر البيع,,
+Sales Invoices,فواتير المبيعات,,
+Customer Payments,دفعات العملاء,,
+Open Vehicle Import Files,ملفات الاستيراد المفتوحة,,
+Awaiting VIN Entry,بانتظار إدخال رقم الهيكل,,
+Awaiting Vehicle Master Completion,بانتظار استكمال ملف المركبة,,
+Vehicles Ready for Sale,مركبات جاهزة للبيع,,
+Open Sales Orders,أوامر البيع المفتوحة,,
+Unpaid Customer Invoices,فواتير العملاء غير المسددة,,
+Unpaid Supplier Invoices,فواتير الموردين غير المسددة,,
+Open Desk,فتح المكتب,,
+Sign out,تسجيل الخروج,,
+All companies,كل الشركات,,
+"Search VIN, file, supplier, customer…",ابحث عن رقم الهيكل أو الملف أو المورد أو العميل…,,
+Not available,غير متاح,,
+No records,لا توجد سجلات,,
+No records found,لم يتم العثور على سجلات,,
+Recently updated import files,ملفات الاستيراد المحدثة مؤخراً,,
+Vehicles requiring attention,مركبات تتطلب المتابعة,,
+Open in Desk,فتح في المكتب,,
+Close File,إقفال الملف,,
+Close Vehicle Import File,إقفال ملف استيراد المركبة,,
+This file will be marked as completed and no further changes will be allowed through AN Truck Portal.,سيتم وضع علامة مكتمل على الملف ولن يُسمح بأي تغييرات أخرى من خلال بوابة AN Truck.,,
+Vehicle Import File completed successfully.,تم إقفال ملف استيراد المركبة بنجاح.,,
+This Vehicle Import File is completed and is read-only in AN Truck Portal.,ملف استيراد المركبة مكتمل ومتاح للقراءة فقط في بوابة AN Truck.,,
+Only a fully received Vehicle Import File can be completed.,لا يمكن إقفال ملف استيراد المركبة إلا إذا كان مستلماً بالكامل.,,
+Not permitted to create Purchase Invoice.,غير مسموح بإنشاء فاتورة شراء.,,
+Purchase Order must be submitted before invoicing.,يجب اعتماد أمر الشراء قبل إنشاء الفاتورة.,,
+Purchase Order is not linked to a Vehicle Import File.,أمر الشراء غير مرتبط بملف استيراد مركبة.,,
+All items in this Purchase Order have already been invoiced.,تمت فوترة جميع أصناف أمر الشراء مسبقاً.,,
+Select at least one item to invoice.,اختر صنفاً واحداً على الأقل للفوترة.,,
+Invoice quantity for Item {0} must be positive and cannot exceed {1}.,يجب أن تكون كمية فاتورة الصنف {0} موجبة وألا تتجاوز {1}.,,
+Draft Purchase Invoice {0} already exists for this Purchase Order.,توجد مسودة فاتورة شراء {0} بالفعل لأمر الشراء هذا.,,
+This Purchase Order is not eligible for invoicing.,أمر الشراء هذا غير مؤهل للفوترة.,,
+This payment is not a supplier payment.,هذه الدفعة ليست دفعة مورد.,,
+Payment Entry is not linked to this Purchase Invoice.,قيد الدفع غير مرتبط بفاتورة الشراء هذه.,,
+Not permitted to create Payment Entry.,غير مسموح بإنشاء قيد دفع.,,
+This Purchase Invoice has no outstanding balance.,لا يوجد رصيد مستحق على فاتورة الشراء هذه.,,
+Unable to safely process this payment. Please reopen the form and try again.,تعذرت معالجة الدفعة بأمان. أعد فتح النموذج وحاول مرة أخرى.,,
+Payment amount must be greater than zero and cannot exceed the outstanding amount.,يجب أن يكون مبلغ الدفعة أكبر من صفر وألا يتجاوز المبلغ المستحق.,,
+Mode of Payment is required.,طريقة الدفع مطلوبة.,,
+Mode of Payment {0} is disabled.,طريقة الدفع {0} معطلة.,,
+No account is configured for Mode of Payment {0}.,لا يوجد حساب مهيأ لطريقة الدفع {0}.,,
+Company is required.,الشركة مطلوبة.,,
+Customer is required.,العميل مطلوب.,,
+Source document is required.,المستند المصدر مطلوب.,,
+No remaining items are available for this document.,لا توجد أصناف متبقية متاحة لهذا المستند.,,
+Draft {0} {1} already exists for this source.,توجد مسودة {0} {1} بالفعل لهذا المصدر.,,
+Select at least one item.,اختر صنفاً واحداً على الأقل.,,
+Quantity cannot exceed the remaining source quantity.,لا يمكن أن تتجاوز الكمية الكمية المتبقية في المستند المصدر.,,
+Unable to safely process this document. Please reopen the form and try again.,تعذرت معالجة هذا المستند بأمان. أعد فتح النموذج وحاول مرة أخرى.,,
+This Sales Invoice has no outstanding balance.,لا يوجد رصيد مستحق على فاتورة المبيعات هذه.,,
+This payment is not a customer payment.,هذه الدفعة ليست دفعة عميل.,,
+Payment Entry is not linked to this Sales Invoice.,قيد الدفع غير مرتبط بفاتورة المبيعات هذه.,,
+Sales Invoice must be submitted before delivering a vehicle.,يجب اعتماد فاتورة المبيعات قبل تسليم المركبة.,,
+This Sales Invoice already includes the stock delivery movement.,تتضمن فاتورة المبيعات هذه حركة تسليم المخزون بالفعل.,,
+Not permitted to create and submit Delivery Note.,غير مسموح بإنشاء واعتماد سند تسليم.,,
+This Sales Invoice is not linked to any vehicles.,فاتورة المبيعات هذه غير مرتبطة بأي مركبات.,,
+All vehicles linked to this Sales Invoice have already been delivered.,تم تسليم جميع المركبات المرتبطة بفاتورة المبيعات هذه.,,
+Unable to safely confirm delivery. Please reopen the form and try again.,تعذر تأكيد التسليم بأمان. أعد فتح النموذج وحاول مرة أخرى.,,
+Select a vehicle linked to this Sales Invoice.,اختر مركبة مرتبطة بفاتورة المبيعات هذه.,,
+Vehicle {0} has already been delivered.,تم تسليم المركبة {0} مسبقاً.,,
+The selected vehicle is not linked to a Sales Order.,المركبة المحددة غير مرتبطة بأمر بيع.,,
+The selected vehicle is not linked to a Vehicle Import File.,المركبة المحددة غير مرتبطة بملف استيراد مركبة.,,
+No eligible delivery source was found for the selected vehicle.,لم يتم العثور على مستند مصدر مؤهل لتسليم المركبة المحددة.,,
+Vehicle Delivery Note must be submitted.,يجب اعتماد سند تسليم المركبة.,,
+Vehicle delivery acknowledgment was not found.,لم يتم العثور على إقرار تسليم المركبة.,,
+Select Sales Order or Sales Invoice as delivery source.,اختر أمر بيع أو فاتورة مبيعات كمصدر للتسليم.,,
+Select a valid sales document.,اختر مستند مبيعات صالحاً.,,
+Sales document must be submitted before delivering a vehicle.,يجب اعتماد مستند المبيعات قبل تسليم المركبة.,,
+This sales document is not linked to any vehicles.,مستند المبيعات هذا غير مرتبط بأي مركبات.,,
+All vehicles linked to this sales document have already been delivered.,تم تسليم جميع المركبات المرتبطة بمستند المبيعات هذا.,,
+Select a vehicle linked to this sales document.,اختر مركبة مرتبطة بمستند المبيعات هذا.,,
+Vehicle {0} is selected more than once.,تم اختيار المركبة {0} أكثر من مرة.,,
+This item is not in the truck spare parts item group.,هذا الصنف ليس ضمن مجموعة قطع غيار الشاحنات.,,
+Item Code cannot be changed in the portal.,لا يمكن تغيير رمز الصنف في البوابة.,,
+Item Code is required.,رمز الصنف مطلوب.,,
+Item Name is required.,اسم الصنف مطلوب.,,
+Item Group is required.,مجموعة الأصناف مطلوبة.,,
+Stock UOM is required.,وحدة قياس المخزون مطلوبة.,,
+You are not permitted to access this Warehouse.,ليست لديك صلاحية الوصول إلى هذا المستودع.,,
+Select an enabled truck spare-parts sales item.,اختر صنف مبيعات مفعلاً من قطع غيار الشاحنات.,,
+Select an enabled tax template for this company.,اختر قالب ضرائب مفعلاً لهذه الشركة.,,
+Combine duplicate item rows before saving.,ادمج صفوف الصنف المكررة قبل الحفظ.,,
+This is not a direct spare-parts Sales Invoice.,هذه ليست فاتورة بيع مباشرة لقطع الغيار.,,
+Only a draft Sales Invoice can be submitted.,لا يمكن اعتماد إلا فاتورة مبيعات مسودة.,,
+This Customer is not a maintenance center.,هذا العميل ليس مركز صيانة.,,
+Center Name is required.,اسم المركز مطلوب.,,
+This center already has a dedicated warehouse.,لدى هذا المركز مستودع مخصص بالفعل.,,
+Select a group warehouse for this company.,اختر مستودعاً تجميعياً لهذه الشركة.,,
+Create the center warehouse before transferring stock.,أنشئ مستودع المركز قبل تحويل المخزون.,,
+Unsupported transfer direction.,اتجاه التحويل غير مدعوم.,,
+Select different source and target warehouses.,اختر مستودعين مختلفين للمصدر والهدف.,,
+Only a draft Material Transfer can be submitted.,لا يمكن اعتماد إلا تحويل مواد مسودة.,,
+This Stock Entry does not belong to the maintenance center.,قيد المخزون هذا لا يخص مركز الصيانة.,,
+Select a company from the header before creating a Sales Invoice.,اختر شركة من الشريط العلوي قبل إنشاء فاتورة مبيعات.,,
+Configure the default Customer Group and Territory in Selling Settings.,اضبط مجموعة العملاء والمنطقة الافتراضيتين في إعدادات البيع.,,
+Select a company from the header to view center stock.,اختر شركة من الشريط العلوي لعرض مخزون المركز.,,
+Maintenance Center,مركز الصيانة,,
+Maintenance Center Warehouse,مستودع مركز الصيانة,,
+Vehicle {0} is not available for this company.,المركبة {0} غير متاحة لهذه الشركة.,,
+Vehicle {0} is already reserved by another Sales Order.,المركبة {0} محجوزة بالفعل في أمر بيع آخر.,,
+Vehicle {0} has already been sold or delivered.,تم بيع أو تسليم المركبة {0} بالفعل.,,
+Vehicle {0} is not available for sale.,المركبة {0} غير متاحة للبيع.,,
+Selected VIN does not match the source item.,رقم الشاسيه المحدد لا يطابق صنف المستند المصدر.,,
+Serial No {0} linked to Vehicle {1} was not found.,لم يتم العثور على الرقم التسلسلي {0} المرتبط بالمركبة {1}.,,
+Quantity must be 1 for a VIN-linked vehicle row.,يجب أن تكون الكمية 1 في صف المركبة المرتبط برقم شاسيه.,,
+Configure the default Retail Price List in Selling Settings.,اضبط قائمة أسعار التجزئة الافتراضية في إعدادات البيع.,,
+Retail Price List,قائمة أسعار التجزئة,,
+Supply Price List,قائمة أسعار التوريد,,
+Configure the Spare Parts Supply Price List in Selling Settings.,اضبط قائمة أسعار توريد قطع الغيار في إعدادات البيع.,,
+{0} must be an enabled selling Price List.,يجب أن تكون {0} قائمة أسعار بيع مفعلة.,,
+Retail and Supply Price Lists must be different.,يجب أن تختلف قائمتا أسعار التجزئة والتوريد.,,
+Valuation cost is missing for this item and company; prices were not saved.,تكلفة التقييم مفقودة لهذا الصنف والشركة؛ لم تُحفظ الأسعار.,,
+Enter both Retail Price and Supply Price.,أدخل سعر التجزئة وسعر التوريد معاً.,,
+Supply Price must be above valuation cost.,يجب أن يكون سعر التوريد أعلى من تكلفة التقييم.,,
+Supply Price must be below Retail Price.,يجب أن يكون سعر التوريد أقل من سعر التجزئة.,,
+Select a truck spare-parts item.,اختر صنفاً من قطع غيار الشاحنات.,,
+You are not permitted to maintain spare-parts prices.,ليست لديك صلاحية صيانة أسعار قطع الغيار.,,
+Retail and Supply Price Lists must use the same currency.,يجب أن تستخدم قائمتا أسعار التجزئة والتوريد العملة نفسها.,,
+Set a default Company before maintaining spare-parts prices.,عيّن شركة افتراضية قبل صيانة أسعار قطع الغيار.,,
+You are not permitted to override spare-parts invoice rates.,ليست لديك صلاحية تجاوز أسعار فواتير قطع الغيار.,,
+Select an authorized warranty provider or branch.,اختر مزود ضمان أو فرعاً معتمداً.,,
+Select an active authorized center.,اختر مركزاً معتمداً نشطاً.,,
+Select a valid sale type.,اختر نوع بيع صالحاً.,,
+Link a Sales Customer to this authorized center first.,اربط عميل مبيعات بهذا المركز المعتمد أولاً.,,
+This supplier must be linked to an existing Customer using Party Link.,يجب ربط هذا المورد بعميل موجود باستخدام رابط الأطراف.,,
+Select the Center or Supplier Buyer sale type for this Customer.,اختر نوع البيع للمركز أو المورد المشتري لهذا العميل.,,
+Select an enabled Customer.,اختر عميلاً مفعلاً.,,
+Enter valid item quantities.,أدخل كميات أصناف صالحة.,,
+No {0} price is configured for item {1}.,لا يوجد سعر في {0} للصنف {1}.,,
+You are not permitted to override invoice rates.,ليست لديك صلاحية تجاوز أسعار الفاتورة.,,
+Select a configured spare-parts Price List.,اختر قائمة أسعار قطع غيار مضبوطة.,,
+This authorized center is not active.,هذا المركز المعتمد غير نشط.,,
+The center warehouse does not belong to the selected company.,مستودع المركز لا يتبع الشركة المحددة.,,
+Spare Parts Supply Price List,قائمة أسعار توريد قطع الغيار,,
+Sales Customer,عميل المبيعات,,
+Company Parts Warehouse,مستودع قطع غيار الشركة,,
+Center Sales Report,تقرير مبيعات المركز,,
+Center Type,نوع المركز,,
+Authorized Center,المركز المعتمد,,
+Center Warehouse,مستودع المركز,,
+Reported Sale,البيع المبلغ عنه,,
+Sale Date,تاريخ البيع,,
+Captured Pricing,الأسعار المسجلة,,
+Reference Retail Amount,مبلغ التجزئة المرجعي,,
+Supply Amount,مبلغ التوريد,,
+Center Margin Per Unit,هامش المركز للوحدة,,
+Linked Invoice,الفاتورة المرتبطة,,
+Sales Invoice Item,بند فاتورة المبيعات,,
+Finalized By,أنهى بواسطة,,
+Finalized On,تاريخ الإنهاء,,
+An invoiced center sales report cannot return to Draft.,لا يمكن إعادة تقرير مبيعات مركز مفوتر إلى مسودة.,,
+This center sales report is already invoiced.,تمت فوترة تقرير مبيعات المركز هذا بالفعل.,,
+You need permission to create and submit Sales Invoices.,تحتاج إلى صلاحية إنشاء فواتير المبيعات واعتمادها.,,
+Cancel the linked Sales Invoice through an approved correction workflow first.,ألغِ فاتورة المبيعات المرتبطة أولاً من خلال إجراء تصحيح معتمد.,,
+Create the center warehouse before reporting sales.,أنشئ مستودع المركز قبل الإبلاغ عن المبيعات.,,
+Select the active center warehouse for this company.,اختر مستودع المركز النشط لهذه الشركة.,,
+Sale Date is required.,تاريخ البيع مطلوب.,,
+Sale Date cannot be in the future.,لا يمكن أن يكون تاريخ البيع في المستقبل.,,
+"A center sales report already exists for this center, item, and sale date: {0}.",يوجد بالفعل تقرير مبيعات لهذا المركز والصنف وتاريخ البيع: {0}.,,
+No {0} price is configured for item {1} on {2}.,لا يوجد سعر في {0} للصنف {1} بتاريخ {2}.,,
+Center reported sale {0},بيع مبلغ عنه من المركز {0},,
+This sales report does not belong to the selected center and company.,تقرير المبيعات هذا لا يتبع المركز والشركة المحددين.,,
+Create the center warehouse for the selected company first.,أنشئ مستودع المركز للشركة المحددة أولاً.,,
+Only a draft center sales report can be edited.,يمكن تعديل تقرير مبيعات مركز مسودة فقط.,,
+Retail and Supply prices are required for this item and sale date.,سعرا التجزئة والتوريد مطلوبان لهذا الصنف وتاريخ البيع.,,
+Unable to safely process this report. Please reopen the form and try again.,تعذر معالجة التقرير بأمان. أعد فتح النموذج وحاول مرة أخرى.,,
+Unable to safely finalize this report. Please reload and try again.,تعذر إنهاء التقرير بأمان. أعد التحميل وحاول مرة أخرى.,,
+Only a draft center sales report can be finalized.,يمكن إنهاء تقرير مبيعات مركز مسودة فقط.,,
+Report Key,مفتاح التقرير,,
+A Sales Invoice created from a finalized center sales report cannot be cancelled.,لا يمكن إلغاء فاتورة مبيعات منشأة من تقرير مبيعات مركز منتهٍ.,,
+Select a submitted center Sales Invoice.,اختر فاتورة مبيعات مركز معتمدة.,,
+Return quantity for item {0} cannot exceed {1}.,لا يمكن أن تتجاوز كمية إرجاع الصنف {0} الكمية {1}.,,
+The selected quantities are no longer available to return.,لم تعد الكميات المحددة متاحة للإرجاع.,,
+Select a valid vehicle status.,اختر حالة مركبة صحيحة.,,
+This item is not in the truck item group.,هذا الصنف ليس ضمن مجموعة أصناف الشاحنات.,,
+Select an Item Group from this catalog.,اختر مجموعة أصناف من هذا الدليل.,,
+Truck items must maintain stock and use serial numbers for VIN tracking.,يجب تفعيل الاحتفاظ بالمخزون والتتبع بالأرقام التسلسلية لأصناف الشاحنات.,,
 Import Excel,استيراد Excel,,
 Export Excel,تصدير Excel,,
 Download Template,تنزيل القالب,,
@@ -308,3 +308,583 @@ Serial revaluation must affect only the selected on-hand VIN.,يجب أن تؤث
 Cancel later serial revaluations for this VIN first.,ألغِ تعديلات التقييم الأحدث لرقم الشاسيه هذا أولًا.,,
 Stock Reconciliation revalues this on-hand VIN without changing the net stock quantity.,تُعيد تسوية المخزون تقييم رقم الشاسيه المتاح هذا دون تغيير صافي كمية المخزون.,,
 Document Type,نوع المستند,,
+Vehicle Import File,ملف استيراد المركبة
+AN Truck Voucher Viewer,عارض السندات المالية
+AN Truck Voucher Creator,منشئ مسودات السندات المالية
+SAR,ريال سعودي,Currency
+USD,دولار أمريكي,Currency
+AED,درهم إماراتي,Currency
+EUR,يورو,Currency
+GBP,جنيه إسترليني,Currency
+KWD,دينار كويتي,Currency
+Halala,هللة,Currency
+Cent,سنت,Currency
+Fils,فلس,Currency
+Pence,بنس,Currency
+Financial Vouchers,السندات المالية
+Receipt Voucher,سند قبض
+Payment Voucher,سند صرف
+Transfer Voucher,سند تحويل
+Receipt Vouchers,سندات القبض
+Payment Vouchers,سندات الصرف
+All Vouchers,جميع السندات
+Create Receipt Voucher,إنشاء سند قبض
+Create Payment Voucher,إنشاء سند صرف
+Edit Receipt Voucher,تعديل سند القبض
+Edit Payment Voucher,تعديل سند الصرف
+Total Vouchers,إجمالي السندات
+Draft Vouchers,السندات المسودة
+Submitted Vouchers,السندات المعتمدة
+Cancelled Vouchers,السندات الملغاة
+Voucher Number,رقم السند
+Voucher Type,نوع السند
+"Voucher number, party or reference",رقم السند أو الطرف أو المرجع
+Customer / Supplier,العميل / المورد
+Received From,استلمنا من
+Pay To,الصرف إلى
+Receiving Account,حساب الاستلام
+Paying Account,حساب الصرف
+Party Type,نوع الطرف
+Party,الطرف
+Source Exchange Rate,سعر صرف المصدر
+Target Exchange Rate,سعر صرف الوجهة
+No linked invoices.,لا توجد فواتير مرتبطة.
+No outstanding invoices. The voucher may be saved as an unallocated payment.,لا توجد فواتير مستحقة. يمكن حفظ السند كدفعة غير موزعة.
+Related Invoices,الفواتير المرتبطة
+Save and Submit,حفظ واعتماد
+Submit Voucher,اعتماد السند
+Cancel Voucher,إلغاء السند
+Submit this voucher and post its accounting entries?,هل تريد اعتماد السند وترحيل قيوده المحاسبية؟
+Cancel this voucher and reverse its accounting entries?,هل تريد إلغاء السند وعكس قيوده المحاسبية؟
+Apply this workflow action?,هل تريد تنفيذ إجراء سير العمل هذا؟
+No vouchers found.,لم يتم العثور على سندات.
+Financial Voucher Company,شركة السندات المالية
+Portal Voucher Request,معرف طلب السند من البوابة
+Portal Voucher Payload,بصمة بيانات السند من البوابة
+Configure Financial Voucher Company in AN Truck Settings.,حدد شركة السندات المالية في إعدادات AN Truck.
+Select a receipt or payment voucher.,اختر سند قبض أو سند صرف.
+Unsupported party type.,نوع الطرف غير مدعوم.
+Select an enabled account belonging to the voucher company.,اختر حسابًا مفعّلًا تابعًا لشركة السندات.
+Configure the party account before creating a voucher.,حدد حساب الطرف قبل إنشاء السند.
+Configure the payment method account for the voucher company.,حدد حساب طريقة الدفع لشركة السندات.
+The payment account does not match the payment method.,حساب الدفع لا يتوافق مع طريقة الدفع.
+Configure the exchange rate before creating this voucher.,حدد سعر الصرف قبل إنشاء هذا السند.
+Voucher amount must be greater than zero.,يجب أن يكون مبلغ السند أكبر من صفر.
+Select a valid invoice reference.,اختر مرجع فاتورة صحيحًا.
+An invoice allocation cannot be repeated.,لا يمكن تكرار تخصيص الفاتورة.
+Invoice references must belong to this party and company.,يجب أن تكون الفواتير المرتبطة تابعة لهذا الطرف وهذه الشركة.
+Invalid voucher data.,بيانات السند غير صحيحة.
+Only draft receipt and payment vouchers can be edited.,يمكن تعديل مسودات سندات القبض والصرف فقط.
+Reopen the voucher form and try again.,أعد فتح نموذج السند وحاول مرة أخرى.
+This voucher request was already used with different data.,تم استخدام طلب السند هذا مسبقًا ببيانات مختلفة.
+This voucher action is not allowed.,إجراء السند هذا غير مسموح.
+Invalid voucher status.,حالة السند غير صحيحة.
+Complete the required voucher fields.,أكمل حقول السند المطلوبة.
+Edit Draft,تعديل المسودة
+Download PDF,تنزيل PDF
+Cash,نقدًا
+Cheque,شيك
+Bank Draft,حوالة مصرفية
+Wire Transfer,تحويل بنكي
+Credit Card,بطاقة ائتمانية
+Shareholder,مساهم
+Employee,موظف
+Student,طالب
+Member,عضو
+Save your changes before refreshing specifications.,احفظ تغييراتك قبل تحديث المواصفات.
+Vehicles Without Specification Template,مركبات بدون قالب مواصفات
+Additional Technical Photos,صور فنية إضافية
+"Upload a JPG, PNG, WebP or GIF quotation image.",ارفع صورة عرض السعر بصيغة JPG أو PNG أو WebP أو GIF.
+Quotation Assets and Terms,صور العرض وشروطه
+Arabic Model Name,اسم الموديل بالعربية
+English Model Name,اسم الموديل بالإنجليزية
+Configuration Of,تكوين تابع للقالب
+Configuration Name,اسم التكوين
+Main Vehicle Photo,الصورة الرئيسية للمركبة
+Technical Photo,صورة المواصفات الفنية
+Cabin Photo,صورة الكبينة
+Technical Highlights,أبرز المواصفات الفنية
+Quotation Warranty Terms,شروط ضمان عرض السعر
+Vehicle Warranty Terms,شروط ضمان المركبة
+Vehicle Delivery Conditions,شروط تسليم المركبة
+Vehicle Quotation Snapshot,نسخة مواصفات عرض السعر
+Vehicle Quotation Context,بيانات عرض المركبات المحفوظة
+Company Bank Account,الحساب البنكي للشركة
+Specification Template / Configuration,قالب المواصفات / التكوين
+Template warranty terms apply when empty,تُطبق شروط ضمان القالب عند تركه فارغًا
+Refresh Quotation Specifications,تحديث مواصفات عرض السعر
+Refresh the draft quotation specifications and terms?,هل تريد تحديث مواصفات وشروط مسودة عرض السعر؟
+Only draft quotations can refresh specifications.,يمكن تحديث المواصفات في مسودات عروض الأسعار فقط.
+Submitted quotation specifications cannot be changed.,لا يمكن تغيير مواصفات عرض سعر معتمد.
+Quotation images must be uploaded files.,يجب رفع صور عرض السعر كملفات.
+Selected vehicle does not belong to this company or is disabled.,المركبة المحددة لا تتبع هذه الشركة أو معطلة.
+The specification template does not match the quotation item.,قالب المواصفات لا يطابق صنف عرض السعر.
+Select an enabled bank account belonging to the quotation company.,اختر حسابًا بنكيًا مفعلاً تابعًا لشركة عرض السعر.
+Configurations require a published base template and a configuration name.,يتطلب التكوين قالبًا أساسيًا منشورًا واسمًا للتكوين.
+Configuration and base template must use the same Item.,يجب ربط التكوين والقالب الأساسي بالصنف نفسه.
+Select a tax template belonging to the quotation company.,اختر قالب ضرائب تابعًا لشركة عرض السعر.
+Edit Quotation,تعديل عرض السعر
+Company Default,افتراضي الشركة
+Refresh,تحديث
+Legacy vehicle specifications archived before schema migration: {0},تمت أرشفة مواصفات المركبات القديمة قبل تحديث المخطط: {0}
+Could not verify the legacy vehicle specification archive. Migration stopped.,تعذر التحقق من أرشيف مواصفات المركبات القديمة. تم إيقاف الترحيل.
+Vehicle Specification Template,قالب مواصفات المركبة
+Vehicle Specification Templates,قوالب مواصفات المركبات
+New Specification Template,قالب مواصفات جديد
+Specification Template,قالب المواصفات
+Template Name,اسم القالب
+Template Information,بيانات القالب
+Template Specifications,مواصفات القالب
+Shared Vehicle Specifications,المواصفات المشتركة للمركبة
+Linked Technical Specifications,المواصفات الفنية المرتبطة
+Revision,المراجعة
+Revised From,مراجعة من
+Default Country of Origin,بلد المنشأ الافتراضي
+Published On,تاريخ النشر
+Published By,نشر بواسطة
+Publish Template,نشر القالب
+Create New Revision,إنشاء مراجعة جديدة
+Published,منشور
+Inactive,غير نشط
+Active,نشط
+Description,الوصف
+Status,الحالة
+Engine Serial Number,الرقم التسلسلي للمحرك
+Actual Manufacturing Date,تاريخ التصنيع الفعلي
+Vehicle-Specific Specification Exceptions,استثناءات المواصفات الخاصة بالمركبة
+Vehicle Information,معلومات المركبة
+Linked Vehicles,المركبات المرتبطة
+View Linked Vehicles,عرض المركبات المرتبطة
+View Vehicle,عرض المركبة
+"Search by VIN, color or engine serial number",البحث برقم الشاسيه أو اللون أو الرقم التسلسلي للمحرك
+No linked vehicles found.,لا توجد مركبات مرتبطة.
+Unable to load linked vehicles.,تعذر تحميل المركبات المرتبطة.
+Change Specification Template,تغيير قالب المواصفات
+Change the specification template for this vehicle? VIN and vehicle-specific data will be preserved.,هل تريد تغيير قالب مواصفات هذه المركبة؟ سيتم الاحتفاظ برقم الشاسيه وبيانات المركبة الخاصة.
+No Specification Template linked.,لا يوجد قالب مواصفات مرتبط.
+Add Specification,إضافة مواصفة
+Select a Specification Template for every vehicle item.,اختر قالب مواصفات لكل صنف مركبة.
+Template Name is required.,اسم القالب مطلوب.
+Only a published template can be revised.,يمكن إنشاء مراجعة لقالب منشور فقط.
+Template revision already exists.,مراجعة القالب موجودة بالفعل.
+Published template revisions are immutable. Create a new revision.,لا يمكن تعديل مراجعات القوالب المنشورة. أنشئ مراجعة جديدة.
+Published template revisions cannot be deleted.,لا يمكن حذف مراجعات القوالب المنشورة.
+Specification template revisions cannot be renamed.,لا يمكن إعادة تسمية مراجعات قوالب المواصفات.
+Only draft templates can be published.,يمكن نشر مسودات القوالب فقط.
+Specification Template is required for new vehicles.,قالب المواصفات مطلوب للمركبات الجديدة.
+Select an active published Specification Template.,اختر قالب مواصفات منشورًا ونشطًا.
+Select an active published Vehicle Specification Template.,اختر قالب مواصفات مركبة منشورًا ونشطًا.
+VIN / Chassis Number cannot be changed after the Vehicle Master is created.,لا يمكن تغيير رقم الشاسيه بعد إنشاء سجل المركبة.
+"The Specification Template cannot change after invoicing, delivery or warranty issuance.",لا يمكن تغيير قالب المواصفات بعد إصدار فاتورة أو تسليم المركبة أو إصدار الضمان.
+Specification Template {0} is associated with Item {1}.,قالب المواصفات {0} مرتبط بالصنف {1}.
+Vehicle Specification Template {0} is associated with Item {1}.,قالب مواصفات المركبة {0} مرتبط بالصنف {1}.
+"Row {0}, Item {1}: Vehicle Specification Template is required.",الصف {0}، الصنف {1}: قالب مواصفات المركبة مطلوب.
+Vehicle Specification Template is required for Item {0}.,قالب مواصفات المركبة مطلوب للصنف {0}.
+Record only actual exceptions for this individual vehicle. Shared specifications belong to the linked template revision.,سجّل الاستثناءات الفعلية لهذه المركبة فقط. تُحفظ المواصفات المشتركة في مراجعة القالب المرتبطة.
+Confirm,تأكيد
+Commercial Registration storage is not configured.,تخزين رقم السجل التجاري غير مُهيأ.
+Building Number must contain exactly 4 digits.,يجب أن يتكون رقم المبنى من 4 أرقام بالضبط.
+Additional Number must contain exactly 4 digits.,يجب أن يتكون الرقم الإضافي من 4 أرقام بالضبط.
+Postal Code must contain exactly 5 digits.,يجب أن يتكون الرمز البريدي من 5 أرقام بالضبط.
+Short Address must contain 4 letters followed by 4 digits.,يجب أن يتكون العنوان المختصر من 4 أحرف متبوعة بـ4 أرقام.
+National Address fields are not installed. Run the site migration.,حقول العنوان الوطني غير مثبتة. شغّل ترحيل الموقع.
+Please complete required address fields: {0},يرجى استكمال حقول العنوان المطلوبة: {0}
+AN Truck Settings,إعدادات AN Truck
+Vehicle Import Status,حالة استيراد المركبات
+Imported Vehicle Register,سجل المركبات المستوردة
+VIN,رقم الهيكل
+Chassis Number,رقم الشاسيه
+Received,تم الاستلام
+In Stock,في المخزون
+Receipt Cancelled,تم إلغاء الاستلام
+Transaction Control Panel,لوحة تنفيذ العمليات
+Create Purchase Order,إنشاء أمر شراء
+Record Purchase Receipt,تسجيل استلام الشاحنات
+Create Purchase Invoice,إنشاء فاتورة مشتريات
+Record Supplier Payment,تسجيل دفعة للمورد
+Add Landed Cost,إضافة تكلفة الاستيراد
+Create Customer Quotation,إنشاء عرض سعر
+Create Sales Order,إنشاء أمر مبيعات
+Create Delivery Note,تسجيل تسليم المركبة
+Create Sales Invoice,إنشاء فاتورة مبيعات
+Record Customer Payment,تسجيل دفعة العميل
+View Vehicles,عرض المركبات
+Complete Vehicle Information,استكمال بيانات المركبة
+Start Vehicle Inspection,بدء فحص المركبة
+Import Summary,ملخص الاستيراد
+Receiving and VINs,الاستلام وأرقام الهيكل
+Import Costs,تكاليف الاستيراد
+Sales and Delivery,المبيعات والتسليم
+Payments,المدفوعات
+Activity and Audit Trail,النشاط وسجل التدقيق
+Document Number,رقم المستند
+Vehicle Identity,بيانات المركبة
+Item Code,رمز الصنف
+Item Name,اسم السيارة
+Brand / Make,العلامة التجارية
+Model,الموديل
+Model Year,سنة الموديل
+Vehicle Type,نوع المركبة
+Drive Configuration,نظام الدفع
+Color,اللون
+Manufacturing Date,تاريخ التصنيع
+Country of Origin,بلد المنشأ
+Vehicle Status,حالة المركبة
+Disabled,معطل
+Vehicle Photo,صورة المركبة
+Specification Attachment,مرفق المواصفات
+Chassis Dimensions,أبعاد الشاسيه
+Overall Chassis Length (mm),الطول الكلي للشاسيه (مم)
+Vehicle Width (mm),عرض المركبة (مم)
+Cab Height (mm),ارتفاع الكابينة (مم)
+Wheelbase (mm),قاعدة العجلات (مم)
+Weights & Capacity,الأوزان والحمولة
+Chassis / Curb Weight (kg),الوزن الفارغ (كجم)
+Gross Vehicle Weight / GVW (kg),الوزن الإجمالي للمركبة (كجم)
+Gross Combination / Towing Weight (kg),الوزن الإجمالي مع المقطورة (كجم)
+Payload Capacity,الحمولة الصافية
+Payload Capacity Unit,وحدة الحمولة الصافية
+Engine Specifications,مواصفات المحرك
+Engine Number,رقم المحرك
+Engine Model,موديل المحرك
+Engine Type,نوع المحرك
+Emission Standard,معيار الانبعاثات
+Horsepower (HP),القوة (حصان)
+Maximum Torque (N.m),أقصى عزم دوران (نيوتن.متر)
+Number of Cylinders,عدد الأسطوانات
+Engine Displacement (L),سعة المحرك (لتر)
+Fuel Type,نوع الوقود
+Fuel Consumption,استهلاك الوقود
+Fuel Consumption Unit / Description,وحدة / وصف استهلاك الوقود
+Transmission / Gearbox,ناقل الحركة (الجير)
+Transmission Brand,العلامة التجارية لناقل الحركة
+Transmission Model,موديل ناقل الحركة
+Transmission Type,نوع ناقل الحركة
+Number of Forward Gears,عدد السرعات الأمامية
+Number of Reverse Gears,عدد السرعات الخلفية
+Gear Ratio / Gear Details,نسب وتفاصيل ناقل الحركة
+Clutch,القابض (الكلتش)
+Clutch Brand,العلامة التجارية للكلتش
+Clutch Type,نوع الكلتش
+Clutch Specification / Description,مواصفات الكلتش
+Braking System,نظام الفرامل
+Brake System Type,نوع نظام الفرامل
+ABS,نظام ABS
+Brake System Brand,العلامة التجارية لنظام الفرامل
+Brake System Description,تفاصيل نظام الفرامل
+Cabin Specifications,مواصفات الكابينة
+Cabin Type,نوع الكابينة
+Number of Seats,عدد المقاعد
+Sleeper / Bed,سرير النوم
+Air Conditioning,مكيف الهواء
+Safety Features,أنظمة السلامة
+Cabin Features / Equipment,تجهيزات ومواصفات الكابينة
+Axles,المحاور
+Number of Axles,عدد المحاور
+Front Axle Brand,العلامة التجارية للمحور الأمامي
+Front Axle Type,نوع المحور الأمامي
+Front Axle Capacity (Ton),حمولة المحور الأمامي (طن)
+Rear Axle Brand,العلامة التجارية للمحور الخلفي
+Rear Axle Type,نوع المحور الخلفي
+Rear Axle Capacity (Ton),حمولة المحور الخلفي (طن)
+Rear Axle Ratio,نسبة المحور الخلفي
+Tyres,الإطارات
+Front Tyre Size,مقاس الإطارات الأمامية
+Rear Tyre Size,مقاس الإطارات الخلفية
+Number of Tyres,عدد الإطارات
+Tyre Specification / Notes,مواصفات الإطارات
+Suspension,نظام التعليق
+Front Suspension Type,نوع التعليق الأمامي
+Rear Suspension Type,نوع التعليق الخلفي
+Suspension Description,تفاصيل نظام التعليق
+Fuel Tank,خزان الوقود
+Fuel Tank Material,مادة خزان الوقود
+Fuel Tank Capacity (L),سعة خزان الوقود (لتر)
+Number of Fuel Tanks,عدد خزانات الوقود
+Fifth Wheel / Coupling,صحن السحب والاقتران
+Fifth Wheel Size,مقاس صحن السحب
+Fifth Wheel Brand,العلامة التجارية لصحن السحب
+Fifth Wheel Type,نوع صحن السحب
+Additional Technical Specifications,مواصفات فنية إضافية
+Specification Category,فئة المواصفة
+Specification Name,اسم المواصفة
+Value,القيمة
+UOM,وحدة القياس
+Specifications,المواصفات
+Registration,التسجيل
+Plate Number,رقم اللوحة
+Registration Status,حالة التسجيل
+Registration Date,تاريخ التسجيل
+Registration Expiry Date,تاريخ انتهاء التسجيل
+Registration / Traffic Reference,مرجع التسجيل / المرور
+Registration Notes,ملاحظات التسجيل
+Import & Purchasing References,مراجع الاستيراد والمشتريات
+Supplier,المورد
+Purchase Order,أمر الشراء
+Purchase Receipt Item,بند استلام الشراء
+Warehouse,المستودع
+Receipt Date,تاريخ الاستلام
+Company,الشركة
+Cost Information,معلومات التكلفة
+Purchase Valuation Rate,تكلفة الشراء
+Landed Cost Added,التكاليف الإضافية المحملة
+Final Valuation Rate,التكلفة النهائية
+Cost Currency,عملة التكلفة
+Sales & Warranty,المبيعات والضمان
+Warranty,الضمان
+Customer,العميل
+Quotation,عرض السعر
+Sales Order,أمر البيع
+Sales Invoice,فاتورة المبيعات
+Delivery Note,إشعار التسليم
+Selling Rate,سعر البيع
+Notes,ملاحظات
+Ordered,تم الطلب
+In Transit,قيد الشحن
+Under Inspection,قيد الفحص
+Available,متاحة
+Reserved,محجوزة
+Sold,مباعة
+Delivered,تم التسليم
+Under Maintenance,تحت الصيانة
+Diesel,ديزل
+Petrol,بنزين
+Electric,كهربائي
+Hybrid,هجين
+Other,أخرى
+Unregistered,غير مسجلة
+Pending,قيد الانتظار
+Registered,مسجلة
+Expired,منتهية
+Cancelled,ملغاة
+kg,كجم
+Ton,طن
+Historical Warranty Backfill Preview,معاينة الاستكمال التاريخي للضمان
+Historical Warranty Backfill,الاستكمال التاريخي للضمان
+Warranty Data Quality,جودة بيانات الضمان
+Delivery Source,مصدر التسليم
+Delivery Date,تاريخ التسليم
+Calculated Start Date,تاريخ البداية المحسوب
+Calculated Expiry Date,تاريخ الانتهاء المحسوب
+Result,النتيجة
+Eligibility / Reason,الأهلية / السبب
+READY,جاهز
+MISSING DELIVERY DATE,تاريخ التسليم مفقود
+MISSING WARRANTY PROVIDER,مزود الضمان مفقود
+MISSING COVERAGE TEMPLATE,قالب التغطية مفقود
+NO VALID PROVIDER CONTRACT,لا يوجد عقد مزود صالح
+WARRANTY ALREADY EXISTS,الضمان موجود بالفعل
+INVALID VIN / VEHICLE LINK,رابط رقم الهيكل / المركبة غير صالح
+REQUIRES MANUAL REVIEW,يتطلب مراجعة يدوية
+Severity,الخطورة
+Issue,المشكلة
+Document,المستند
+Details,التفاصيل
+Critical,حرج
+Warning,تحذير
+Information,معلومات
+Vehicle Warranty Certificate,شهادة ضمان المركبة
+Service instructions,تعليمات الخدمة
+Execute READY Records,تنفيذ السجلات الجاهزة
+Warranty {0} expires in {1} days,ينتهي الضمان {0} خلال {1} أيام
+VIN {0} expires on {1}.,ينتهي ضمان رقم الهيكل {0} بتاريخ {1}.
+Supplier Payment,دفعات الموردين
+VIN / Serial Number,رقم الهيكل / الرقم التسلسلي
+Sales Quotations,عروض أسعار البيع
+Landed Cost Voucher,سند تكاليف الاستيراد
+Trucks Awaiting Purchase,بانتظار الشراء
+Trucks Awaiting Receipt,بانتظار الاستلام
+Trucks Awaiting VIN Completion,بانتظار استكمال رقم الهيكل
+Trucks Awaiting Inspection,بانتظار الفحص
+Vehicle Profit & Partner Share,أرباح المركبات وحصص الشركاء
+Vehicle / Item,المركبة / الصنف
+Vehicle Model,موديل المركبة
+From Sale Date,من تاريخ البيع
+To Sale Date,إلى تاريخ البيع
+Profit / Loss,الربح / الخسارة
+Total Profit / Loss,إجمالي الربح / الخسارة
+Chinese Partner Share (49%),حصة الشريك الصيني (49%)
+Abu Turki / Showroom Share (51%),حصة أبو تركي / المعرض (51%)
+Chinese Partner Share 49%,حصة الشريك الصيني 49%
+Abu Turki / Showroom Share 51%,حصة أبو تركي / المعرض 51%
+Profit Distribution Status,حالة تقسيم الأرباح
+Profit Distributed,تم تقسيم الأرباح
+Profit Distributed On,تاريخ تقسيم الأرباح
+Profit Distributed By,تم التقسيم بواسطة
+Distributed,تم التقسيم
+Not Distributed,لم يتم التقسيم
+Distributed On,تاريخ التقسيم
+Distributed By,تم التقسيم بواسطة
+Total Sales,إجمالي المبيعات
+Total Final Cost,إجمالي التكلفة النهائية
+Net Profit / Loss,صافي الربح / الخسارة
+Mark Profit Distributed,تم تقسيم الأرباح
+Please select at least one vehicle.,يرجى اختيار سيارة واحدة على الأقل
+Are you sure you want to record the profit/loss distribution for {0} vehicle(s)?,هل أنت متأكد من تسجيل تقسيم أرباح/خسائر عدد {0} مركبة؟
+Recording profit distribution...,جارٍ تسجيل تقسيم الأرباح...
+Profit distribution recorded successfully for {0} vehicle(s).,تم تسجيل تقسيم الأرباح بنجاح لعدد {0} مركبة
+Not Distributed ({0}),لم يتم التقسيم ({0})
+Distributed ({0}),تم التقسيم ({0})
+A maximum of 500 vehicles can be processed at once.,يمكن معالجة 500 مركبة كحد أقصى في العملية الواحدة.
+Vehicle Master {0} does not exist.,سجل المركبة {0} غير موجود.
+You do not have permission to update VIN {0}.,ليست لديك صلاحية تحديث المركبة ذات رقم الهيكل {0}.
+VIN {0} has already been marked as profit distributed.,تم تسجيل تقسيم أرباح المركبة ذات رقم الهيكل {0} مسبقاً.
+VIN {0} is not sold and cannot be marked as profit distributed.,المركبة ذات رقم الهيكل {0} غير مباعة ولا يمكن تسجيل تقسيم أرباحها.
+VIN {0} does not have a valid Final Valuation Rate.,المركبة ذات رقم الهيكل {0} لا تحتوي على تكلفة نهائية صحيحة.
+VIN {0} does not have a valid Selling Rate.,المركبة ذات رقم الهيكل {0} لا تحتوي على سعر بيع صحيح.
+Vehicle Warranty,ضمان المركبة
+Vehicle Warranties,ضمانات المركبات
+Warranty Provider,مزود خدمة الضمان
+Warranty Providers,مزودو خدمة الضمان
+Warranty Provider Branch,فرع مزود خدمة الضمان
+Warranty Provider Contract,عقد مزود خدمة الضمان
+Warranty Coverage Template,قالب تغطية الضمان
+Coverage Templates,قوالب التغطية
+Warranty Coverage Category,فئة تغطية الضمان
+Warranty Claim Status,حالة مطالبة الضمان
+Submitted by Provider,مقدمة من مزود الخدمة
+Under Internal Review,قيد المراجعة الداخلية
+Need More Information,بحاجة إلى معلومات إضافية
+Partially Approved,موافق عليها جزئياً
+Repair In Progress,الإصلاح قيد التنفيذ
+Repair Completed,اكتمل الإصلاح
+Final Documents Submitted,تم تقديم المستندات النهائية
+Provider Assessment,تقييم مزود الخدمة
+Internal Company Approval,موافقة الشركة الداخلية
+Parts Inside Warranty,قطع الغيار داخل الضمان
+Parts Outside Warranty,قطع الغيار خارج الضمان
+Labor Inside Warranty,أجور العمل داخل الضمان
+Labor Outside Warranty,أجور العمل خارج الضمان
+Warranty Covered Amount,المبلغ المغطى بالضمان
+Customer Payable Amount,المبلغ المستحق على العميل
+Provider Claim Amount,مبلغ مطالبة مزود الخدمة
+Warranty Dashboard,لوحة معلومات الضمان
+Warranty Lookup by VIN,البحث عن الضمان برقم الهيكل
+Warranty Reports,تقارير الضمان
+Active Vehicle Warranties,ضمانات المركبات النشطة
+Expiring Warranties,الضمانات قاربت على الانتهاء
+Warranty Claims Report,تقرير مطالبات الضمان
+Warranty Cost by VIN,تكلفة الضمان حسب رقم الهيكل
+Warranty Cost by Provider,تكلفة الضمان حسب مزود الخدمة
+Warranty Cost by Branch,تكلفة الضمان حسب الفرع
+Warranty Cost by Vehicle Model,تكلفة الضمان حسب موديل المركبة
+Warranty Cost by Component,تكلفة الضمان حسب المكون
+Outside Warranty Repairs,إصلاحات خارج الضمان
+Warranty Claim History by VIN,سجل مطالبات الضمان حسب رقم الهيكل
+Warranty History by VIN,سجل الضمان حسب رقم الهيكل
+Provider Performance,أداء مزود الخدمة
+Active Warranties,الضمانات النشطة
+Warranties Expiring in Next 30 Days,ضمانات تنتهي خلال الثلاثين يوماً القادمة
+Open Warranty Claims,مطالبات الضمان المفتوحة
+Under Internal Review Claims,مطالبات قيد المراجعة الداخلية
+Need More Information Claims,مطالبات بحاجة إلى معلومات إضافية
+Approved Claims,المطالبات الموافق عليها
+Partially Approved Claims,المطالبات الموافق عليها جزئياً
+Rejected Claims,المطالبات المرفوضة
+Repair In Progress Claims,مطالبات الإصلاح قيد التنفيذ
+Closed Claims,المطالبات المغلقة
+Financial KPIs,المؤشرات المالية
+Total Warranty Cost This Month,إجمالي تكلفة الضمان هذا الشهر
+Total Warranty Cost This Year,إجمالي تكلفة الضمان هذا العام
+Provider Claim Amount This Month,مبلغ مطالبة مزود الخدمة هذا الشهر
+Customer Payable Amount This Month,المبلغ المستحق على العميل هذا الشهر
+Management Analytics,تحليلات الإدارة
+Warranty Operations,عمليات الضمان
+Warranty Cost by Month,تكلفة الضمان حسب الشهر
+Claims by Month,المطالبات حسب الشهر
+Claims by Provider,المطالبات حسب مزود الخدمة
+Claims by Branch,المطالبات حسب الفرع
+Top Vehicle Models by Warranty Cost,أعلى موديلات المركبات حسب تكلفة الضمان
+Top Failure/Coverage Categories,أعلى فئات الأعطال والتغطية
+Covered vs Customer-Payable Cost,التكلفة المغطاة مقابل المستحقة على العميل
+Warranty Cost,تكلفة الضمان
+Claims / Cost,المطالبات / التكلفة
+Enter complete VIN,أدخل رقم الهيكل كاملاً
+Lookup,بحث
+Cost / History,التكلفة / السجل
+Open the complete after-sales warranty and claim history for a truck.,افتح سجل الضمان ومطالبات ما بعد البيع الكامل للشاحنة.
+Remaining Days,الأيام المتبقية
+Days to Expiry,الأيام حتى الانتهاء
+From Expiry Date,من تاريخ انتهاء الضمان
+To Expiry Date,إلى تاريخ انتهاء الضمان
+Component / Main Failure,المكون / العطل الرئيسي
+Number of Claims,عدد المطالبات
+Warranty Covered Cost,التكلفة المغطاة بالضمان
+Average Claim Cost,متوسط تكلفة المطالبة
+Warranted Vehicles,المركبات المشمولة بالضمان
+Warranty Claims,مطالبات الضمان
+Claim Rate,معدل المطالبات
+Average Warranty Cost per Claim,متوسط تكلفة الضمان لكل مطالبة
+Average Warranty Cost per Warranted Vehicle,متوسط تكلفة الضمان لكل مركبة مشمولة
+Component / Category,المكون / الفئة
+Number of Parts/Services,عدد قطع الغيار / الخدمات
+Average Cost,متوسط التكلفة
+Part/Service,قطعة الغيار / الخدمة
+Qty / Hours,الكمية / الساعات
+Covered Amount,المبلغ المغطى
+Parts Cost,تكلفة قطع الغيار
+Labor Cost,تكلفة العمل
+Covered Categories,الفئات المغطاة
+Assigned Warranties,الضمانات المسندة
+Claims Received,المطالبات المستلمة
+Open Claims,المطالبات المفتوحة
+Current Warranty Status,حالة الضمان الحالية
+Warranty Start,بداية الضمان
+Warranty Expiry,انتهاء الضمان
+Coverage Template,قالب التغطية
+Total Warranty Cost,إجمالي تكلفة الضمان
+Warranty Summary,ملخص الضمان
+Open Vehicle Warranty,فتح ضمان المركبة
+View Warranty Claims,عرض مطالبات الضمان
+Add Warranty / إضافة ضمان,إضافة ضمان
+View Warranty,عرض الضمان
+Warranty Package / Coverage Template,باقة الضمان / قالب التغطية
+Vehicle Summary,ملخص المركبة
+Customer Summary,ملخص العميل
+Duration,المدة
+Duration Unit,وحدة المدة
+Expiry Date,تاريخ الانتهاء
+Provider Contract,عقد مزود الضمان
+Advanced,متقدم
+An applicable warranty already exists for this VIN.,يوجد ضمان سارٍ بالفعل لرقم الهيكل هذا.
+VIN / Chassis Number is required.,رقم الهيكل مطلوب.
+Vehicle Master was not found for VIN {0}.,لم يتم العثور على سجل مركبة لرقم الهيكل {0}.
+The selected VIN is not linked to this Sales Invoice.,رقم الهيكل المحدد غير مرتبط بفاتورة المبيعات هذه.
+Vehicle customer does not match the Sales Invoice customer.,عميل المركبة لا يطابق عميل فاتورة المبيعات.
+Vehicle company does not match the Sales Invoice company.,شركة المركبة لا تطابق شركة فاتورة المبيعات.
+Select an active Warranty Coverage Template.,اختر قالب تغطية ضمان نشطاً.
+Select an active Warranty Provider.,اختر مزود ضمان نشطاً.
+No active Provider Contract is valid for the selected start date.,لا يوجد عقد مزود نشط صالح لتاريخ البدء المحدد.
+Sales Invoice must be submitted before adding a warranty.,يجب اعتماد فاتورة المبيعات قبل إضافة الضمان.
+"Vehicle, customer, company, and Sales Invoice relationships do not match.",علاقات المركبة والعميل والشركة وفاتورة المبيعات غير متطابقة.
+Select a Warranty Provider because multiple valid options exist.,اختر مزود ضمان لوجود عدة خيارات صالحة.
+Select a Provider Contract because multiple valid options exist.,اختر عقد مزود لوجود عدة خيارات صالحة.
+Provider Contract is not valid for the selected provider and start date.,عقد المزود غير صالح للمزود وتاريخ البدء المحددين.
+Vehicle Master cannot be changed after a warranty is issued.,لا يمكن تغيير سجل المركبة بعد إصدار الضمان.
+Create Warranty Claim,إنشاء مطالبة ضمان
+Warranty History,سجل الضمان
+No Warranty,لا يوجد ضمان
+No covered categories,لا توجد فئات مغطاة
+VIN / Chassis Number,رقم الشاسيه
+Open Customer,فتح العميل
+Open Quotation,فتح عرض السعر
+Open Sales Order,فتح أمر البيع
+Open Sales Invoice,فتح فاتورة المبيعات
+Open Delivery Note,فتح إشعار التسليم
+Registration Expiry Date cannot be before Registration Date.,لا يمكن أن يكون تاريخ انتهاء التسجيل قبل تاريخ التسجيل.
+Sign in to use AN Truck Portal.,سجّل الدخول لاستخدام بوابة AN Truck.
+Unsupported field,حقل غير مدعوم
+Unsupported filter,عامل تصفية غير مدعوم
+Unsupported resource,نوع سجل غير مدعوم
+The linked document does not belong to this record.,المستند المرتبط لا ينتمي إلى هذا السجل.
+This contact or address is shared. Update it in Desk.,بيانات الاتصال أو العنوان مشتركة. حدّثها من المكتب.
+This record changed. Reload it before saving.,تم تعديل هذا السجل. أعد تحميله قبل الحفظ.
+A record with this name and Tax ID already exists.,يوجد سجل بنفس الاسم والرقم الضريبي بالفعل.
+Please complete required fields: {0},يرجى استكمال الحقول المطلوبة: {0}
+Vehicle {0} is already reserved by Sales Order {1}.,المركبة {0} محجوزة بالفعل في أمر البيع {1}.
+Vehicle {0} is reserved by another Sales Order.,المركبة {0} محجوزة في أمر بيع آخر.
+Issued warranty coverage is an immutable snapshot.,تغطية الضمان الصادرة نسخة ثابتة لا يمكن تعديلها.
+AN Truck module ownership conflicts with site customization. Review is required.,تتعارض ملكية وحدة AN Truck مع تخصيصات الموقع. يلزم مراجعتها.,,
+AN Truck contains site-specific standard fields absent from the destination. Review is required.,تحتوي AN Truck على حقول قياسية مخصصة للموقع غير موجودة في التطبيق الموحّد. يلزم مراجعتها.,,
+AN Truck cannot be uninstalled until every retained module and DocType belongs to AN Truck Portal.,لا يمكن إزالة AN Truck قبل نقل ملكية جميع الوحدات وأنواع المستندات المطلوب حفظها إلى AN Truck Portal.,,
+The legacy asset path is already owned by another directory. Review is required.,مسار الملفات القديم مرتبط بمجلد آخر بالفعل. يلزم مراجعته.,,

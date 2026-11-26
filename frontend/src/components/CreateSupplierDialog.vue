@@ -59,9 +59,9 @@ async function loadOptions() {
 			countries: countryRows.map(({ name }) => ({ value: name, label: name })),
 			currencies: currencyRows.map(({ name }) => ({ value: name, label: name })),
 		}))
-		: call("an_truck.portal_lookups.get_supplier_form_options", { company: ctx.company });
+		: call("an_truck_portal.portal_lookups.get_supplier_form_options", { company: ctx.company });
 	const [options, lookups] = await Promise.all([
-		call("an_truck.portal_parties.get_options", { doctype: props.doctype, company: ctx.company }), referenceOptions,
+		call("an_truck_portal.portal_parties.get_options", { doctype: props.doctype, company: ctx.company }), referenceOptions,
 	]);
 	metadata.value = options.fields;
 	const typeField = options.fields.find(field => field.name === `${prefix.value}_type`);
@@ -99,7 +99,7 @@ async function open(recordName = null) {
 	try {
 		await loadOptions();
 		if (name.value) {
-			const result = await call("an_truck.portal_parties.get_party", { doctype: props.doctype, name: name.value, company: ctx.company });
+			const result = await call("an_truck_portal.portal_parties.get_party", { doctype: props.doctype, name: name.value, company: ctx.company });
 			const record = result.record;
 			hasExistingAddress.value = Boolean(record.address?.country || record.address?.street || record.address?.address_line1);
 			Object.assign(data, {
@@ -148,7 +148,7 @@ async function save() {
 		const contact = contactValues();
 		if (linkedPermissions.contact && (name.value ? JSON.stringify(contact) !== originalContact.value : Object.values(contact).some(Boolean))) payload.contact = contact;
 		if (linkedPermissions.address && (addressEntered.value || hasExistingAddress.value) && (name.value ? JSON.stringify(nationalAddress) !== originalAddress.value : addressEntered.value)) payload.address = { ...nationalAddress };
-		const result = await call("an_truck.portal_parties.save_party", {
+		const result = await call("an_truck_portal.portal_parties.save_party", {
 			doctype: props.doctype, data: payload, name: name.value, modified: modified.value, company: ctx.company,
 		}, true);
 		dialog.value?.close();

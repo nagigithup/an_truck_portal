@@ -4,12 +4,13 @@ import json
 from urllib.parse import quote
 
 import frappe
-from an_truck.services import CUSTOM_FIELD
 from frappe import _
 from frappe.handler import upload_file
 from frappe.utils import cint, cstr, flt, getdate, now_datetime, nowdate
 
 from an_truck_portal.access import require_access
+from an_truck_portal.an_truck.doctype.vehicle_master.vehicle_master import stored_vehicle_fields
+from an_truck_portal.services import CUSTOM_FIELD
 
 SALES_DOCTYPES = {"Quotation", "Sales Order", "Sales Invoice"}
 DELIVERY_ACKNOWLEDGMENT_MARKER = "AN_TRUCK_PORTAL_VEHICLE_DELIVERY_V1:"
@@ -45,9 +46,7 @@ def _document_date(doc):
 
 def _completed_import_file(doc):
 	name = doc.get(CUSTOM_FIELD)
-	return bool(
-		name and frappe.get_cached_value("Vehicle Import File", name, "status") == "Completed"
-	)
+	return bool(name and frappe.get_cached_value("Vehicle Import File", name, "status") == "Completed")
 
 
 def _assert_portal_mutable(doc):
@@ -172,35 +171,39 @@ def _sales_document_vehicles(doc):
 		vehicle = frappe.db.get_value(
 			"Vehicle Master",
 			vehicle_name,
-			[
-				"name",
-				"vin",
-				"chassis_number",
-				"plate_number",
-				"item_name",
-				"brand",
-				"model",
-				"vehicle_type",
-				"vehicle_status",
-				"vehicle_import_file",
-				"sales_order",
-				"delivery_note",
-			],
+			stored_vehicle_fields(
+				[
+					"name",
+					"vin",
+					"chassis_number",
+					"plate_number",
+					"item_name",
+					"brand",
+					"model",
+					"vehicle_type",
+					"vehicle_status",
+					"vehicle_import_file",
+					"sales_order",
+					"delivery_note",
+				]
+			),
 			as_dict=True,
 		)
 		if not vehicle:
 			continue
-		from an_truck.an_truck.doctype.vehicle_master.vehicle_master import resolve_vehicle_rows
-		resolve_vehicle_rows([vehicle])
+		from an_truck_portal.an_truck.doctype.vehicle_master.vehicle_master import resolve_vehicle_rows
+
+		resolve_vehicle_rows([vehicle], extra_fields=("vehicle_type",))
 		delivery_doctype, delivery_document = _submitted_vehicle_delivery(vehicle.name)
 		delivery_note = delivery_document if delivery_doctype == "Delivery Note" else None
 		acknowledgment = None
 		if delivery_note:
 			instructions = frappe.db.get_value("Delivery Note", delivery_note, "instructions")
 			acknowledgment = _decode_delivery_acknowledgment(instructions)
-		elif vehicle.delivery_note and frappe.db.get_value(
-			"Delivery Note", vehicle.delivery_note, "docstatus"
-		) == 1:
+		elif (
+			vehicle.delivery_note
+			and frappe.db.get_value("Delivery Note", vehicle.delivery_note, "docstatus") == 1
+		):
 			delivery_note = vehicle.delivery_note
 			delivery_doctype, delivery_document = "Delivery Note", delivery_note
 			instructions = frappe.db.get_value("Delivery Note", delivery_note, "instructions")
@@ -210,9 +213,7 @@ def _sales_document_vehicles(doc):
 			sales_order = doc.name
 		if not sales_order and item.get("so_detail"):
 			sales_order = frappe.db.get_value("Sales Order Item", item.so_detail, "parent")
-		delivered = bool(
-			delivery_document or cstr(vehicle.vehicle_status).lower() == "delivered"
-		)
+		delivered = bool(delivery_document or cstr(vehicle.vehicle_status).lower() == "delivered")
 		vehicles.append(
 			{
 				"name": vehicle.name,
@@ -241,51 +242,51 @@ def _sales_document_vehicles(doc):
 
 
 def _delivery_letter_head(delivery_note):
-	company = frappe.db.get_value(
-		"Company",
-		delivery_note.company,
-		["name", "company_name", "company_logo", "tax_id", "default_letter_head"],
-		as_dict=True,
-	) or frappe._dict()
+	company = (
+		frappe.db.get_value(
+			"Company",
+			delivery_note.company,
+			["name", "company_name", "company_logo", "tax_id", "default_letter_head"],
+			as_dict=True,
+		)
+		or frappe._dict()
+	)
 	letter_head_name = delivery_note.get("letter_head") or company.default_letter_head
 	if not letter_head_name:
-		letter_head_name = frappe.db.get_value(
-			"Letter Head", {"is_default": 1, "disabled": 0}, "name"
-		)
+		letter_head_name = frappe.db.get_value("Letter Head", {"is_default": 1, "disabled": 0}, "name")
 	letter_head = frappe._dict()
 	if letter_head_name:
-		letter_head = frappe.db.get_value(
-			"Letter Head",
-			letter_head_name,
-			[
-				"name",
-				"source",
-				"content",
-				"image",
-				"image_height",
-				"image_width",
-				"align",
-				"footer_source",
-				"footer",
-				"footer_image",
-				"footer_image_height",
-				"footer_image_width",
-				"footer_align",
-			],
-			as_dict=True,
-		) or frappe._dict()
+		letter_head = (
+			frappe.db.get_value(
+				"Letter Head",
+				letter_head_name,
+				[
+					"name",
+					"source",
+					"content",
+					"image",
+					"image_height",
+					"image_width",
+					"align",
+					"footer_source",
+					"footer",
+					"footer_image",
+					"footer_image_height",
+					"footer_image_width",
+					"footer_align",
+				],
+				as_dict=True,
+			)
+			or frappe._dict()
+		)
 	return {"company": company, "letter_head": letter_head}
 
 
 def _draft_for_source(doctype, source):
 	if doctype == "Sales Order":
-		return frappe.db.get_value(
-			"Sales Order Item", {"prevdoc_docname": source, "docstatus": 0}, "parent"
-		)
+		return frappe.db.get_value("Sales Order Item", {"prevdoc_docname": source, "docstatus": 0}, "parent")
 	if doctype == "Sales Invoice":
-		return frappe.db.get_value(
-			"Sales Invoice Item", {"sales_order": source, "docstatus": 0}, "parent"
-		)
+		return frappe.db.get_value("Sales Invoice Item", {"sales_order": source, "docstatus": 0}, "parent")
 	return None
 
 
@@ -329,17 +330,32 @@ def _sales_vehicle_options(doctype, company, source=None):
 	vehicles = frappe.get_list(
 		"Vehicle Master",
 		filters={"company": company, "disabled": 0, "vehicle_status": ["in", statuses]},
-		fields=[
-			"name", "vin", "chassis_number", "item_code", "item_name", "brand", "model",
-			"color", "warehouse", "vehicle_status", "vehicle_import_file", "sales_order",
-			"selling_rate", "final_valuation_rate", "specification_template",
-		],
+		fields=stored_vehicle_fields(
+			[
+				"name",
+				"vin",
+				"chassis_number",
+				"item_code",
+				"item_name",
+				"brand",
+				"model",
+				"color",
+				"warehouse",
+				"vehicle_status",
+				"vehicle_import_file",
+				"sales_order",
+				"selling_rate",
+				"final_valuation_rate",
+				"specification_template",
+			]
+		),
 		order_by="vin asc",
 		limit=500,
 	)
 	if not vehicles:
 		return []
-	from an_truck.an_truck.doctype.vehicle_master.vehicle_master import resolve_vehicle_rows
+	from an_truck_portal.an_truck.doctype.vehicle_master.vehicle_master import resolve_vehicle_rows
+
 	resolve_vehicle_rows(vehicles)
 	names = [row.name for row in vehicles]
 	active_orders = {}
@@ -393,10 +409,27 @@ def _sales_form_options(company, doctype, source=None):
 	quotation_options = {}
 	if doctype == "Quotation":
 		quotation_options = {
-			"price_lists": frappe.get_list("Price List", filters={"selling": 1, "enabled": 1}, fields=["name", "currency"], page_length=100),
+			"price_lists": frappe.get_list(
+				"Price List",
+				filters={"selling": 1, "enabled": 1},
+				fields=["name", "currency"],
+				page_length=100,
+			),
 			"selling_price_list": frappe.db.get_single_value("Selling Settings", "selling_price_list"),
-			"tax_templates": frappe.get_list("Sales Taxes and Charges Template", filters={"company": company, "disabled": 0}, pluck="name", page_length=100),
-			"bank_accounts": frappe.get_list("Bank Account", filters={"company": company, "is_company_account": 1, "disabled": 0}, pluck="name", page_length=100) if frappe.has_permission("Bank Account", "read") else [],
+			"tax_templates": frappe.get_list(
+				"Sales Taxes and Charges Template",
+				filters={"company": company, "disabled": 0},
+				pluck="name",
+				page_length=100,
+			),
+			"bank_accounts": frappe.get_list(
+				"Bank Account",
+				filters={"company": company, "is_company_account": 1, "disabled": 0},
+				pluck="name",
+				page_length=100,
+			)
+			if frappe.has_permission("Bank Account", "read")
+			else [],
 		}
 	return {
 		**quotation_options,
@@ -443,11 +476,40 @@ def get_sales_form(doctype, source=None, company=None, document=None):
 		_assert_portal_mutable(doc)
 		if doc.docstatus != 0:
 			frappe.throw(_("Only draft quotations can refresh specifications."))
-		return {"modified": cstr(doc.modified), **_sales_form_options(doc.company, doctype), **{key: doc.get(key) for key in (
-			"currency", "transaction_date", "valid_till", "remarks", "selling_price_list", "taxes_and_charges", "custom_company_bank_account")},
+		return {
+			"modified": cstr(doc.modified),
+			**_sales_form_options(doc.company, doctype),
+			**{
+				key: doc.get(key)
+				for key in (
+					"currency",
+					"transaction_date",
+					"valid_till",
+					"remarks",
+					"selling_price_list",
+					"taxes_and_charges",
+					"custom_company_bank_account",
+				)
+			},
 			"remarks": doc.get("custom_vehicle_quotation_notes"),
-			"customer": doc.party_name, "items": [{**_form_item(row), "quotation_item_name": row.name, "max_qty": None, **{key: row.get(key) for key in (
-				"custom_vehicle_specification_template", "custom_vehicle_warranty_terms", "custom_vehicle_delivery_terms")}} for row in doc.items]}
+			"customer": doc.party_name,
+			"items": [
+				{
+					**_form_item(row),
+					"quotation_item_name": row.name,
+					"max_qty": None,
+					**{
+						key: row.get(key)
+						for key in (
+							"custom_vehicle_specification_template",
+							"custom_vehicle_warranty_terms",
+							"custom_vehicle_delivery_terms",
+						)
+					},
+				}
+				for row in doc.items
+			],
+		}
 	if not frappe.has_permission(doctype, "create"):
 		frappe.throw(_("Not permitted to create {0}.").format(_(doctype)), frappe.PermissionError)
 	if doctype == "Quotation" or not source:
@@ -517,22 +579,16 @@ def _prepare_sales_rows(doctype, company, rows, source=None):
 			)
 		)
 		if active_orders and active_orders != {allowed_order}:
-			frappe.throw(
-				_("Vehicle {0} is already reserved by another Sales Order.").format(vehicle.vin)
-			)
+			frappe.throw(_("Vehicle {0} is already reserved by another Sales Order.").format(vehicle.vin))
 		if frappe.db.exists(
 			"Sales Invoice Item", {"custom_vehicle_master": vehicle.name, "docstatus": 1}
-		) or frappe.db.exists(
-			"Delivery Note Item", {"custom_vehicle_master": vehicle.name, "docstatus": 1}
-		):
+		) or frappe.db.exists("Delivery Note Item", {"custom_vehicle_master": vehicle.name, "docstatus": 1}):
 			frappe.throw(_("Vehicle {0} has already been sold or delivered.").format(vehicle.vin))
 		allowed_statuses = {"Received", "Available"}
 		if allowed_order and vehicle.sales_order == allowed_order:
 			allowed_statuses.add("Reserved")
 		if vehicle.vehicle_status not in allowed_statuses:
-			frappe.throw(
-				_("Vehicle {0} is not available for sale.").format(vehicle.vin)
-			)
+			frappe.throw(_("Vehicle {0} is not available for sale.").format(vehicle.vin))
 		row.vehicle_master = vehicle.name
 		row.vin = vehicle.vin
 		row.vehicle_import_file = vehicle.vehicle_import_file
@@ -562,7 +618,11 @@ def _item_values(doc, row):
 	if doc.doctype == "Sales Order":
 		values["delivery_date"] = doc.get("delivery_date")
 	if doc.doctype == "Quotation":
-		for key in ("custom_vehicle_specification_template", "custom_vehicle_warranty_terms", "custom_vehicle_delivery_terms"):
+		for key in (
+			"custom_vehicle_specification_template",
+			"custom_vehicle_warranty_terms",
+			"custom_vehicle_delivery_terms",
+		):
 			values[key] = row.get(key)
 	return values
 
@@ -575,7 +635,9 @@ def _apply_items(doc, rows, source_field=None):
 	if len(import_files) == 1:
 		doc.set(CUSTOM_FIELD, next(iter(import_files)))
 	if not source_field:
-		existing = {row.name: row for row in doc.items} if doc.doctype == "Quotation" and not doc.is_new() else {}
+		existing = (
+			{row.name: row for row in doc.items} if doc.doctype == "Quotation" and not doc.is_new() else {}
+		)
 		doc.set("items", [])
 		for row in rows:
 			item = existing.pop(row.get("quotation_item_name"), None)
@@ -647,7 +709,9 @@ def create_sales_document(doctype, data=None, source=None, submit_now=0, idempot
 			doc.check_permission("write")
 			_assert_portal_mutable(doc)
 			if data.get("modified") and data["modified"] != cstr(doc.modified):
-				frappe.throw(_("This record changed. Reload it before saving."), frappe.TimestampMismatchError)
+				frappe.throw(
+					_("This record changed. Reload it before saving."), frappe.TimestampMismatchError
+				)
 			if doc.docstatus != 0:
 				frappe.throw(_("Only draft quotations can refresh specifications."))
 		else:
@@ -755,7 +819,9 @@ def get_sales_document(doctype, document):
 				"sales_order": row.get("sales_order"),
 			}
 		)
-	next_doctype = "Sales Order" if doctype == "Quotation" else "Sales Invoice" if doctype == "Sales Order" else None
+	next_doctype = (
+		"Sales Order" if doctype == "Quotation" else "Sales Invoice" if doctype == "Sales Order" else None
+	)
 	can_create_next = False
 	if (
 		next_doctype
@@ -769,11 +835,7 @@ def get_sales_document(doctype, document):
 			)
 		except Exception:
 			can_create_next = False
-	vehicle_deliveries = (
-		_sales_document_vehicles(doc)
-		if doctype in {"Sales Order", "Sales Invoice"}
-		else []
-	)
+	vehicle_deliveries = _sales_document_vehicles(doc) if doctype in {"Sales Order", "Sales Invoice"} else []
 	can_deliver_vehicle = False
 	delivery_block_reason = None
 	if doctype in {"Sales Order", "Sales Invoice"}:
@@ -782,9 +844,7 @@ def get_sales_document(doctype, document):
 		elif not vehicle_deliveries:
 			delivery_block_reason = _("This sales document is not linked to any vehicles.")
 		elif doctype == "Sales Invoice" and doc.get("update_stock"):
-			delivery_block_reason = _(
-				"This Sales Invoice already includes the stock delivery movement."
-			)
+			delivery_block_reason = _("This Sales Invoice already includes the stock delivery movement.")
 		elif not any(not row["delivered"] for row in vehicle_deliveries):
 			delivery_block_reason = _(
 				"All vehicles linked to this sales document have already been delivered."
@@ -801,7 +861,8 @@ def get_sales_document(doctype, document):
 			can_deliver_vehicle = True
 	warranty_context = None
 	if doctype == "Sales Invoice" and frappe.has_permission("Vehicle Warranty", "read"):
-		from an_truck.warranty.workflow import get_invoice_warranty_context
+		from an_truck_portal.warranty.workflow import get_invoice_warranty_context
+
 		warranty_context = get_invoice_warranty_context(doc.name)
 	return {
 		"document": {
@@ -825,7 +886,9 @@ def get_sales_document(doctype, document):
 			"rounded_total": doc.get("rounded_total"),
 			"outstanding_amount": doc.get("outstanding_amount"),
 			"paid_amount": doc.get("paid_amount"),
-			"remarks": doc.get("custom_vehicle_quotation_notes") if doctype == "Quotation" else doc.get("remarks"),
+			"remarks": doc.get("custom_vehicle_quotation_notes")
+			if doctype == "Quotation"
+			else doc.get("remarks"),
 		},
 		"items": items,
 		"attachments": _files(doctype, doc.name),
@@ -840,7 +903,9 @@ def get_sales_document(doctype, document):
 			and frappe.has_permission("Payment Entry", "create")
 		),
 		"can_submit": bool(doc.docstatus == 0 and doc.has_permission("submit")),
-		"can_write": bool(doc.docstatus == 0 and doc.has_permission("write") and not _completed_import_file(doc)),
+		"can_write": bool(
+			doc.docstatus == 0 and doc.has_permission("write") and not _completed_import_file(doc)
+		),
 		"vehicle_deliveries": vehicle_deliveries,
 		"can_deliver_vehicle": can_deliver_vehicle,
 		"delivery_block_reason": delivery_block_reason,
@@ -856,7 +921,8 @@ def get_sales_print_options(doctype, document):
 		_require_sales_doctype(doctype)
 	doc = frappe.get_doc(doctype, document)
 	if doctype == "Payment Entry":
-		from an_truck.financial_vouchers import record
+		from an_truck_portal.financial_vouchers import record
+
 		doc = record(document, "print")
 	from frappe.www.printview import validate_print
 
@@ -899,9 +965,7 @@ def _vehicle_delivery_source(source_doctype=None, source_name=None, sales_invoic
 
 
 @frappe.whitelist(methods=["GET"])
-def get_vehicle_delivery_form(
-	source_doctype=None, source_name=None, sales_invoice=None, sales_order=None
-):
+def get_vehicle_delivery_form(source_doctype=None, source_name=None, sales_invoice=None, sales_order=None):
 	require_access()
 	source_doctype, source_name = _vehicle_delivery_source(
 		source_doctype, source_name, sales_invoice, sales_order
@@ -920,9 +984,7 @@ def get_vehicle_delivery_form(
 	vehicles = _sales_document_vehicles(doc)
 	if not vehicles:
 		frappe.throw(_("This sales document is not linked to any vehicles."))
-	available = [
-		row for row in vehicles if not row["delivered"] and row["delivery_source"]
-	]
+	available = [row for row in vehicles if not row["delivered"] and row["delivery_source"]]
 	if not available:
 		frappe.throw(_("All vehicles linked to this sales document have already been delivered."))
 	return {
@@ -948,7 +1010,7 @@ def confirm_vehicle_delivery(
 	data=None,
 	idempotency_key=None,
 ):
-	from an_truck import transactions
+	from an_truck_portal import transactions
 
 	require_access()
 	data = frappe.parse_json(data) if isinstance(data, str) else frappe._dict(data or {})
@@ -971,9 +1033,7 @@ def confirm_vehicle_delivery(
 		frappe.throw(_("This Sales Invoice already includes the stock delivery movement."))
 
 	vehicle_name = cstr(data.get("vehicle_master")).strip()
-	source_item = next(
-		(row for row in doc.items if row.get("custom_vehicle_master") == vehicle_name), None
-	)
+	source_item = next((row for row in doc.items if row.get("custom_vehicle_master") == vehicle_name), None)
 	if not vehicle_name or not source_item:
 		frappe.throw(_("Select a vehicle linked to this sales document."))
 	vehicle = frappe.get_doc("Vehicle Master", vehicle_name, for_update=True)
@@ -1016,13 +1076,9 @@ def confirm_vehicle_delivery(
 		"plate_number": vehicle.plate_number,
 		"vehicle_description": source_item.description or vehicle.item_name,
 		"accessories": accessories,
-		"other_description": cstr(data.get("other_description")).strip()
-		if accessories["other"]
-		else "",
+		"other_description": cstr(data.get("other_description")).strip() if accessories["other"] else "",
 		"notes": cstr(data.get("notes")).strip(),
-		"customer_representative_name": cstr(
-			data.get("customer_representative_name")
-		).strip(),
+		"customer_representative_name": cstr(data.get("customer_representative_name")).strip(),
 		"representative_id": cstr(data.get("representative_id")).strip(),
 		"delivery_employee_name": cstr(data.get("delivery_employee_name")).strip()
 		or frappe.db.get_value("User", frappe.session.user, "full_name")
@@ -1059,9 +1115,9 @@ def get_vehicle_delivery_acknowledgment(delivery_note):
 	if acknowledgment.get("sales_invoice"):
 		frappe.get_doc("Sales Invoice", acknowledgment["sales_invoice"]).check_permission("read")
 	elif acknowledgment.get("source_doctype") and acknowledgment.get("source_name"):
-		frappe.get_doc(
-			acknowledgment["source_doctype"], acknowledgment["source_name"]
-		).check_permission("read")
+		frappe.get_doc(acknowledgment["source_doctype"], acknowledgment["source_name"]).check_permission(
+			"read"
+		)
 	if acknowledgment.get("vehicle_master"):
 		frappe.get_doc("Vehicle Master", acknowledgment["vehicle_master"]).check_permission("read")
 	header = _delivery_letter_head(doc)

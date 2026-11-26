@@ -2,11 +2,12 @@
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const { chromium } = require(process.env.PORTAL_PLAYWRIGHT_PATH || "playwright");
-const root = "/home/nagi/my-bench", origin = "http://dev.localhost:8000";
+const site=process.env.AN_TRUCK_SITE || 'dev.localhost';
+const root = process.env.AN_TRUCK_BENCH_ROOT || "/home/nagi/my-bench", origin = process.env.AN_TRUCK_PORTAL_ORIGIN || "http://dev.localhost:8000";
 const setup = `import frappe
 from werkzeug.test import EnvironBuilder
 from werkzeug.wrappers import Request
-frappe.init(site='dev.localhost', sites_path='${root}/sites')
+frappe.init(site='${site}', sites_path='${root}/sites')
 frappe.connect()
 frappe.local.request = Request(EnvironBuilder(path='/').get_environ())
 frappe.local.request_ip = '127.0.0.1'
@@ -20,7 +21,7 @@ frappe.destroy()`;
 	const sid = execFileSync(root + "/env/bin/python", ["-c", setup], { cwd: root + "/sites", encoding: "utf8" }).trim();
 	const browser = await chromium.launch({ headless: true });
 	const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-	await context.addCookies([{ name: "sid", value: sid, domain: "dev.localhost", path: "/" }]);
+	await context.addCookies([{ name: "sid", value: sid, domain: new URL(origin).hostname, path: "/" }]);
 	const page = await context.newPage(), errors = [], saves = [];
 	page.on("pageerror", error => errors.push(error.message));
 	await page.route("**/api/method/an_truck_portal.api.spare_parts.save_item*", route => {

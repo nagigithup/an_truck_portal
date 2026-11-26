@@ -1,6 +1,23 @@
 [pre_model_sync]
+an_truck_portal.patches.consolidate_business_ownership
 # Patches added in this section will be executed before doctypes are migrated
 # Read docs to understand patches: https://frappeframework.com/docs/v14/user/en/database-migrations
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+an_truck_portal.patches.v1_0.create_custom_fields_and_roles
+an_truck_portal.patches.v1_0.extend_unified_transaction_fields
+an_truck_portal.patches.v1_0.add_vehicle_registration_fields
+an_truck_portal.patches.v1_0.setup_vehicle_warranty
+an_truck_portal.patches.v1_0.add_company_warranty_timezone
+an_truck_portal.patches.v1_0.add_warranty_reporting_indexes
+an_truck_portal.patches.v1_0.add_warranty_phase6_indexes
+an_truck_portal.patches.v1_0.add_warranty_phase6_query_indexes
+an_truck_portal.patches.v1_0.add_national_address_fields
+an_truck_portal.patches.v1_0.add_vehicle_specification_receipt_field
+an_truck_portal.patches.v1_0.index_vehicle_specification_links
+an_truck_portal.patches.v1_0.add_supplier_commercial_registration
+an_truck_portal.patches.v1_0.add_sale_invoices_print_format
+an_truck_portal.patches.v1_0.setup_vehicle_quotation
+an_truck_portal.patches.v1_0.setup_financial_vouchers
+an_truck_portal.patches.v1_0.restore_anyuan_quotation_design

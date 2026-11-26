@@ -5,7 +5,7 @@ import IconMenu from "~icons/lucide/menu";
 import IconRefresh from "~icons/lucide/refresh-cw";
 import IconUser from "~icons/lucide/user-round";
 import SearchInput from "./SearchInput.vue";
-import { boot, call } from "../api";
+import { boot, call, signOut } from "../api";
 import { __ } from "../i18n";
 import LanguageSwitch from "./LanguageSwitch.vue";
 import { recordLocation } from "../navigation";
@@ -118,7 +118,7 @@ onBeforeUnmount(() => {
 				<div class="account-menu">
 					<b>{{ boot.full_name }}</b
 					><a href="/app">{{ __("Open Desk") }}</a
-					><a href="/?cmd=web_logout">{{ __("Sign out") }}</a>
+					><a href="/?cmd=web_logout" @click.prevent="signOut">{{ __("Sign out") }}</a>
 				</div>
 			</details>
 		</div>

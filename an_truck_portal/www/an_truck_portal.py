@@ -23,7 +23,8 @@ def _asset_manifest():
 		entry = manifest["src/main.js"]
 		javascript = entry["file"]
 		stylesheets = entry.get("css") or [
-			asset["file"] for asset in manifest.values()
+			asset["file"]
+			for asset in manifest.values()
 			if isinstance(asset, dict) and str(asset.get("file", "")).endswith(".css")
 		]
 		files = [javascript, *stylesheets]
@@ -34,7 +35,11 @@ def _asset_manifest():
 	except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
 		# Keep the page usable during a rolling deployment where the Python code
 		# can become active just before the new frontend artifact is available.
-		return {"javascript": "an-truck-portal.js", "stylesheets": ["an-truck-portal.css"], "version": _legacy_asset_version(root)}
+		return {
+			"javascript": "an-truck-portal.js",
+			"stylesheets": ["an-truck-portal.css"],
+			"version": _legacy_asset_version(root),
+		}
 
 
 def _legacy_asset_version(root):
@@ -47,10 +52,12 @@ def _legacy_asset_version(root):
 
 
 def _translations(lang):
-	if not lang or lang == "en": return {}
+	if not lang or lang == "en":
+		return {}
 	from frappe.translate import get_translations_from_apps
-	# Warranty wording is owned by the domain app and shared by Desk and portal.
-	return get_translations_from_apps(lang, apps=["an_truck", "an_truck_portal"])
+
+	# Consolidated warranty wording is shared by Desk and portal.
+	return get_translations_from_apps(lang, apps=["an_truck_portal"])
 
 
 def get_context(context):
@@ -61,12 +68,34 @@ def get_context(context):
 	lang = frappe.local.lang or "en"
 	allowed = can_open()
 	assets = _asset_manifest()
-	boot = {"csrf_token": get_csrf_token(), "user": frappe.session.user,
+	boot = {
+		"csrf_token": get_csrf_token(),
+		"user": frappe.session.user,
 		"portal_language": frappe.defaults.get_user_default("an_truck_portal_language") or "ar",
-		"full_name": frappe.db.get_value("User", frappe.session.user, "full_name"), "allowed": allowed,
-		"app_title": "AN Truck Portal", "version": __version__, "asset_version": assets["version"], "lang": lang, "rtl": is_rtl(),
-		"today": nowdate(), "now": now(), "timezone": get_system_timezone(), "desk_url": "/app",
-		"messages": _translations(lang) if allowed else {}}
-	context.update({"lang": lang, "rtl": is_rtl(), "app_title": "AN Truck Portal", "asset_version": assets["version"],
-		"asset_javascript": assets["javascript"], "asset_stylesheets": assets["stylesheets"],
-		"boot_json": json.dumps(boot, default=str).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")})
+		"full_name": frappe.db.get_value("User", frappe.session.user, "full_name"),
+		"allowed": allowed,
+		"app_title": "AN Truck Portal",
+		"version": __version__,
+		"asset_version": assets["version"],
+		"lang": lang,
+		"rtl": is_rtl(),
+		"today": nowdate(),
+		"now": now(),
+		"timezone": get_system_timezone(),
+		"desk_url": "/app",
+		"messages": _translations(lang) if allowed else {},
+	}
+	context.update(
+		{
+			"lang": lang,
+			"rtl": is_rtl(),
+			"app_title": "AN Truck Portal",
+			"asset_version": assets["version"],
+			"asset_javascript": assets["javascript"],
+			"asset_stylesheets": assets["stylesheets"],
+			"boot_json": json.dumps(boot, default=str)
+			.replace("<", "\\u003c")
+			.replace(">", "\\u003e")
+			.replace("&", "\\u0026"),
+		}
+	)

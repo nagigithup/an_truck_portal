@@ -1,5 +1,6 @@
 import frappe
-from an_truck.portal_search import search as search_records
+
+from an_truck_portal.portal_search import search as search_records
 
 
 @frappe.whitelist()

@@ -10,6 +10,7 @@ import IconClose from "~icons/lucide/x";
 import IconBanknote from "~icons/lucide/banknote";
 import { navigation } from "../navigation";
 import { __ } from "../i18n";
+import { signOut } from "../api";
 const props = defineProps({ open: Boolean, ctx: Object });
 const emit = defineEmits(["close"]);
 const sidebar = ref(null),
@@ -100,7 +101,7 @@ function trap(event) {
 		</nav>
 		<footer>
 			<a href="/app">{{ __("Open Desk") }}</a
-			><a href="/?cmd=web_logout">{{ __("Sign out") }}</a>
+			><a href="/?cmd=web_logout" @click.prevent="signOut">{{ __("Sign out") }}</a>
 		</footer>
 	</aside>
 	<button

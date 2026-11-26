@@ -25,7 +25,11 @@ def _require_reference_read():
 def _catalog_groups(catalog="spare_parts"):
 	if catalog not in {"spare_parts", "trucks"}:
 		frappe.throw(_("Unsupported resource"), frappe.ValidationError)
-	root = SPARE_PARTS_ITEM_GROUP if catalog == "spare_parts" else frappe.db.get_single_value("AN Truck Settings", "vehicle_item_group")
+	root = (
+		SPARE_PARTS_ITEM_GROUP
+		if catalog == "spare_parts"
+		else frappe.db.get_single_value("AN Truck Settings", "vehicle_item_group")
+	)
 	if not root:
 		frappe.throw(_("Set Vehicle Item Group in AN Truck Settings before receiving vehicle items."))
 	group = frappe.get_doc("Item Group", root)
@@ -33,8 +37,11 @@ def _catalog_groups(catalog="spare_parts"):
 	if catalog == "spare_parts":
 		return [frappe._dict(name=group.name, is_group=group.is_group)]
 	return frappe.get_list(
-		"Item Group", filters={"lft": [">=", group.lft], "rgt": ["<=", group.rgt]},
-		fields=["name", "is_group"], order_by="lft asc", page_length=0,
+		"Item Group",
+		filters={"lft": [">=", group.lft], "rgt": ["<=", group.rgt]},
+		fields=["name", "is_group"],
+		order_by="lft asc",
+		page_length=0,
 	)
 
 
@@ -42,8 +49,7 @@ def _item_options(catalog="spare_parts"):
 	_require_reference_read()
 	return {
 		"item_groups": [
-			{"value": row.name, "label": row.name}
-			for row in _catalog_groups(catalog) if not row.is_group
+			{"value": row.name, "label": row.name} for row in _catalog_groups(catalog) if not row.is_group
 		],
 		"uoms": [
 			{"value": row.name, "label": row.name}
@@ -89,7 +95,9 @@ def get_item_form(name=None, catalog="spare_parts"):
 				"item_code": "",
 				"item_name": "",
 				"item_group": options["item_groups"][0]["value"] if options["item_groups"] else "",
-				"stock_uom": "Nos" if catalog == "trucks" and any(row["value"] == "Nos" for row in options["uoms"]) else "",
+				"stock_uom": "Nos"
+				if catalog == "trucks" and any(row["value"] == "Nos" for row in options["uoms"])
+				else "",
 				"disabled": 0,
 				"is_stock_item": 1,
 			},
@@ -162,7 +170,10 @@ def save_item(data, name=None, modified=None, catalog="spare_parts"):
 	if doc.item_group not in groups:
 		frappe.throw(_("Select an Item Group from this catalog."), frappe.ValidationError)
 	if catalog == "trucks" and not name and not doc.is_stock_item:
-		frappe.throw(_("Truck items must maintain stock and use serial numbers for VIN tracking."), frappe.ValidationError)
+		frappe.throw(
+			_("Truck items must maintain stock and use serial numbers for VIN tracking."),
+			frappe.ValidationError,
+		)
 	if not doc.stock_uom:
 		frappe.throw(_("Stock UOM is required."), frappe.MandatoryError)
 	if name:

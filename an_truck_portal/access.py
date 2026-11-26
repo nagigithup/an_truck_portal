@@ -6,7 +6,11 @@ APP_ROLE = "AN Truck Portal User"
 
 def can_open(user=None):
 	user = user or frappe.session.user
-	return bool(user and user != "Guest" and (APP_ROLE in frappe.get_roles(user) or "System Manager" in frappe.get_roles(user)))
+	return bool(
+		user
+		and user != "Guest"
+		and (APP_ROLE in frappe.get_roles(user) or "System Manager" in frappe.get_roles(user))
+	)
 
 
 def require_access():

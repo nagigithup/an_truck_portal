@@ -1,6 +1,14 @@
 # AN Truck Portal
 
-Modern Vue 3 operational portal for the existing `an_truck` and ERPNext data model.
+Independent AN Truck business application and Vue 3 portal for ERPNext v16.
+The consolidated app owns imports/procurement, VIN tracking and costing, vehicle
+and spare-parts sales, authorized centers and collections, quotations/printing,
+parties/national addresses, warranty and after-sales operations. Its only required
+Frappe application is ERPNext; the original `an_truck` Python package is not required.
+
+Requirements: Frappe >=16.54.0 and ERPNext >=16.53.0, Python >=3.14.
+See [the consolidation architecture and safety boundary](docs/consolidation/architecture.md)
+before upgrading a site that still has the original app installed.
 
 - URL: `/an-truck-portal`
 - Entry role: `AN Truck Portal User` (System Manager is also allowed)
@@ -15,13 +23,13 @@ table and form components live in `frontend/src/components`. English and Arabic
 catalogues live in `frontend/src/locales`; `i18n.js` extends the existing `__()`
 interface and persists the chosen language locally without reloading forms.
 
-Customers and Suppliers use dedicated list, view, create and edit screens. Their
-permission-checked APIs live in `an_truck.portal_parties`, and save standard ERPNext
+Customers and Suppliers retain their list/detail screens and create/edit popups. Their
+permission-checked APIs live in `an_truck_portal.portal_parties`, and save standard ERPNext
 parties, linked Contacts and Addresses. Company selection is retained; standard
 Customer/Supplier masters are shared, with User Permissions authoritative. Other
-document screens retain their existing integrations and await later page migrations.
-The existing search endpoint delegates to `an_truck.portal_search` so its URL stays
-compatible while company filtering is enforced in the backend application.
+document screens retain their existing integrations. The existing search endpoint
+delegates to `an_truck_portal.portal_search`; old public methods have explicit
+native compatibility aliases while company filtering remains enforced.
 
 The forms show commercial registration only when a supported existing field is
 present. Shared Contacts/Addresses must be edited in Desk to avoid changing other
@@ -34,7 +42,7 @@ Review without publishing assets:
 ```bash
 npm --prefix frontend run build -- --outDir /tmp/an-truck-portal-review-build --emptyOutDir false
 PORTAL_BUILD_DIR=/tmp/an-truck-portal-review-build node frontend/tests/portal.browser.cjs
-bench --site dev.localhost run-tests --module an_truck.tests.test_portal_parties
+bench --site YOUR_SITE run-tests --module an_truck_portal.tests.test_portal_parties
 ```
 
 The browser test requires Playwright and Chromium; `PORTAL_PLAYWRIGHT_PATH` can point
@@ -48,8 +56,8 @@ Build and install:
 ```bash
 npm --prefix frontend install
 npm --prefix frontend run build
-bench --site dev.localhost install-app an_truck_portal
-bench --site dev.localhost migrate
+bench --site YOUR_SITE install-app an_truck_portal
+bench --site YOUR_SITE migrate
 ```
 
 ### Installation
@@ -59,8 +67,15 @@ You can install this app using the [bench](https://github.com/frappe/bench) CLI:
 ```bash
 cd $PATH_TO_YOUR_BENCH
 bench get-app $URL_OF_THIS_REPO --branch version-16
-bench install-app an_truck_portal
+bench --site YOUR_SITE install-app an_truck_portal
 ```
+
+Existing-site upgrades transfer the `AN Truck` Module Def ownership, retain all
+business DocType/table names, and preserve successful historical patch execution.
+They do not rerun old cost recalculations or specification archives. Do not
+uninstall the original app or remove its Bench checkout until backups, independent
+installation, restore/uninstall rehearsal and data checks pass and the site owner
+explicitly approves retirement. No production/cloud deployment is implicit.
 
 ### Contributing
 
@@ -81,3 +96,7 @@ Pre-commit is configured to use the following tools for checking and formatting 
 ### License
 
 mit
+
+Consolidation audit and the approval-gated local migration runbook are in
+[`docs/consolidation/verification.md`](docs/consolidation/verification.md) and
+[`docs/consolidation/runbook.md`](docs/consolidation/runbook.md).

@@ -1,0 +1,44 @@
+{
+  "retained_site_layout_fields": {
+    "Warranty Provider": [
+      "column_break_hpnj",
+      "column_break_rfyc"
+    ]
+  },
+  "decision": "Preserve both existing standard Column Breaks from the restored site in destination metadata. No data/permission fields removed or changed.",
+  "metadata_path_decisions": [
+    {
+      "objects": [
+        "Workspace.app",
+        "Workspace Sidebar.app",
+        "legacy Workspace.app physical column"
+      ],
+      "decision": "Move only app association to an_truck_portal; retain all content and shortcuts."
+    },
+    {
+      "objects": [
+        "AN Truck - Unified Vehicle Quotation.html"
+      ],
+      "decision": "Replace only audited Jinja include package prefix; preserve print design and all submitted transaction snapshots."
+    },
+    {
+      "objects": [
+        "Scheduled Job Type",
+        "Scheduled Job Log"
+      ],
+      "decision": "Retain both original scheduler registration IDs and their complete 104 execution histories. Change audited method paths after cutover; merge duplicate transition registrations only after retaining their log links. Preserve stopped, logging and execution settings."
+    },
+    {
+      "objects": [
+        "Custom DocPerm"
+      ],
+      "decision": "All 593 effective permission rows match baseline. An unrelated auction app native migrate hook regenerates five row IDs with identical permissions."
+    },
+    {
+      "objects": [
+        "Custom Field.idx"
+      ],
+      "decision": "Native sync reorders two existing fields; field definitions/data remain present."
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 import frappe
-from an_truck import transactions
-from an_truck.services import CUSTOM_FIELD
 from frappe import _
 from frappe.handler import upload_file
 from frappe.utils import flt, nowdate
 
+from an_truck_portal import transactions
 from an_truck_portal.access import require_access
+from an_truck_portal.services import CUSTOM_FIELD
 
 
 def _require_mutable_import_file(name, permtype="read"):
@@ -67,30 +67,35 @@ def create_landed_cost_voucher(vehicle_import_file, data=None, submit_now=0, ide
 @frappe.whitelist(methods=["GET"])
 def search_single_truck_cost_vehicles(vehicle_import_file, search="", **kwargs):
 	from an_truck_portal.single_truck_cost import search_vehicles
-	return search_vehicles(vehicle_import_file,search)
+
+	return search_vehicles(vehicle_import_file, search)
 
 
 @frappe.whitelist(methods=["GET"])
 def get_single_truck_cost_target(vehicle_import_file, vehicle):
 	from an_truck_portal.single_truck_cost import get_target
-	return get_target(vehicle_import_file,vehicle)
+
+	return get_target(vehicle_import_file, vehicle)
 
 
 @frappe.whitelist(methods=["POST"])
 def preview_single_truck_cost(vehicle_import_file, data):
 	from an_truck_portal.single_truck_cost import preview
-	return preview(vehicle_import_file,data)
+
+	return preview(vehicle_import_file, data)
 
 
 @frappe.whitelist(methods=["POST"])
 def create_single_truck_cost(vehicle_import_file, data, request_key, confirmation):
 	from an_truck_portal.single_truck_cost import create
-	return create(vehicle_import_file,data,request_key,confirmation)
+
+	return create(vehicle_import_file, data, request_key, confirmation)
 
 
 @frappe.whitelist(methods=["GET"])
 def get_single_truck_revaluation(name):
 	from an_truck_portal.single_truck_cost import get_revaluation
+
 	return get_revaluation(name)
 
 
@@ -311,7 +316,9 @@ def get_purchase_invoice_form(purchase_order):
 		"parent",
 	)
 	if draft_invoice:
-		frappe.throw(_("Draft Purchase Invoice {0} already exists for this Purchase Order.").format(draft_invoice))
+		frappe.throw(
+			_("Draft Purchase Invoice {0} already exists for this Purchase Order.").format(draft_invoice)
+		)
 	from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_invoice
 
 	doc = make_purchase_invoice(po.name)
@@ -451,8 +458,10 @@ def get_purchase_receipt(purchase_receipt):
 	seen = set()
 	for row in doc.items:
 		purchase_order = row.get("purchase_order")
-		if not purchase_order or purchase_order in seen or not frappe.has_permission(
-			"Purchase Order", "read", purchase_order
+		if (
+			not purchase_order
+			or purchase_order in seen
+			or not frappe.has_permission("Purchase Order", "read", purchase_order)
 		):
 			continue
 		seen.add(purchase_order)
@@ -695,14 +704,22 @@ def get_purchase_invoice(purchase_invoice):
 	linked_documents = []
 	seen = set()
 	for row in doc.items:
-		for doctype, name in (("Purchase Order", row.purchase_order), ("Purchase Receipt", row.purchase_receipt)):
+		for doctype, name in (
+			("Purchase Order", row.purchase_order),
+			("Purchase Receipt", row.purchase_receipt),
+		):
 			if not name or (doctype, name) in seen or not frappe.has_permission(doctype, "read", name):
 				continue
 			seen.add((doctype, name))
 			linked = frappe.db.get_value(
 				doctype,
 				name,
-				["name", "status", "docstatus", "transaction_date" if doctype == "Purchase Order" else "posting_date"],
+				[
+					"name",
+					"status",
+					"docstatus",
+					"transaction_date" if doctype == "Purchase Order" else "posting_date",
+				],
 				as_dict=True,
 			)
 			if linked:
@@ -714,7 +731,11 @@ def get_purchase_invoice(purchase_invoice):
 	if frappe.has_permission("Payment Entry", "read"):
 		payment_names = frappe.get_all(
 			"Payment Entry Reference",
-			filters={"reference_doctype": "Purchase Invoice", "reference_name": doc.name, "docstatus": ["<", 2]},
+			filters={
+				"reference_doctype": "Purchase Invoice",
+				"reference_name": doc.name,
+				"docstatus": ["<", 2],
+			},
 			pluck="parent",
 		)
 		if payment_names:

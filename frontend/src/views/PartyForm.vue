@@ -64,7 +64,7 @@ const addressRequired = computed(() =>
 );
 const linkedPermissions = ref({ contact: false, address: false });
 const supplierOptions = useFormOptions(
-	"an_truck.portal_lookups.get_supplier_form_options",
+	"an_truck_portal.portal_lookups.get_supplier_form_options",
 	() => ({ company: ctx.company }),
 );
 const { loading: optionsLoading, error: optionsError } = supplierOptions;
@@ -104,7 +104,7 @@ async function load() {
 	loading.value = true;
 	error.value = "";
 	try {
-		const metadata = await call("an_truck.portal_parties.get_options", {
+		const metadata = await call("an_truck_portal.portal_parties.get_options", {
 			doctype: doctype.value,
 			company: ctx.company,
 		});
@@ -141,7 +141,7 @@ async function load() {
 				};
 			}
 		} else {
-			const result = await call("an_truck.portal_parties.get_party", {
+			const result = await call("an_truck_portal.portal_parties.get_party", {
 				doctype: doctype.value,
 				name: props.name,
 				company: ctx.company,
@@ -189,7 +189,7 @@ async function save(andNew = false) {
 			if (JSON.stringify(payload[kind]) === JSON.stringify(original[kind]))
 				delete payload[kind];
 		const result = await call(
-			"an_truck.portal_parties.save_party",
+			"an_truck_portal.portal_parties.save_party",
 			{
 				doctype: doctype.value,
 				data: payload,

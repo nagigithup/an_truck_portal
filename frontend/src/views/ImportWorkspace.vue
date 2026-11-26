@@ -108,7 +108,7 @@ async function load() {
 	state.value = "loading";
 	error.value = "";
 	try {
-		workspace.value = await call("an_truck.transactions.get_import_workspace", {
+		workspace.value = await call("an_truck_portal.transactions.get_import_workspace", {
 			vehicle_import_file: props.name,
 		});
 		state.value = "ready";
@@ -119,7 +119,7 @@ async function load() {
 }
 async function loadOptions() {
 	if (!options.value)
-		options.value = await call("an_truck.transactions.get_import_form_options", {
+		options.value = await call("an_truck_portal.transactions.get_import_form_options", {
 			vehicle_import_file: props.name,
 		});
 	return options.value;
@@ -179,7 +179,7 @@ async function openReceiving() {
 	const opts = await loadOptions();
 	const po = data.value.receiving?.purchase_orders?.[0]?.name;
 	if (!po) return;
-	const items = await call("an_truck.transactions.get_purchase_order_items", {
+	const items = await call("an_truck_portal.transactions.get_purchase_order_items", {
 		purchase_order: po,
 		vehicle_import_file: props.name,
 	});
@@ -193,7 +193,7 @@ async function openReceiving() {
 	show(receivingDialog);
 }
 async function changeReceiptPO() {
-	const items = await call("an_truck.transactions.get_purchase_order_items", {
+	const items = await call("an_truck_portal.transactions.get_purchase_order_items", {
 		purchase_order: receiptForm.value.purchase_order,
 		vehicle_import_file: props.name,
 	});
@@ -415,7 +415,7 @@ async function searchVin() {
 	vinSearching.value = true;
 	vinResult.value = undefined;
 	try {
-		vinResult.value = await call("an_truck.portal_search.get_vin_summary", { vin });
+		vinResult.value = await call("an_truck_portal.portal_search.get_vin_summary", { vin });
 		if (vinResult.value?.import_file === props.name) {
 			highlightedVin.value = vinResult.value.vin;
 			await nextTick();
