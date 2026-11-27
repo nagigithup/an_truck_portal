@@ -233,6 +233,10 @@ def ensure_legacy_assets(*args, **kwargs):
 				_("The legacy asset path is already owned by another directory. Review is required.")
 			)
 		link.unlink()  # Only a dangling legacy asset symlink, never an app checkout.
+	elif link.is_dir():
+		# Managed builds can materialize the alias as a real asset directory.
+		# Keep its files, including those referenced by historical documents.
+		return
 	elif link.exists():
 		frappe.throw(_("The legacy asset path is already owned by another directory. Review is required."))
 	link.parent.mkdir(parents=True, exist_ok=True)
