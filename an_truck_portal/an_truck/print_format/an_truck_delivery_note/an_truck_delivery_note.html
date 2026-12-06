@@ -10,41 +10,55 @@
     <div{% if wide %} class="full"{% endif %}><span>{{ label }}</span><strong>{{ (value or "—") | e }}</strong></div>
 {%- endmacro %}
 <style>
-@page { size: A4 portrait; }
-.delivery-sheet { color: #171717; font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif; font-size: 12px; }
+@page { size: A4 portrait; margin: 17mm 16mm; }
+.delivery-sheet { color: #171717; font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif; font-size: 14px; line-height: 1.5; }
 .delivery-sheet h1, .delivery-sheet h2, .delivery-sheet p { margin: 0; }
 .delivery-sheet .delivery-letter-head { min-height: 85px; border-bottom: 3px solid #262626; padding-bottom: 14px; }
 .delivery-sheet .delivery-letter-head img { max-width: 100%; max-height: 100px; object-fit: contain; }
 .delivery-sheet .company-fallback, .delivery-sheet .delivery-title { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
 .delivery-sheet .company-fallback img { max-width: 145px; max-height: 76px; }
-.delivery-sheet .delivery-title { align-items: flex-end; padding: 18px 0 13px; }
-.delivery-sheet .delivery-title p, .delivery-sheet span { color: #666; }
+.delivery-sheet .delivery-title { align-items: flex-end; padding: 20px 0 15px; }
+.delivery-sheet .delivery-title p { font-size: 12px; }
+.delivery-sheet .delivery-title p, .delivery-sheet .delivery-number span, .delivery-sheet .fields span { color: #666; }
 .delivery-sheet .delivery-title h1 { font-size: 25px; }
 .delivery-sheet .delivery-number { display: grid; text-align: end; }
 .delivery-sheet .delivery-number span, .delivery-sheet .fields span { font-size: 10px; }
 .delivery-sheet .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #d8d8d8; }
-.delivery-sheet .fields > div { display: grid; gap: 4px; padding: 8px 12px; border-inline-end: 1px solid #d8d8d8; overflow-wrap: anywhere; }
+.delivery-sheet .fields > div { display: grid; gap: 5px; padding: 11px 13px; border-inline-end: 1px solid #d8d8d8; overflow-wrap: anywhere; }
 .delivery-sheet .fields > div:last-child { border-inline-end: 0; }
-.delivery-sheet .delivery-block { margin-top: 13px; border: 1px solid #d8d8d8; }
-.delivery-sheet .delivery-block h2 { padding: 7px 12px; background: #f3f3f3; font-size: 13px; border-bottom: 1px solid #d8d8d8; }
+.delivery-sheet .delivery-block { margin-top: 16px; border: 1px solid #d8d8d8; }
+.delivery-sheet .delivery-block h2 { padding: 8px 12px; background: #f3f3f3; font-size: 13px; border-bottom: 1px solid #d8d8d8; }
 .delivery-sheet .delivery-data-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); border: 0; }
-.delivery-sheet .delivery-data-grid > div { border-bottom: 1px solid #e6e6e6; }
+.delivery-sheet .delivery-data-grid > div { gap: 3px; padding: 9px 12px; border-bottom: 1px solid #e6e6e6; }
 .delivery-sheet .delivery-data-grid .full { grid-column: 1 / -1; border: 0; white-space: pre-wrap; }
-.delivery-sheet .delivery-block > p { padding: 9px 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.delivery-sheet .delivery-block > p { padding: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
 .delivery-sheet .print-accessories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 5px; }
-.delivery-sheet .print-accessories > div { display: flex; align-items: center; gap: 6px; padding: 6px; }
-.delivery-sheet .print-check { font-size: 16px; line-height: 1; }
-.delivery-sheet .delivery-parties { margin-top: 13px; }
-.delivery-sheet .delivery-signatures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 21px; }
-.delivery-sheet .delivery-signatures > div { display: grid; gap: 6px; text-align: center; }
-.delivery-sheet .delivery-signatures i { display: block; height: 42px; border-bottom: 1px solid #555; }
+.delivery-sheet .print-accessories > div { display: flex; align-items: center; gap: 7px; padding: 8px; }
+.delivery-sheet .print-check { font-size: 18px; line-height: 1; }
+.delivery-sheet .delivery-parties { margin-top: 16px; }
+.delivery-sheet .delivery-signatures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.delivery-sheet .delivery-signatures > div { display: grid; gap: 7px; text-align: center; }
+.delivery-sheet .delivery-signatures i { display: block; height: 50px; border-bottom: 1px solid #555; }
 .delivery-sheet .delivery-signatures small { color: #777; }
-.delivery-sheet .delivery-letter-footer { margin-top: 20px; padding-top: 9px; border-top: 1px solid #d8d8d8; }
+.delivery-sheet .delivery-letter-footer { margin-top: 24px; padding-top: 10px; border-top: 1px solid #d8d8d8; }
 .delivery-sheet .delivery-letter-footer img { max-width: 100%; }
 .delivery-sheet .delivery-letter-head, .delivery-sheet .delivery-title, .delivery-sheet .print-accessories,
 .delivery-sheet .delivery-signatures, .delivery-sheet .delivery-letter-footer, .delivery-sheet tr { break-inside: avoid; }
 .delivery-sheet h2 { break-after: avoid; }
 .delivery-sheet td, .delivery-sheet th { padding: 7px; border-bottom: 1px solid #d8d8d8; }
+@media print {
+    .delivery-sheet { font-size: 12px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .delivery-sheet .delivery-letter-head { min-height: 0; padding-bottom: 10px; }
+    .delivery-sheet .delivery-title { padding-block: 12px 9px; }
+    .delivery-sheet .fields > div { gap: 3px; padding: 6px 12px; }
+    .delivery-sheet .delivery-block, .delivery-sheet .delivery-parties { margin-top: 10px; }
+    .delivery-sheet .delivery-block h2 { padding-block: 7px; }
+    .delivery-sheet .delivery-block > p { padding-block: 9px; line-height: 1.7; }
+    .delivery-sheet .print-accessories > div { gap: 6px; padding: 6px; }
+    .delivery-sheet .print-check { font-size: 16px; }
+    .delivery-sheet .delivery-signatures, .delivery-sheet .delivery-letter-footer { margin-top: 14px; }
+    .delivery-sheet .delivery-signatures i { height: 42px; }
+}
 </style>
 <article class="delivery-sheet" dir="{{ 'rtl' if frappe.lang.startswith('ar') else 'ltr' }}">
     {% if not no_letterhead %}

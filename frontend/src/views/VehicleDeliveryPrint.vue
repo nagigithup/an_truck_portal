@@ -1,49 +1,27 @@
 <script setup>
-import { computed, ref, watch } from "vue";
+import { ref, watch } from "vue";
 import { call, downloadFile, __ } from "../api";
 import { language } from "../i18n";
 
 const props = defineProps({ name: { type: String, required: true } });
 const note = ref(null);
-const format = ref("");
 const loading = ref(true);
-const previewReady = ref(false);
 const downloading = ref(false);
 const error = ref("");
-const preview = ref(null);
+const paper = ref(null);
 
-const printArgs = computed(() => ({
-	doctype: "Delivery Note",
-	name: note.value?.name,
-	format: format.value,
-	no_letterhead: 0,
-	...(note.value?.letterhead ? { letterhead: note.value.letterhead } : {}),
-}));
-
-const previewUrl = computed(() =>
-	format.value ? `/printview?${new URLSearchParams({ ...printArgs.value, _lang: language.value })}` : "",
-);
-
-watch(previewUrl, () => { previewReady.value = false; });
-
-watch(() => props.name, async (name, _previous, onCleanup) => {
+watch([() => props.name, language], async ([name], _previous, onCleanup) => {
 	let current = true;
 	onCleanup(() => { current = false; });
 	loading.value = true;
 	note.value = null;
-	format.value = "";
 	error.value = "";
 	try {
-		const result = await call("an_truck_portal.api.delivery_notes.get_delivery_note", { name });
-		if (!current) return;
-		note.value = result;
-		if (result.can_print) {
-			const options = await call("an_truck_portal.api.sales.get_sales_print_options", {
-				doctype: "Delivery Note",
-				document: name,
-			});
-			if (current) format.value = options.default_format;
-		}
+		const result = await call("an_truck_portal.api.delivery_notes.get_delivery_note", {
+			name,
+			include_print: 1,
+		});
+		if (current) note.value = result;
 	} catch (e) {
 		if (current) error.value = e.message;
 	} finally {
@@ -51,12 +29,11 @@ watch(() => props.name, async (name, _previous, onCleanup) => {
 	}
 }, { immediate: true });
 
-function printNote() {
-	preview.value?.contentWindow?.print();
-}
-
-function previewLoaded() {
-	previewReady.value = Boolean(preview.value?.contentDocument?.querySelector(".print-format"));
+async function printNote() {
+	const documentPreview = paper.value;
+	const images = Array.from(documentPreview.querySelectorAll("img"));
+	await Promise.all(images.map((image) => image.decode().catch(() => {})));
+	if (paper.value === documentPreview) window.print();
 }
 
 async function downloadPdf() {
@@ -64,10 +41,10 @@ async function downloadPdf() {
 	downloading.value = true;
 	error.value = "";
 	try {
-		await downloadFile("frappe.utils.print_format.download_pdf", {
-			...printArgs.value,
-			language: language.value,
-		}, `${note.value.name.replaceAll("/", "-")}.pdf`);
+		const name = note.value.name;
+		await downloadFile("an_truck_portal.api.delivery_notes.download_delivery_note", {
+			name,
+		}, `${name.replaceAll("/", "-")}.pdf`);
 	} catch (e) {
 		error.value = e.message;
 	} finally {
@@ -77,15 +54,15 @@ async function downloadPdf() {
 </script>
 
 <template>
-	<div class="page">
+	<div class="page delivery-print-page">
 		<header class="page-head">
 			<div>
 				<router-link to="/delivery-notes">{{ __("Delivery Notes") }}</router-link>
 				<h1><bdi>{{ name }}</bdi></h1>
 			</div>
-			<div v-if="format" class="page-actions">
+			<div v-if="note?.print_html" class="page-actions">
 				<button type="button" class="button secondary" :disabled="downloading" @click="downloadPdf">{{ __("Download PDF") }}</button>
-				<button type="button" class="button" :disabled="!previewReady" @click="printNote">{{ __("Print") }}</button>
+				<button type="button" class="button" @click="printNote">{{ __("Print") }}</button>
 			</div>
 		</header>
 		<p v-if="error" class="notice error-notice" role="alert">{{ error }}</p>
@@ -101,8 +78,8 @@ async function downloadPdf() {
 				</div>
 				<div><small>{{ __("Status") }}</small><span class="badge neutral">{{ __(note.status) }}</span></div>
 			</div>
-			<div v-if="previewUrl" class="panel delivery-preview">
-				<iframe ref="preview" :src="previewUrl" :title="__('Print Preview')" @load="previewLoaded"></iframe>
+			<div v-if="note.print_html" class="delivery-preview" :aria-label="__('Print Preview')">
+				<div ref="paper" class="delivery-paper" v-html="note.print_html"></div>
 			</div>
 			<section v-else-if="note.items?.length" class="panel section-card">
 				<div class="section-head"><h2>{{ __("Items") }}</h2></div>
@@ -117,16 +94,38 @@ async function downloadPdf() {
 	</div>
 </template>
 
-<style scoped>
-.delivery-preview {
-	margin-block-start: 16px;
-	overflow: hidden;
+<style>
+@media screen {
+	.delivery-print-page .delivery-preview {
+		margin-block-start: 16px;
+	}
+	.delivery-print-page .delivery-paper {
+		min-height: 297mm;
+		padding-block: 17mm;
+		padding-inline: min(16mm, 5vw);
+		background: white;
+		box-shadow: 0 2px 18px #14213d18;
+	}
 }
-.delivery-preview iframe {
-	display: block;
-	width: 100%;
-	height: 75vh;
-	border: 0;
-	background: white;
+
+@media print {
+	body:has(.delivery-print-page .delivery-sheet) {
+		margin: 0;
+		background: white;
+	}
+	.shell:has(.delivery-print-page .delivery-sheet) > :not(.main),
+	.shell:has(.delivery-print-page .delivery-sheet) > .main > :not(#main-content),
+	.shell:has(.delivery-print-page .delivery-sheet) #main-content > :not(.delivery-print-page),
+	.delivery-print-page:has(.delivery-sheet) > :not(.delivery-preview) {
+		display: none !important;
+	}
+	.shell:has(.delivery-print-page .delivery-sheet),
+	.shell:has(.delivery-print-page .delivery-sheet) > .main,
+	.delivery-print-page:has(.delivery-sheet) {
+		min-height: 0;
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
 }
 </style>

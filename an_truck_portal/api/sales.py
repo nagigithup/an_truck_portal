@@ -937,7 +937,7 @@ def get_sales_document(doctype, document):
 
 @frappe.whitelist(methods=["GET"])
 def get_sales_print_options(doctype, document):
-	from an_truck_portal.api.delivery_notes import PRINT_FORMAT as DELIVERY_PRINT_FORMAT
+	from an_truck_portal.api.delivery_notes import get_delivery_note_print_format
 
 	require_access()
 	if doctype not in {"Payment Entry", "Delivery Note"}:
@@ -970,7 +970,7 @@ def get_sales_print_options(doctype, document):
 	if doctype == "Payment Entry" and "AN Truck Voucher" in formats:
 		default_format = "AN Truck Voucher"
 	if doctype == "Delivery Note":
-		default_format = DELIVERY_PRINT_FORMAT if DELIVERY_PRINT_FORMAT in formats else "Standard"
+		default_format = get_delivery_note_print_format().name
 	if default_format not in formats:
 		default_format = "Standard"
 	return {

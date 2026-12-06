@@ -423,7 +423,10 @@ before_install = "an_truck_portal.consolidation.migration.prepare"
 before_migrate = "an_truck_portal.consolidation.migration.prepare"
 before_app_uninstall = "an_truck_portal.consolidation.migration.guard_uninstall"
 after_app_uninstall = "an_truck_portal.consolidation.migration.after_uninstall"
-after_build = "an_truck_portal.consolidation.migration.ensure_legacy_assets"
+after_build = [
+	"an_truck_portal.www.an_truck_portal._asset_manifest",
+	"an_truck_portal.consolidation.migration.ensure_legacy_assets",
+]
 override_whitelisted_methods = {
 	"an_truck.an_truck.doctype.vehicle_import_file.vehicle_import_file.refresh_import_file_totals": "an_truck_portal.an_truck.doctype.vehicle_import_file.vehicle_import_file.refresh_import_file_totals",
 	"an_truck.an_truck.doctype.vehicle_master.vehicle_master.get_vehicle_specifications": "an_truck_portal.an_truck.doctype.vehicle_master.vehicle_master.get_vehicle_specifications",

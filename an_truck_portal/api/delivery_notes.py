@@ -1,6 +1,8 @@
 from collections import defaultdict
 
 import frappe
+from frappe import _
+from frappe.printing.doctype.print_format.print_format import check_print_format_roles
 from frappe.utils import cint, cstr, strip_html
 
 from an_truck_portal.access import require_read
@@ -137,7 +139,7 @@ def linked_delivery_note_names(invoice):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_delivery_note(name):
+def get_delivery_note(name, include_print=False):
 	require_read(DOCTYPE)
 	doc = frappe.get_doc(DOCTYPE, name)
 	doc.check_permission("read")
@@ -152,7 +154,58 @@ def get_delivery_note(name):
 	)
 	if not row.can_print:
 		row.items = [{"name": item.name, "item": item.item_name, "quantity": item.qty} for item in doc.items]
+	elif cint(include_print):
+		from frappe.core.doctype.access_log.access_log import make_access_log
+		from frappe.www.printview import get_rendered_template
+
+		print_format = get_delivery_note_print_format()
+		row.print_html = get_rendered_template(
+			doc, print_format=print_format, no_letterhead=False, letterhead=row.letterhead
+		)
+		make_access_log(
+			doctype=DOCTYPE,
+			document=doc.name,
+			file_type="PDF",
+			method="Print",
+			page=f"Print Format: {print_format.name}",
+		)
 	return row
+
+
+def get_delivery_note_print_format():
+	if frappe.db.exists(
+		"Print Format",
+		{
+			"name": PRINT_FORMAT,
+			"doc_type": DOCTYPE,
+			"print_format_type": "Jinja",
+			"custom_format": 1,
+			"raw_printing": 0,
+			"disabled": 0,
+		},
+	):
+		print_format = frappe.get_cached_doc("Print Format", PRINT_FORMAT)
+		check_print_format_roles(print_format)
+		return print_format
+	frappe.throw(_("Delivery Note print format is unavailable."), frappe.DoesNotExistError)
+
+
+@frappe.whitelist(methods=["GET"])
+def download_delivery_note(name):
+	from frappe.utils.print_format import download_pdf
+
+	require_read(DOCTYPE)
+	doc = frappe.get_doc(DOCTYPE, name)
+	doc.check_permission("read")
+	print_format = get_delivery_note_print_format()
+	download_pdf(
+		doctype=DOCTYPE,
+		name=doc.name,
+		format=print_format.name,
+		doc=doc,
+		letterhead=doc.letter_head or frappe.get_cached_value("Company", doc.company, "default_letter_head"),
+		settings=frappe.as_json({"pdf_page_size": "A4", "page_orientation": "Portrait"}),
+	)
 
 
 def delivery_note_print_data(doc):

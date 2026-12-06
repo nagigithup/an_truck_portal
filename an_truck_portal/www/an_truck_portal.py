@@ -28,27 +28,15 @@ def _asset_manifest():
 			if isinstance(asset, dict) and str(asset.get("file", "")).endswith(".css")
 		]
 		files = [javascript, *stylesheets]
-		if any(os.path.isabs(path) or ".." in path.split("/") for path in files):
-			raise ValueError("Invalid frontend asset path")
+		if not stylesheets or any(
+			os.path.isabs(path) or ".." in path.split("/") or not os.path.isfile(os.path.join(root, path))
+			for path in files
+		):
+			raise ValueError("Incomplete portal build")
 		version = hashlib.sha1(json.dumps(files, sort_keys=True).encode()).hexdigest()[:12]
 		return {"javascript": javascript, "stylesheets": stylesheets, "version": version}
-	except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
-		# Keep the page usable during a rolling deployment where the Python code
-		# can become active just before the new frontend artifact is available.
-		return {
-			"javascript": "an-truck-portal.js",
-			"stylesheets": ["an-truck-portal.css"],
-			"version": _legacy_asset_version(root),
-		}
-
-
-def _legacy_asset_version(root):
-	try:
-		path = os.path.join(root, "an-truck-portal.js")
-		with open(path, "rb") as handle:
-			return hashlib.sha1(handle.read()).hexdigest()[:12]
-	except OSError:
-		return __version__
+	except (OSError, KeyError, TypeError, ValueError) as exc:
+		raise RuntimeError("AN Truck Portal frontend build is missing or invalid. Run bench build.") from exc
 
 
 def _translations(lang):

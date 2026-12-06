@@ -1,5 +1,8 @@
+from pathlib import Path
+
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+from frappe.modules.import_file import import_file_by_path, read_doc_from_file
 
 from an_truck_portal.access import APP_ROLE
 
@@ -83,7 +86,7 @@ def after_install():
 	ensure_sales_request_fields()
 	ensure_legacy_assets()
 	ensure_apps_screen_route()
-	ensure_delivery_note_print_default()
+	ensure_delivery_note_print_format()
 
 
 def after_migrate():
@@ -96,12 +99,40 @@ def after_migrate():
 	ensure_sales_request_fields()
 	ensure_legacy_assets()
 	ensure_apps_screen_route()
-	ensure_delivery_note_print_default()
+	ensure_delivery_note_print_format()
 
 
-def ensure_delivery_note_print_default():
-	"""Use the shipped format in Desk unless a site already selected a default."""
+def ensure_delivery_note_print_format():
+	"""Synchronize the shipped renderer while retaining site print permissions and defaults."""
 	from an_truck_portal.api.delivery_notes import DOCTYPE, PRINT_FORMAT
+
+	format_dir = Path(
+		frappe.get_app_path("an_truck_portal", "an_truck", "print_format", "an_truck_delivery_note")
+	)
+	format_path = str(format_dir / "an_truck_delivery_note.json")
+	definition = read_doc_from_file(format_path)
+	if not frappe.db.exists("Print Format", PRINT_FORMAT):
+		import_file_by_path(format_path)
+	fields = (
+		"doc_type",
+		"module",
+		"standard",
+		"custom_format",
+		"print_format_for",
+		"print_format_type",
+		"raw_printing",
+		"pdf_generator",
+		"paper_size",
+		"print_format_builder",
+		"print_format_builder_beta",
+	)
+	meta = frappe.get_meta("Print Format")
+	desired = {field: definition[field] for field in fields if meta.has_field(field)}
+	desired["html"] = (format_dir / "an_truck_delivery_note.html").read_text(encoding="utf-8")
+	current = frappe.db.get_value("Print Format", PRINT_FORMAT, list(desired), as_dict=True)
+	if updates := {field: value for field, value in desired.items() if current[field] != value}:
+		frappe.db.set_value("Print Format", PRINT_FORMAT, updates)
+		frappe.clear_document_cache("Print Format", PRINT_FORMAT)
 
 	if frappe.get_meta(DOCTYPE).default_print_format:
 		return
