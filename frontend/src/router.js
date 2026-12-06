@@ -42,7 +42,7 @@ const routes = [
 		props: true,
 	},
 	{
-		path: "/:resource(import-files|vehicles|purchase-orders|purchase-receipts|purchase-invoices|supplier-payments|landed-costs|quotations|sales-orders|sales-invoices|customer-payments|serials|inspections)",
+		path: "/:resource(import-files|vehicles|purchase-orders|purchase-receipts|purchase-invoices|supplier-payments|landed-costs|quotations|sales-orders|sales-invoices|delivery-notes|customer-payments|serials|inspections)",
 		name: "records",
 		component: Records,
 		props: true,
@@ -106,6 +106,12 @@ const routes = [
 		name: "sales-invoice-detail",
 		component: SalesDocumentDetail,
 		props: (route) => ({ name: route.params.name, doctype: "Sales Invoice" }),
+	},
+	{
+		path: "/delivery-notes/:name",
+		name: "delivery-note-detail",
+		component: VehicleDeliveryPrint,
+		props: true,
 	},
 	{
 		path: "/delivery-notes/:name/print",

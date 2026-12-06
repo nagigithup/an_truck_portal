@@ -25,6 +25,7 @@ export const navigation = [
 			["/quotations", "Quotations", "Quotation"],
 			["/sales-orders", "Sales Orders", "Sales Order"],
 			["/sales-invoices", "Sales Invoices", "Sales Invoice"],
+			["/delivery-notes", "Delivery Notes", "Delivery Note"],
 			["/customer-payments", "Customer Payments", "Payment Entry"],
 		],
 	},

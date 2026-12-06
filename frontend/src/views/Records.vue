@@ -46,6 +46,7 @@ const doctypes = {
 	quotations: "Quotation",
 	"sales-orders": "Sales Order",
 	"sales-invoices": "Sales Invoice",
+	"delivery-notes": "Delivery Note",
 	"customer-payments": "Payment Entry",
 	serials: "Serial No",
 	inspections: "Quality Inspection",
@@ -148,6 +149,10 @@ function open(row) {
 		router.push({ name: "sales-invoice-detail", params: { name: row.name } });
 		return;
 	}
+	if (doctype.value === "Delivery Note") {
+		router.push({ name: "delivery-note-detail", params: { name: row.name } });
+		return;
+	}
 	if (props.resource === "customer-payments") {
 		router.push({ name: "customer-payment-detail", params: { name: row.name } });
 		return;
@@ -197,8 +202,18 @@ const importFileColumns = {
 	outstanding_amount_sar: "Outstanding Amount (SAR)",
 };
 
+const deliveryNoteColumns = {
+	name: "Delivery Note No.",
+	posting_date: "Posting Date",
+	customer_name: "Customer",
+	vins: "VIN / Chassis Number",
+	sales_invoices: "Linked Sales Invoice",
+	status: "Status",
+};
+
 function vehicleColumns(row = {}) {
 	if (props.resource === "import-files") return Object.keys(importFileColumns);
+	if (props.resource === "delivery-notes") return Object.keys(deliveryNoteColumns);
 	if (props.resource === "vehicles" && !Object.keys(row).length) {
 		return ["chassis_number", "item_name", "vehicle_status"];
 	}
@@ -211,6 +226,7 @@ function vehicleColumns(row = {}) {
 
 function columnLabel(key) {
 	if (props.resource === "import-files") return __(importFileColumns[key]);
+	if (props.resource === "delivery-notes") return __(deliveryNoteColumns[key]);
 	return __(
 		{
 			vehicle_import_file: "Vehicle Import File Number",
@@ -270,7 +286,7 @@ async function customerPaymentCreated(result) {
 		<div class="page-head">
 			<div>
 				<p class="eyebrow">{{ __("Records") }}</p>
-				<h1>{{ __(doctype) }}</h1>
+				<h1>{{ __(resource === 'delivery-notes' ? 'Delivery Notes' : doctype) }}</h1>
 				<small v-if="resource === 'import-files'">{{ __('Financial amounts use submitted purchase invoices and recorded allocations. Invoice currencies are shown separately; SAR equivalents use recorded accounting conversions.') }}</small>
 				<p v-if="resource === 'vehicles'" class="records-total">{{ __("Number of Vehicles") }}: <b>{{ total }}</b></p>
 			</div>
@@ -320,7 +336,7 @@ async function customerPaymentCreated(result) {
 				>
 					{{ __("+ Record Payment") }}
 				</button>
-				<input v-model="search" class="filter" :placeholder="__('Search…')" />
+				<input v-model="search" class="filter" :placeholder="__(resource === 'delivery-notes' ? 'Search delivery note, customer, VIN or invoice' : 'Search…')" />
 			</div>
 		</div>
 		<p v-if="excelError" class="notice error-notice">{{ excelError }}</p>
@@ -374,6 +390,13 @@ async function customerPaymentCreated(result) {
 								<bdi>{{ row[key] }}</bdi>
 							</router-link>
 							<bdi v-else-if="resource === 'vehicles' && key === 'warranty'">{{ row.warranty?.expiry_date || "—" }}</bdi>
+							<router-link v-else-if="resource === 'delivery-notes' && key === 'name'" :to="{ name: 'delivery-note-detail', params: { name: row.name } }" @click.stop><bdi>{{ row.name }}</bdi></router-link>
+							<bdi v-else-if="resource === 'delivery-notes' && key === 'vins'">{{ row.vins.join(', ') || '—' }}</bdi>
+							<template v-else-if="resource === 'delivery-notes' && key === 'sales_invoices'">
+								<router-link v-for="invoice in row.sales_invoices" :key="invoice" class="table-subtitle" :to="{ name: 'sales-invoice-detail', params: { name: invoice } }" @click.stop><bdi>{{ invoice }}</bdi></router-link>
+								<span v-if="!row.sales_invoices.length">—</span>
+							</template>
+							<span v-else-if="resource === 'delivery-notes' && key === 'customer_name'">{{ row.customer_name || row.customer || '—' }}</span>
 							<span v-else-if="resource === 'import-files' && ['received_vehicles','sold_vehicles','remaining_vehicles'].includes(key)" :title="__(row._vehicle_issue || '')">{{ row[key] ?? "—" }}</span>
 							<div v-else-if="resource === 'import-files' && /^(purchase_value|paid_amount|outstanding_amount)_/.test(key)" class="purchase-values" :title="__(key.endsWith('_sar') ? row._sar_finance_issue || '' : row._invoice_finance_issue || '')">
 								<small v-if="key === 'purchase_value_invoice_currency' && row[key]?.length > 1">{{ __('Mixed Invoice Currencies') }}</small>
@@ -393,7 +416,7 @@ async function customerPaymentCreated(result) {
 				</tbody>
 			</table>
 		</div>
-		<div v-if="['vehicles', 'import-files'].includes(resource) && state === 'ready' && total" class="pagination">
+		<div v-if="['vehicles', 'import-files', 'delivery-notes'].includes(resource) && state === 'ready' && total" class="pagination">
 			<span>{{ __("Page") }} {{ page }} / {{ totalPages }}<template v-if="resource === 'vehicles'"> · {{ __("Number of Vehicles") }}: {{ total }}</template></span>
 			<div class="row-actions"><button class="button secondary" :disabled="page === 1" @click="page--; load()">{{ __("Previous") }}</button><button class="button secondary" :disabled="page >= totalPages" @click="page++; load()">{{ __("Next") }}</button></div>
 		</div>

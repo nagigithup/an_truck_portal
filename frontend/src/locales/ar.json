@@ -1079,5 +1079,9 @@
   "The legacy asset path is already owned by another directory. Review is required.": "مسار الملفات القديم مرتبط بمجلد آخر بالفعل. يلزم مراجعته.",
   "This request was already used with different data.": "سبق استخدام هذا الطلب ببيانات مختلفة.",
   "Portal Sales Request": "معرّف طلب مبيعات البوابة",
-  "Portal Sales Payload": "بصمة بيانات طلب مبيعات البوابة"
+  "Portal Sales Payload": "بصمة بيانات طلب مبيعات البوابة",
+  "Delivery Notes": "سندات التسليم",
+  "Delivery Note No.": "رقم سند التسليم",
+  "Linked Sales Invoice": "فاتورة المبيعات المرتبطة",
+  "Search delivery note, customer, VIN or invoice": "ابحث برقم سند التسليم أو العميل أو رقم الشاسيه أو رقم الفاتورة"
 }

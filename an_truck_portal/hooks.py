@@ -353,6 +353,7 @@ jinja = {
 	"methods": [
 		"an_truck_portal.vehicle_quotation.quotation_print_data",
 		"an_truck_portal.financial_vouchers.voucher_print_data",
+		"an_truck_portal.api.delivery_notes.delivery_note_print_data",
 	]
 }
 extend_doctype_class = {

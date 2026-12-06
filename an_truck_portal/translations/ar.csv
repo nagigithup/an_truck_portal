@@ -890,3 +890,32 @@ The legacy asset path is already owned by another directory. Review is required.
 This request was already used with different data.,سبق استخدام هذا الطلب ببيانات مختلفة.
 Portal Sales Request,معرّف طلب مبيعات البوابة
 Portal Sales Payload,بصمة بيانات طلب مبيعات البوابة
+Main Key,المفتاح الرئيسي
+Spare Key,المفتاح الاحتياطي
+Spare Tire,الإطار الاحتياطي
+Jack,الرافعة
+Tool Kit,عدة الأدوات
+Fire Extinguisher,طفاية الحريق
+Warning Triangle,مثلث التحذير
+Tax ID,الرقم الضريبي
+Vehicle Delivery Acknowledgment,إقرار استلام المركبة
+Vehicle Delivery Note,محضر تسليم المركبة
+Customer Name,اسم العميل
+Vehicle Description,وصف المركبة
+Vehicle Inspection and Receipt Acknowledgment,إقرار فحص واستلام المركبة
+"I acknowledge that I have inspected and received the vehicle described above in its current condition, together with the accessories marked below.",أقر بأنني قمت بفحص واستلام المركبة الموضحة أعلاه بحالتها الراهنة، مع الملحقات المحددة أدناه.
+Delivered Accessories,الملحقات المسلّمة
+Customer Representative Name,اسم ممثل العميل
+Representative ID / Iqama Number,رقم هوية / إقامة الممثل
+Delivery Employee Name,اسم موظف التسليم
+Customer Signature,توقيع العميل
+Representative Signature,توقيع ممثل العميل
+Company Representative Signature,توقيع ممثل الشركة
+Name and Signature,الاسم والتوقيع
+Items,الأصناف
+Item,الصنف
+Quantity,الكمية
+Delivery Notes,سندات التسليم
+Delivery Note No.,رقم سند التسليم
+Linked Sales Invoice,فاتورة المبيعات المرتبطة
+"Search delivery note, customer, VIN or invoice",ابحث برقم سند التسليم أو العميل أو رقم الشاسيه أو رقم الفاتورة

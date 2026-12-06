@@ -83,6 +83,7 @@ def after_install():
 	ensure_sales_request_fields()
 	ensure_legacy_assets()
 	ensure_apps_screen_route()
+	ensure_delivery_note_print_default()
 
 
 def after_migrate():
@@ -95,6 +96,26 @@ def after_migrate():
 	ensure_sales_request_fields()
 	ensure_legacy_assets()
 	ensure_apps_screen_route()
+	ensure_delivery_note_print_default()
+
+
+def ensure_delivery_note_print_default():
+	"""Use the shipped format in Desk unless a site already selected a default."""
+	from an_truck_portal.api.delivery_notes import DOCTYPE, PRINT_FORMAT
+
+	if frappe.get_meta(DOCTYPE).default_print_format:
+		return
+	if not frappe.db.exists("Print Format", {"name": PRINT_FORMAT, "doc_type": DOCTYPE, "disabled": 0}):
+		return
+	frappe.make_property_setter(
+		{
+			"doctype": DOCTYPE,
+			"doctype_or_field": "DocType",
+			"property": "default_print_format",
+			"property_type": "Data",
+			"value": PRINT_FORMAT,
+		}
+	)
 
 
 def ensure_apps_screen_route():

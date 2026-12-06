@@ -1,0 +1,20 @@
+{
+ "doctype": "Print Format",
+ "name": "AN Truck Delivery Note",
+ "doc_type": "Delivery Note",
+ "module": "AN Truck",
+ "standard": "Yes",
+ "custom_format": 1,
+ "print_format_for": "DocType",
+ "print_format_type": "Jinja",
+ "raw_printing": 0,
+ "disabled": 0,
+ "pdf_generator": "chrome",
+ "print_format_builder": 0,
+ "print_format_builder_beta": 0,
+ "margin_top": 17,
+ "margin_bottom": 17,
+ "margin_left": 16,
+ "margin_right": 16,
+ "modified": "2026-12-06 00:00:00"
+}

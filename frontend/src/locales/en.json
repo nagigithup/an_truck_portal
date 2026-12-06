@@ -1079,5 +1079,9 @@
   "The legacy asset path is already owned by another directory. Review is required.": "The legacy asset path is already owned by another directory. Review is required.",
   "This request was already used with different data.": "This request was already used with different data.",
   "Portal Sales Request": "Portal Sales Request",
-  "Portal Sales Payload": "Portal Sales Payload"
+  "Portal Sales Payload": "Portal Sales Payload",
+  "Delivery Notes": "Delivery Notes",
+  "Delivery Note No.": "Delivery Note No.",
+  "Linked Sales Invoice": "Linked Sales Invoice",
+  "Search delivery note, customer, VIN or invoice": "Search delivery note, customer, VIN or invoice"
 }

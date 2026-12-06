@@ -29,6 +29,7 @@ def get_context():
 			"Quotation",
 			"Sales Order",
 			"Sales Invoice",
+			"Delivery Note",
 			"Stock Entry",
 			"Quality Inspection",
 			"Serial No",

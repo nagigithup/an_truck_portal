@@ -168,6 +168,11 @@ def _import_file_totals(rows):
 def list_records(
 	doctype, search=None, company=None, page=1, page_length=20, filters=None, column_filters=None
 ):
+	if doctype == "Delivery Note":
+		from an_truck_portal.api.delivery_notes import list_delivery_notes
+
+		require_read(doctype)
+		return list_delivery_notes(company, search, page, page_length)
 	if doctype not in ALLOWED:
 		frappe.throw("Unsupported resource", frappe.ValidationError)
 	require_read(doctype)

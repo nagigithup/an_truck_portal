@@ -71,6 +71,7 @@ function routeFor(linked) {
 		Quotation: { name: "quotation-detail", params: { name: linked.name } },
 		"Sales Order": { name: "sales-order-detail", params: { name: linked.name } },
 		"Sales Invoice": { name: "sales-invoice-detail", params: { name: linked.name } },
+		"Delivery Note": { name: "delivery-note-detail", params: { name: linked.name } },
 		"Payment Entry": { name: "customer-payment-detail", params: { name: linked.name } },
 	}[linked.doctype];
 }

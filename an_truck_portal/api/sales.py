@@ -100,8 +100,12 @@ def _linked_documents(doc):
 		):
 			add("Sales Invoice", name)
 	else:
+		from an_truck_portal.api.delivery_notes import linked_delivery_note_names
+
 		for row in doc.items:
 			add("Sales Order", row.get("sales_order"))
+		for name in linked_delivery_note_names(doc):
+			add("Delivery Note", name)
 		for name in frappe.get_all(
 			"Payment Entry Reference",
 			filters={
@@ -933,10 +937,14 @@ def get_sales_document(doctype, document):
 
 @frappe.whitelist(methods=["GET"])
 def get_sales_print_options(doctype, document):
+	from an_truck_portal.api.delivery_notes import PRINT_FORMAT as DELIVERY_PRINT_FORMAT
+
 	require_access()
-	if doctype != "Payment Entry":
+	if doctype not in {"Payment Entry", "Delivery Note"}:
 		_require_sales_doctype(doctype)
 	doc = frappe.get_doc(doctype, document)
+	if doctype == "Delivery Note":
+		doc.check_permission("read")
 	if doctype == "Payment Entry":
 		from an_truck_portal.financial_vouchers import record
 
@@ -961,6 +969,8 @@ def get_sales_print_options(doctype, document):
 		default_format = "AN Truck - Unified Vehicle Quotation"
 	if doctype == "Payment Entry" and "AN Truck Voucher" in formats:
 		default_format = "AN Truck Voucher"
+	if doctype == "Delivery Note":
+		default_format = DELIVERY_PRINT_FORMAT if DELIVERY_PRINT_FORMAT in formats else "Standard"
 	if default_format not in formats:
 		default_format = "Standard"
 	return {
