@@ -3,7 +3,7 @@ from collections import defaultdict
 import frappe
 from frappe import _
 from frappe.printing.doctype.print_format.print_format import check_print_format_roles
-from frappe.utils import cint, cstr, strip_html
+from frappe.utils import cint, cstr, flt, strip_html
 
 from an_truck_portal.access import require_read
 
@@ -208,16 +208,71 @@ def download_delivery_note(name):
 	)
 
 
+def _legacy_vehicle_print_fields(doc):
+	"""Use the saved delivery's vehicle references to prepare an unsigned form."""
+	from an_truck_portal.an_truck.doctype.vehicle_master.vehicle_master import (
+		resolve_vehicle_rows,
+		stored_vehicle_fields,
+	)
+	from an_truck_portal.services import get_serials_for_row
+
+	items = doc.get("items") or []
+	if cint(doc.get("is_return")) or len(items) != 1 or flt(items[0].qty) != 1:
+		return {}
+
+	item = items[0]
+	vehicle_name = item.get("custom_vehicle_master")
+	saved_vin = item.get("custom_vin")
+	serials = get_serials_for_row(item) if not saved_vin else []
+	vin = saved_vin or (serials[0] if len(serials) == 1 else None)
+	vehicle = frappe._dict()
+	if (vehicle_name or vin) and frappe.has_permission("Vehicle Master", "read"):
+		filters = (
+			{"name": vehicle_name}
+			if vehicle_name
+			else {"vin": vin, "item_code": item.item_code, "company": doc.company}
+		)
+		vehicles = frappe.get_list(
+			"Vehicle Master",
+			filters=filters,
+			fields=stored_vehicle_fields(["name", "vin", "chassis_number", "model", "vehicle_type"]),
+			limit=1,
+		)
+		if vehicles:
+			resolve_vehicle_rows(vehicles, extra_fields=("vehicle_type",))
+			vehicle = vehicles[0]
+
+	if not (vehicle_name or saved_vin or vehicle):
+		return {}
+
+	source_doctype = "Sales Invoice" if item.against_sales_invoice else "Sales Order"
+	source_name = item.against_sales_invoice or item.against_sales_order
+	visible_source = []
+	if source_name and frappe.has_permission(source_doctype, "read"):
+		visible_source = frappe.get_list(source_doctype, filters={"name": source_name}, pluck="name", limit=1)
+
+	return {
+		"source_doctype": source_doctype,
+		"source_name": visible_source[0] if visible_source else None,
+		"chassis_number": vin or vehicle.chassis_number or vehicle.vin,
+		"vehicle_type": vehicle.vehicle_type,
+		"model": vehicle.model,
+		"vehicle_description": strip_html(item.description or "").strip() or item.item_name or item.item_code,
+		"notes": strip_html(doc.get("instructions") or "").strip(),
+	}
+
+
 def delivery_note_print_data(doc):
 	from an_truck_portal.api.sales import DELIVERY_ACCESSORIES, _decode_delivery_acknowledgment
 
 	ack = _decode_delivery_acknowledgment(doc.get("instructions"))
+	delivery_fields = ack if isinstance(ack, dict) and ack else _legacy_vehicle_print_fields(doc)
 	return {
 		"company": frappe.get_cached_value(
 			"Company", doc.company, ["company_name", "company_logo", "tax_id"], as_dict=True
 		)
 		or {},
-		"acknowledgment": ack if isinstance(ack, dict) else {},
+		"acknowledgment": delivery_fields,
 		"accessories": DELIVERY_ACCESSORIES,
 		"items": [
 			{

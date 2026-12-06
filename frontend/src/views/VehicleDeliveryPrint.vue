@@ -68,7 +68,7 @@ async function downloadPdf() {
 		<p v-if="error" class="notice error-notice" role="alert">{{ error }}</p>
 		<div v-if="loading" class="panel empty">{{ __("Loading…") }}</div>
 		<template v-else-if="note">
-			<div class="workspace-metrics">
+			<div v-if="!note.print_html" class="workspace-metrics">
 				<div><small>{{ __("Posting Date") }}</small><bdi>{{ note.posting_date }}</bdi></div>
 				<div><small>{{ __("Customer") }}</small><b>{{ note.customer_name || note.customer }}</b></div>
 				<div><small>{{ __("VIN / Chassis Number") }}</small><bdi>{{ note.vins.join(", ") || "—" }}</bdi></div>
